@@ -91,7 +91,7 @@ export default function Nav() {
                     href={link.href}
                     className={`relative text-base font-medium transition-all duration-200 ease-out ${isActive
                         ? 'text-accent-300'
-                        : 'text-neutral-300 hover:text-white'
+                        : 'text-neutral-100 hover:text-white'
                       } after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-accent-400 after:transition-transform after:duration-200 after:ease-out ${isActive
                         ? 'after:scale-x-100'
                         : 'after:scale-x-0 hover:after:scale-x-100'
