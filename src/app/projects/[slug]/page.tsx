@@ -6,7 +6,7 @@ import { getProjectBySlug, getNextProject, getParentProject, getPreviousProject,
 import { formatDateRange } from "@/lib/dates";
 import { text } from "@/lib/typography";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
-import SazedArchitectureDiagramWrapper from "@/components/SazedArchitectureDiagramWrapper";
+import SystemDiagram from "@/components/SystemDiagram";
 
 // Generate static params for all visible projects
 export async function generateStaticParams() {
@@ -161,27 +161,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 )}
 
                 {/* Architecture Diagram */}
-                {project.architectureDiagram && (
+                {project.systemMap && (
                     <ScrollFadeIn>
                         <section className="mb-10">
                             <h2 className={`${text.subTitle} mb-4`}>
                                 How it fits together
                             </h2>
-                            {project.architectureDiagram.type === 'component' &&
-                             project.architectureDiagram.name === 'sazed' && (
-                                <SazedArchitectureDiagramWrapper />
-                            )}
+                            <SystemDiagram map={project.systemMap} title={project.title} />
                         </section>
                     </ScrollFadeIn>
                 )}
 
-                {project.parts && (
+                {project.systemMap && (
                     <ScrollFadeIn>
                         <section className="mb-10">
                             <h2 className={`${text.subTitle} mb-4`}>The parts</h2>
                             <dl className="grid gap-3 sm:grid-cols-2">
-                                {project.parts.map((part) => (
-                                    <div key={part.name} className="rounded-lg border border-neutral-800 bg-neutral-800/30 p-4">
+                                {project.systemMap.nodes.filter((part) => part.text).map((part) => (
+                                    <div key={part.id} className="rounded-lg border border-neutral-800 bg-neutral-800/30 p-4">
                                         <dt className="font-semibold text-white">{part.name}</dt>
                                         <dd className="mt-1 text-sm text-neutral-300 leading-relaxed">
                                             {part.text}

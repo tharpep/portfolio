@@ -1,4 +1,6 @@
+import { sazedMap } from "@/data/sazed-map";
 import { isYearMonth, type DateRange } from "./dates";
+import type { SystemMap } from "./systemMap";
 
 export interface ProjectImage {
   path: string;
@@ -21,15 +23,8 @@ export interface Project {
   challenge?: string;
   solution?: string[];
   result?: string;
-  architectureDiagram?: { type: 'component'; name: 'sazed' };
-  parts?: ProjectPart[];
+  systemMap?: SystemMap;
   note?: string;
-}
-
-export interface ProjectPart {
-  name: string;
-  text: string;
-  slug?: string;
 }
 
 export interface ProjectGroup {
@@ -276,18 +271,8 @@ const projects: Project[] = [
     ],
     result: "Fully operational personal AI agent in daily use. It runs on a server at home, with a web console and a desktop app.",
     githubUrl: "https://github.com/tharpep/sazed",
-    architectureDiagram: { type: 'component', name: 'sazed' },
+    systemMap: sazedMap,
     images: [{ path: "sazed-home.jpg", caption: "The home screen, with sample data" }],
-    parts: [
-      { name: "Console", text: "The web app where I chat with Sazed, see what is waiting on me and approve its work." },
-      { name: "Desktop app", text: "The same console as a Windows app." },
-      { name: "Worker", text: "Runs longer jobs, such as research or code. Code comes back as pull requests that I review." },
-      { name: "Automations", text: "Jobs that run on a schedule or when something happens, such as a morning briefing.", slug: "personal-automations" },
-      { name: "Knowledge base", text: "Searches my documents by meaning and by exact words, then ranks the two together.", slug: "knowledge-base" },
-      { name: "Vault", text: "My notes, which Sazed can read, file and link under rules I set." },
-      { name: "API gateway", text: "Handles access to Google, GitHub and the AI providers, so the other parts don't hold those keys.", slug: "personal-api-gateway" },
-      { name: "Homelab", text: "The server at home that runs it all, each part in its own container." }
-    ],
     note: "A lot of Sazed is an experiment. I like ideating, and building it is fun, so I'm always adding and removing things to test what would actually be practical. Some of it may never end up being used.",
   },
   {
@@ -462,7 +447,7 @@ export const getProjectBySlug = (slug: string): Project | undefined => {
 };
 
 export const getParentProject = (slug: string): Project | undefined =>
-  visibleProjects.find(p => p.parts?.some(part => part.slug === slug));
+  visibleProjects.find(p => p.systemMap?.nodes.some(node => node.slug === slug));
 
 for (const p of visibleProjects) {
   if (![...projectGroups.flatMap(g => g.projects), ...sazedParts].includes(p)) {
