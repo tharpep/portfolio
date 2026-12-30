@@ -1,5 +1,5 @@
 import { generateCollectionMetadata } from './ai-metadata';
-import { getDiscoveredCollections } from './cloudinary';
+import { getCollectionPhotos, getDiscoveredCollections, pickCover, type CloudinaryPhoto } from './cloudinary';
 
 export interface Collection {
   slug: string;
@@ -7,10 +7,9 @@ export interface Collection {
   title: string;
   year: string;
   description: string;
-  featured?: boolean;
-  mood: 'light' | 'dark';
   location?: string;
   camera?: string;
+  cover?: string;
 }
 
 // Manual overrides — only specify what you want to change.
@@ -18,11 +17,18 @@ export interface Collection {
 // To add a new collection: just upload to Cloudinary. No entry needed here.
 export const collectionOverrides: Record<string, Partial<Collection>> = {
   'nyc-2025': {
-    featured: true,
     location: 'Manhattan, Brooklyn',
     camera: 'Sony A7C',
-  }
+  },
+  japan: { cover: 'DSC07064-Enhanced-SR_bjfai0' },
+  denver: { cover: 'DSC05410-Enhanced-SR_vnpybn' },
+  grenada: { cover: 'DSC_0968-2_mrkhsf' },
+  'new-york-city': { cover: 'DSC02138-2_oym5mj' },
+  toronto: { cover: 'IMG_2110_o1sfbh' },
+  wildlife: { cover: 'IMG_2103_nn6ygf' },
 };
+
+const openingPhoto = { slug: 'japan', id: 'DSC07532_dlcjhn' };
 
 function extractYear(slug: string): string {
   const match = slug.match(/\d{4}/);
@@ -51,11 +57,6 @@ export async function getAllCollections(): Promise<Collection[]> {
     (a, b) => b.year.localeCompare(a.year) || a.title.localeCompare(b.title)
   );
 
-  // Auto-feature the newest if none explicitly marked
-  if (!collections.some((c) => c.featured) && collections.length > 0) {
-    collections[0] = { ...collections[0], featured: true };
-  }
-
   return collections;
 }
 
@@ -74,4 +75,19 @@ export async function getCollection(slug: string): Promise<Collection | null> {
     ...ai,
     ...override,
   } as Collection;
+}
+
+export async function getOpeningPhoto(): Promise<CloudinaryPhoto | undefined> {
+  const collections = await getAllCollections();
+  const folder = collections.find((c) => c.slug === openingPhoto.slug)?.folder;
+  const chosen = folder && (await getCollectionPhotos(folder)).find((photo) => photo.id === openingPhoto.id);
+  if (chosen) return chosen;
+
+  const featured = (await getCollectionPhotos('featured')).find((photo) => photo.aspectRatio > 1.3);
+  if (featured) return featured;
+
+  for (const collection of collections) {
+    const cover = pickCover(await getCollectionPhotos(collection.folder), collection.cover);
+    if (cover) return cover;
+  }
 }

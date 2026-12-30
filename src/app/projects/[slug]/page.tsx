@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import AmbientBackdrop from "@/components/AmbientBackdrop";
+import { backdrops } from "@/data/backdrops";
 import { Link } from "@/components/PageTransitions";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, getNextProject, getPreviousProject, getAllProjects, projectStatusLabel } from "@/lib/getProjects";
+import { getProjectBySlug, getNextProject, getParentProject, getPreviousProject, getAllProjects, projectStatusLabel } from "@/lib/getProjects";
 import { formatDateRange } from "@/lib/dates";
 import { text } from "@/lib/typography";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
-import SazedArchitectureDiagramWrapper from "@/components/SazedArchitectureDiagramWrapper";
+import SystemDiagram from "@/components/SystemDiagram";
 
 // Generate static params for all visible projects
 export async function generateStaticParams() {
@@ -40,6 +42,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         notFound();
     }
 
+    const parent = getParentProject(slug);
     const nextProject = getNextProject(slug);
     const prevProject = getPreviousProject(slug);
 
@@ -47,19 +50,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     const hasNewFormat = project.challenge && project.solution && project.result;
 
     return (
-        <main className="bg-neutral-900 text-neutral-100 min-h-screen">
+        <main id="main" data-accent="projects" className="relative isolate text-neutral-100 min-h-screen">
+          <AmbientBackdrop photos={[{ id: "projects", url: `/images/backdrops/${backdrops.projects.photo}` }]} />
             <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-8 sm:py-10 md:py-12">
 
                 {/* Back Navigation */}
                 <nav className="mb-8">
                     <Link
-                        href="/projects"
-                        className="inline-flex items-center text-cyan-300 hover:text-cyan-200 transition-colors text-sm"
+                        href={parent ? `/projects/${parent.slug}` : "/projects"}
+                        className="inline-flex items-center text-accent-300 hover:text-accent-200 transition-colors text-sm"
                     >
                         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path d="M19 12H5m7-7l-7 7 7 7" />
                         </svg>
-                        Back to Projects
+                        {parent ? "Back to Sazed" : "Back to Projects"}
                     </Link>
                 </nav>
 
@@ -134,7 +138,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </header>
 
                 {/* Divider */}
-                <div className="h-px bg-neutral-800 mb-10"></div>
+                <div className="h-px bg-neutral-700 mb-10"></div>
 
                 {/* Hero Image */}
                 {project.images && project.images.length > 0 && (
@@ -151,11 +155,46 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                 />
                             </div>
                             {project.images[0].caption && (
-                                <figcaption className="mt-3 text-sm text-neutral-500 text-center">
+                                <figcaption className="mt-3 text-sm text-neutral-300 text-center">
                                     {project.images[0].caption}
                                 </figcaption>
                             )}
                         </figure>
+                    </ScrollFadeIn>
+                )}
+
+                {/* Architecture Diagram */}
+                {project.systemMap && (
+                    <ScrollFadeIn>
+                        <section className="mb-10">
+                            <h2 className={`${text.subTitle} mb-4`}>
+                                How it fits together
+                            </h2>
+                            <SystemDiagram map={project.systemMap} title={project.title} />
+                        </section>
+                    </ScrollFadeIn>
+                )}
+
+                {project.systemMap && (
+                    <ScrollFadeIn>
+                        <section className="mb-10">
+                            <h2 className={`${text.subTitle} mb-4`}>The parts</h2>
+                            <dl className="grid gap-3 sm:grid-cols-2">
+                                {project.systemMap.nodes.filter((part) => part.text).map((part) => (
+                                    <div key={part.id} className="rounded-lg border border-neutral-800 bg-neutral-800/30 p-4">
+                                        <dt className="font-semibold text-white">{part.name}</dt>
+                                        <dd className="mt-1 text-sm text-neutral-300 leading-relaxed">
+                                            {part.text}
+                                            {part.slug && (
+                                                <Link href={`/projects/${part.slug}`} aria-label={`More about the ${part.name}`} className="ml-2 whitespace-nowrap text-accent-300 hover:text-accent-200 transition-colors">
+                                                    More →
+                                                </Link>
+                                            )}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
                     </ScrollFadeIn>
                 )}
 
@@ -164,18 +203,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     <>
                         <ScrollFadeIn>
                             <section className="mb-8">
-                                <h2 className={`${text.subTitle} mb-3`}>Challenge</h2>
+                                <h2 className={`${text.subTitle} mb-3`}>Why I built it</h2>
                                 <p className="text-neutral-300 leading-relaxed">{project.challenge}</p>
                             </section>
                         </ScrollFadeIn>
 
                         <ScrollFadeIn>
                             <section className="mb-8">
-                                <h2 className={`${text.subTitle} mb-3`}>Solution</h2>
+                                <h2 className={`${text.subTitle} mb-3`}>What I did</h2>
                                 <div className="space-y-2">
                                     {project.solution?.map((point, index) => (
                                         <div key={index} className="flex items-start gap-3">
-                                            <span className="text-cyan-300 mt-1">•</span>
+                                            <span className="text-accent-300 mt-1">•</span>
                                             <p className="text-neutral-300 leading-relaxed">{point}</p>
                                         </div>
                                     ))}
@@ -185,10 +224,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
                         <ScrollFadeIn>
                             <section className="mb-10">
-                                <h2 className={`${text.subTitle} mb-3`}>Result</h2>
+                                <h2 className={`${text.subTitle} mb-3`}>How it turned out</h2>
                                 <p className="text-neutral-300 leading-relaxed">{project.result}</p>
                             </section>
                         </ScrollFadeIn>
+
+                        {project.note && (
+                            <ScrollFadeIn>
+                                <section className="mb-10">
+                                    <h2 className={`${text.subTitle} mb-3`}>Always changing</h2>
+                                    <p className="text-neutral-300 leading-relaxed">{project.note}</p>
+                                </section>
+                            </ScrollFadeIn>
+                        )}
                     </>
                 ) : (
                     /* Fallback to highlights for projects not yet migrated */
@@ -200,7 +248,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                     <div className="space-y-3">
                                         {project.highlights.map((highlight, index) => (
                                             <div key={index} className="flex items-start gap-3">
-                                                <span className="text-cyan-300 mt-1">•</span>
+                                                <span className="text-accent-300 mt-1">•</span>
                                                 <p className="text-neutral-300 leading-relaxed">{highlight}</p>
                                             </div>
                                         ))}
@@ -211,25 +259,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     </>
                 )}
 
-                {/* Architecture Diagram */}
-                {project.architectureDiagram && (
-                    <ScrollFadeIn>
-                        <section className="mb-10 pt-8 border-t border-neutral-800">
-                            <h2 className={`${text.subTitle} mb-4`}>
-                                Architecture
-                            </h2>
-                            {project.architectureDiagram.type === 'component' &&
-                             project.architectureDiagram.name === 'sazed' && (
-                                <SazedArchitectureDiagramWrapper />
-                            )}
-                        </section>
-                    </ScrollFadeIn>
-                )}
-
                 {/* Secondary Images (if more than 1 image) */}
                 {project.images && project.images.length > 1 && (
                     <ScrollFadeIn>
-                        <section className="mt-10 pt-8 border-t border-neutral-800">
+                        <section className="mt-10 pt-8 border-t border-neutral-700">
                             <h2 className={`${text.subTitle} mb-4`}>Additional Screenshots</h2>
                             <div className="space-y-6">
                                 {project.images.slice(1).map((image, index) => (
@@ -244,7 +277,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                             />
                                         </div>
                                         {image.caption && (
-                                            <figcaption className="mt-3 text-sm text-neutral-500 text-center">
+                                            <figcaption className="mt-3 text-sm text-neutral-300 text-center">
                                                 {image.caption}
                                             </figcaption>
                                         )}
@@ -262,13 +295,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             {prevProject ? (
                                 <Link
                                     href={`/projects/${prevProject.slug}`}
-                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-cyan-300 flex-1`}
+                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-accent-300 flex-1`}
                                 >
                                     <svg className="w-5 h-5 text-neutral-400 group-hover:text-current flex-shrink-0 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                         <path d="M19 12H5m7-7l-7 7 7 7" />
                                     </svg>
                                     <div className="min-w-0">
-                                        <div className="text-xs text-neutral-500 font-mono">Previous</div>
+                                        <div className="text-xs text-neutral-300 font-mono">Previous</div>
                                         <div className="text-sm text-neutral-300 group-hover:text-current font-medium truncate">{prevProject.title}</div>
                                     </div>
                                 </Link>
@@ -278,7 +311,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
                             <Link
                                 href="/projects"
-                                className={`group flex items-center justify-center gap-2 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-cyan-300`}
+                                className={`group flex items-center justify-center gap-2 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-accent-300`}
                             >
                                 <svg className="w-5 h-5 text-neutral-400 group-hover:text-current" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                     <path d="M4 6h16M4 12h16M4 18h16" />
@@ -289,10 +322,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             {nextProject ? (
                                 <Link
                                     href={`/projects/${nextProject.slug}`}
-                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-cyan-300 flex-1 justify-end text-right`}
+                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-accent-300 flex-1 justify-end text-right`}
                                 >
                                     <div className="min-w-0">
-                                        <div className="text-xs text-neutral-500 font-mono">Next</div>
+                                        <div className="text-xs text-neutral-300 font-mono">Next</div>
                                         <div className="text-sm text-neutral-300 group-hover:text-current font-medium truncate">{nextProject.title}</div>
                                     </div>
                                     <svg className="w-5 h-5 text-neutral-400 group-hover:text-current flex-shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

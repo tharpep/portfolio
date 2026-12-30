@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import { Link } from 'next-view-transitions';
 import PhotoNav from '@/components/PhotoNav';
+import AmbientBackdrop from '@/components/AmbientBackdrop';
+import PhotoFooter from '@/components/photography/PhotoFooter';
 import { getAboutPhoto, getCollectionCoverUrl } from '@/lib/cloudinary';
 import type { Metadata } from 'next';
 
@@ -10,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const cover = await getCollectionCoverUrl('about');
 
   const ogImages = cover
-    ? [{ url: cover.url, width: 1600, height: Math.round(1600 / cover.aspectRatio), alt: 'Pryce Tharpe' }]
+    ? [{ url: cover.url, width: 1600, height: Math.round(1600 / cover.aspectRatio), alt: 'Railway lines running through a city toward a lake' }]
     : [];
 
   return {
@@ -38,97 +39,42 @@ export default async function PhotographyAbout() {
 
   return (
     <>
-      <PhotoNav />
-      <main className="min-h-screen bg-white">
-        <div className="px-6 md:px-12 lg:px-16 pt-16 pb-24">
-
-          {photo ? (
-            /* Two-column layout: photo left, text right */
-            <div className="flex flex-col md:flex-row md:gap-14 lg:gap-20 md:items-start max-w-5xl mx-auto">
-              {/* Left: photo */}
-              <div className="md:w-[42%] flex-shrink-0">
-                <div
-                  className="relative w-full overflow-hidden bg-gray-100"
-                  style={{ aspectRatio: photo.aspectRatio }}
-                >
-                  <Image
-                    src={photo.url}
-                    alt="Pryce Tharpe"
-                    fill
-                    className="object-cover select-none pointer-events-none"
-                    sizes="(max-width: 768px) 100vw, 42vw"
-                    priority
-                  />
-                </div>
-              </div>
-
-              {/* Right: text */}
-              <div className="mt-10 md:mt-0 md:flex-1">
-                <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold text-gray-900 mb-8 leading-tight">
-                  About
-                </h1>
-                <div className="border-t border-gray-200 mb-10" />
-                <Prose />
-              </div>
+      <PhotoNav transparent={!!photo} />
+      <main className="relative isolate flex min-h-screen flex-col bg-neutral-900 text-white">
+        {photo && <AmbientBackdrop photos={[{ id: photo.id, url: photo.url }]} />}
+        {photo && (
+          <div className="relative h-[62svh] overflow-hidden md:absolute md:inset-y-0 md:left-0 md:h-auto md:w-[60%]">
+            <div className="absolute inset-0 [mask-image:url(/images/photography/about-soft-down.png)] [mask-size:100%_100%] md:[mask-image:url(/images/photography/about-soft-across.png)]">
+              <Image src={photo.url} alt="" fill sizes="128px" className="scale-125 object-cover blur-2xl" />
             </div>
-          ) : (
-            /* Single-column fallback */
-            <div className="max-w-2xl">
-              <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold text-gray-900 mb-8 leading-tight">
-                About
-              </h1>
-              <div className="border-t border-gray-200 mb-10" />
-              <Prose />
-            </div>
-          )}
-
+            <Image
+              src={photo.url}
+              alt="Railway lines running through a city toward a lake, seen from high above"
+              fill
+              priority
+              quality={90}
+              sizes="(min-width: 768px) max(60vw, 67vh), 100vw"
+              className="object-cover [mask-image:url(/images/photography/about-sharp-down.png)] [mask-size:100%_100%] md:[mask-image:url(/images/photography/about-sharp-across.png)]"
+            />
+          </div>
+        )}
+        <div className={`relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 sm:px-8 md:justify-center md:py-28 ${photo ? '-mt-10 md:mt-0' : 'pt-40'}`}>
+          <div className="space-y-5 text-lg leading-relaxed text-neutral-100 md:ml-auto md:w-[42%] md:pl-8">
+            <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold leading-none tracking-tight text-white md:text-7xl">
+              About
+            </h1>
+            <p>I used to draw a lot, and I ended up drawing from photos. That got me into taking them.</p>
+            <p>I started in middle school on a Pixel 2 Pro and got a Nikon D3500 in high school. Now I bring a Sony A7C pretty much everywhere.</p>
+            <p>I shoot a bit of everything, but mostly when I travel.</p>
+            <p className="text-base text-neutral-300">I used AI to help design this site. None of the photos are AI&#8209;generated.</p>
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-7xl md:absolute md:inset-x-0 md:bottom-0">
+          <div className="md:ml-auto md:w-[calc(42%+0.32rem)]">
+            <PhotoFooter />
+          </div>
         </div>
       </main>
     </>
-  );
-}
-
-function Prose() {
-  return (
-    <div className="space-y-6 text-gray-600 leading-relaxed text-base">
-      <p>
-        When I was younger, art was a big part of my life. Most of all, I loved to draw.
-        I would draw what I saw, and eventually started working from photos I liked. After
-        a while, I realized how much I loved the art behind the image itself. I started
-        shooting in middle school on a Pixel 2 Pro, which I got just for the sake of
-        starting photography. In high school I took it further. I took a few classes and got
-        my first real camera, a Nikon D3500. Then it kept growing and truly became a passion.
-      </p>
-      <p>
-        In college I started traveling more, and photography became how I process each trip.
-        I shoot it all, but it always comes back to travel. Every place has a rhythm to it,
-        and I like trying to catch a piece of that. I shoot on a Sony A7C now and bring it
-        pretty much everywhere.
-      </p>
-      <p>
-        Photography is how I see the world. It&apos;s a way to share my perspective and hold
-        onto moments that matter to me. A lot of what I shoot doesn&apos;t get posted, so I
-        made this site to share the work properly. If you want to see more as it
-        happens, Instagram is the best place — it&apos;s more of a time capsule for me,
-        where I process the memories.{' '}
-        <a
-          href="https://www.instagram.com/pryce_tharpe/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-600 transition-colors"
-        >
-          @pryce_tharpe &rarr;
-        </a>
-      </p>
-      <p>
-        Oh &mdash; and I built this site myself. Check out my{' '}
-        <Link
-          href="/"
-          className="text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-600 transition-colors"
-        >
-          portfolio &rarr;
-        </Link>
-      </p>
-    </div>
   );
 }

@@ -6,8 +6,7 @@ import Footer from './Footer';
 export default function ConditionalFooter() {
   const pathname = usePathname();
 
-  // Don't show footer on homepage
-  if (pathname === '/') {
+  if (pathname === '/' || pathname.startsWith('/photography')) {
     return null;
   }
 

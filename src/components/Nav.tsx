@@ -32,6 +32,7 @@ export default function Nav() {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -59,7 +60,7 @@ export default function Nav() {
   return (
     <nav
       className={`sticky top-0 z-50 w-full transition-[background-color,backdrop-filter,box-shadow,border-color] duration-200 ease-out will-change-[background-color,backdrop-filter,box-shadow] ${mounted && scrolled
-          ? 'backdrop-blur-md bg-neutral-900/40 shadow-lg shadow-black/20 border-b border-neutral-800/20'
+          ? 'backdrop-blur-md bg-neutral-900/70 shadow-lg shadow-black/20 border-b border-neutral-800/20'
           : ''
         }`}
       role="navigation"
@@ -72,7 +73,7 @@ export default function Nav() {
           {/* Left: Name */}
           <Link
             href="/"
-            className="text-white font-semibold text-xl tracking-tight hover:text-cyan-300 transition-colors duration-300"
+            className="whitespace-nowrap text-white font-semibold text-xl tracking-tight hover:text-accent-300 transition-colors duration-300"
             onClick={closeMobileMenu}
           >
             Pryce Tharpe
@@ -80,7 +81,7 @@ export default function Nav() {
 
           {/* Right: Desktop Navigation Links & Contact */}
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-5 lg:gap-8">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
@@ -88,9 +89,9 @@ export default function Nav() {
                     key={link.href}
                     href={link.href}
                     className={`relative text-base font-medium transition-all duration-200 ease-out ${isActive
-                        ? 'text-cyan-300'
-                        : 'text-neutral-300 hover:text-white'
-                      } after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-cyan-400 after:transition-transform after:duration-200 after:ease-out ${isActive
+                        ? (link.href === '/' ? 'text-white' : 'text-accent-300')
+                        : 'text-neutral-100 hover:text-white'
+                      } after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-accent-400 after:transition-transform after:duration-200 after:ease-out ${isActive
                         ? 'after:scale-x-100'
                         : 'after:scale-x-0 hover:after:scale-x-100'
                       }`}
@@ -110,7 +111,7 @@ export default function Nav() {
             <button
               ref={menuButtonRef}
               onClick={toggleMobileMenu}
-              className="md:hidden p-2 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800/40 transition-colors"
+              className="md:hidden p-2 text-neutral-100 hover:text-white rounded-lg hover:bg-neutral-800/40 transition-colors"
               aria-label="Toggle mobile menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
@@ -149,9 +150,9 @@ export default function Nav() {
                   href={link.href}
                   onClick={closeMobileMenu}
                   className={`relative px-4 py-3 font-medium transition-all duration-200 ease-out ${isActive
-                      ? 'text-cyan-300'
+                      ? 'text-accent-300'
                       : 'text-neutral-300 hover:text-white'
-                    } after:content-[''] after:absolute after:bottom-2 after:left-4 after:w-8 after:h-0.5 after:bg-cyan-400 after:transition-transform after:duration-200 after:ease-out ${isActive
+                    } after:content-[''] after:absolute after:bottom-2 after:left-4 after:w-8 after:h-0.5 after:bg-accent-400 after:transition-transform after:duration-200 after:ease-out ${isActive
                       ? 'after:scale-x-100'
                       : 'after:scale-x-0'
                     }`}

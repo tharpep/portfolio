@@ -4,7 +4,6 @@ import { unstable_cache } from 'next/cache';
 export interface AICollectionMetadata {
   title: string;
   description: string;
-  mood: 'light' | 'dark';
 }
 
 function slugToTitle(slug: string): string {
@@ -23,7 +22,7 @@ function slugToTitle(slug: string): string {
 async function _generateMetadata(slug: string): Promise<AICollectionMetadata> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    return { title: slugToTitle(slug), description: '', mood: 'light' };
+    return { title: slugToTitle(slug), description: '' };
   }
   try {
     const client = new Anthropic({ apiKey });
@@ -37,8 +36,7 @@ async function _generateMetadata(slug: string): Promise<AICollectionMetadata> {
 Return ONLY valid JSON (no markdown):
 {
   "title": "2-4 word human-readable title, expand acronyms (nyc→New York City), strip trailing year",
-  "description": "One evocative sentence, max 20 words, what this collection likely contains",
-  "mood": "light or dark (dark=night/astro/moody, light=everything else)"
+  "description": "One evocative sentence, max 20 words, what this collection likely contains"
 }`,
         },
       ],
@@ -49,10 +47,9 @@ Return ONLY valid JSON (no markdown):
     return {
       title: String(parsed.title ?? slugToTitle(slug)),
       description: String(parsed.description ?? ''),
-      mood: parsed.mood === 'dark' ? 'dark' : 'light',
     };
   } catch {
-    return { title: slugToTitle(slug), description: '', mood: 'light' };
+    return { title: slugToTitle(slug), description: '' };
   }
 }
 

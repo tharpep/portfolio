@@ -3,7 +3,7 @@
 import { Link } from 'next-view-transitions';
 import { useState, useEffect } from 'react';
 
-export default function PhotoNav({ transparent = false, isDark = false }: { transparent?: boolean; isDark?: boolean }) {
+export default function PhotoNav({ transparent = false }: { transparent?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -17,41 +17,20 @@ export default function PhotoNav({ transparent = false, isDark = false }: { tran
 
   const isTransparent = transparent && !scrolled;
 
-  // Opaque background adapts to collection mood
-  const opaqueBg = isDark
-    ? 'bg-neutral-900/95 backdrop-blur-sm border-neutral-800'
-    : 'bg-white/95 backdrop-blur-sm border-gray-100';
-
-  const navBg = isTransparent ? 'bg-transparent border-transparent' : opaqueBg;
-  const brandColor = isTransparent ? 'text-white' : isDark ? 'text-gray-100' : 'text-gray-900';
-  const linkColor = isTransparent
-    ? 'text-white/60 hover:text-white'
-    : isDark
-    ? 'text-gray-400 hover:text-gray-100'
-    : 'text-gray-500 hover:text-gray-900';
-  const iconColor = isTransparent
-    ? 'text-white/50 hover:text-white'
-    : isDark
-    ? 'text-gray-500 hover:text-gray-100'
-    : 'text-gray-400 hover:text-gray-900';
-  const hamburgerColor = isTransparent
-    ? 'text-white/60 hover:text-white'
-    : isDark
-    ? 'text-gray-400 hover:text-gray-100'
-    : 'text-gray-500 hover:text-gray-900';
+  const linkColor = 'text-white hover:text-neutral-300';
 
   return (
     <nav
       style={{ viewTransitionName: 'photo-nav' }}
-      className={`fixed top-0 z-50 w-full border-b transition-colors duration-300 ${navBg}`}
+      className={`fixed top-0 z-50 w-full transition-colors duration-300 ${isTransparent ? '' : 'bg-neutral-900/70 backdrop-blur-xl'}`}
       role="navigation"
       aria-label="Photography"
     >
-      <div className="flex items-center justify-between px-6 md:px-12 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-8">
         {/* Left: Brand */}
         <Link href="/photography" aria-label="Photography home" className="flex items-center">
           <svg
-            className={`w-5 h-5 transition-colors duration-300 ${brandColor}`}
+            className="h-6 w-6 text-white"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
@@ -69,7 +48,7 @@ export default function PhotoNav({ transparent = false, isDark = false }: { tran
               href="/photography"
               className={`text-sm font-medium transition-colors duration-300 ${linkColor}`}
             >
-              Portfolio
+              Photos
             </Link>
             <Link
               href="/photography/about"
@@ -82,7 +61,7 @@ export default function PhotoNav({ transparent = false, isDark = false }: { tran
             href="https://www.instagram.com/pryce_tharpe/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`transition-colors duration-300 ${iconColor}`}
+            className={`transition-colors duration-300 ${linkColor}`}
             aria-label="Instagram"
           >
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -92,7 +71,7 @@ export default function PhotoNav({ transparent = false, isDark = false }: { tran
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className={`md:hidden transition-colors duration-300 ${hamburgerColor}`}
+            className={`md:hidden transition-colors duration-300 ${linkColor}`}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -109,17 +88,17 @@ export default function PhotoNav({ transparent = false, isDark = false }: { tran
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className={`md:hidden border-t px-6 py-5 space-y-4 ${isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-gray-100'}`}>
+        <div className="space-y-4 border-t border-neutral-800 bg-neutral-900 px-6 py-5 md:hidden">
           <Link
             href="/photography"
-            className={`block text-sm font-medium transition-colors ${isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-500 hover:text-gray-900'}`}
+            className={`block text-sm font-medium transition-colors ${linkColor}`}
             onClick={() => setMenuOpen(false)}
           >
-            Portfolio
+            Photos
           </Link>
           <Link
             href="/photography/about"
-            className={`block text-sm font-medium transition-colors ${isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-500 hover:text-gray-900'}`}
+            className={`block text-sm font-medium transition-colors ${linkColor}`}
             onClick={() => setMenuOpen(false)}
           >
             About
@@ -128,7 +107,7 @@ export default function PhotoNav({ transparent = false, isDark = false }: { tran
             href="https://www.instagram.com/pryce_tharpe/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`block text-sm font-medium transition-colors ${isDark ? 'text-gray-400 hover:text-gray-100' : 'text-gray-500 hover:text-gray-900'}`}
+            className={`block text-sm font-medium transition-colors ${linkColor}`}
             onClick={() => setMenuOpen(false)}
           >
             Instagram

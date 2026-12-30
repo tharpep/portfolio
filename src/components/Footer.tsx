@@ -2,7 +2,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-neutral-800/50 bg-neutral-900 mt-auto">
+    <footer className="relative mt-auto w-full">
       <div className="w-full px-6 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-300">
 
@@ -17,7 +17,7 @@ export default function Footer() {
               href="https://github.com/tharpep"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-accent-400 transition-colors"
               aria-label="GitHub"
             >
               GitHub
@@ -26,14 +26,14 @@ export default function Footer() {
               href="https://www.linkedin.com/in/pryce-tharpe"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-accent-400 transition-colors"
               aria-label="LinkedIn"
             >
               LinkedIn
             </a>
             <a
               href="mailto:tharpep_pro@outlook.com"
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-accent-400 transition-colors"
               aria-label="Email"
             >
               Email

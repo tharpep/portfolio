@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { Link } from "@/components/PageTransitions";
+import Music from "@/components/Music";
 import { getSpotifyData } from "@/lib/spotify-data";
+import PageBackdrop from "@/components/PageBackdrop";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import { text } from "@/lib/typography";
-
-// Lazy load SpotifyWidget to reduce initial bundle size
-const SpotifyWidget = dynamic(() => import("@/components/SpotifyWidget"), {
-  ssr: true,
-  loading: () => (
-    <div className="rounded-xl bg-neutral-800 border border-neutral-700 p-4 sm:p-5 md:p-6 animate-pulse">
-      <div className="h-32 bg-neutral-700 rounded-lg"></div>
-    </div>
-  ),
-});
 
 export const metadata: Metadata = {
   title: "About – Pryce Tharpe",
   description: "About Pryce Tharpe: AI Acceleration Fellow at Eli Lilly and Computer Engineering graduate of Purdue.",
   alternates: { canonical: '/about' },
 };
+
+const photos = [
+  { name: "Japan", href: "/photography/japan", src: "/images/about/japan-crossing.jpg", alt: "People with umbrellas waiting at a railway crossing as a train passes" },
+  { name: "Denver", href: "/photography/denver", src: "/images/about/denver.jpg", alt: "The neon sign on Union Station at night" },
+  { name: "Wildlife", href: "/photography/wildlife", src: "/images/about/butterfly.jpg", alt: "A yellow swallowtail butterfly on a clover flower" },
+];
 
 // DEV PORTFOLIO ABOUT PAGE
 // This is the professional about page for the development portfolio
@@ -28,7 +26,8 @@ export const metadata: Metadata = {
 export default async function About() {
   const spotifyData = await getSpotifyData();
   return (
-    <main id="main" className="bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-8 sm:py-10 md:py-12 min-h-screen">
+    <main id="main" data-accent="about" className="relative isolate text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-8 sm:py-10 md:py-12 min-h-screen">
+      <PageBackdrop page="about" />
 
       <ScrollFadeIn>
         {/* Hero Section */}
@@ -39,13 +38,13 @@ export default async function About() {
 
           {/* Quick Facts */}
           <div className="flex flex-wrap justify-center gap-3">
-            <span className="px-4 py-2 text-sm font-medium bg-cyan-900/30 text-cyan-300 rounded-xl border border-cyan-700/50">
+            <span className="px-4 py-2 text-sm font-medium bg-accent-900/30 text-accent-300 rounded-xl border border-accent-700/50">
               Purdue &apos;26 — Computer Engineering
             </span>
-            <span className="px-4 py-2 text-sm font-medium bg-cyan-900/30 text-cyan-300 rounded-xl border border-cyan-700/50">
+            <span className="px-4 py-2 text-sm font-medium bg-accent-900/30 text-accent-300 rounded-xl border border-accent-700/50">
               AI Acceleration Fellow @ Eli Lilly
             </span>
-            <span className="px-4 py-2 text-sm font-medium bg-cyan-900/30 text-cyan-300 rounded-xl border border-cyan-700/50">
+            <span className="px-4 py-2 text-sm font-medium bg-accent-900/30 text-accent-300 rounded-xl border border-accent-700/50">
               Full-Stack · AI · Cloud
             </span>
           </div>
@@ -68,7 +67,7 @@ export default async function About() {
               </p>
               <p>
                 Right now I&apos;m focused on my fellowship at Eli Lilly, studying software architecture, and working on how to use AI effectively in software, like{" "}
-                <Link href="/projects/kelsier" className="text-cyan-400 hover:text-cyan-300 transition-colors">Kelsier</Link>, a terminal workspace for running several coding agents at once.
+                <Link href="/projects/kelsier" className="text-accent-400 hover:text-accent-300 transition-colors">Kelsier</Link>, a terminal workspace for running several coding agents at once.
               </p>
             </div>
           </section>
@@ -83,24 +82,34 @@ export default async function About() {
             </h2>
             <div className="space-y-4 text-neutral-300 leading-relaxed mb-8">
               <p>
-                Outside of software, I shoot photography, build custom PCs, and play guitar and bass. I also built a <Link href="/photography" className="text-cyan-400 hover:text-cyan-300 transition-colors">photography portfolio</Link> alongside this site.
+                Outside of software, I shoot photography, build custom PCs, and play guitar and bass. I also built a <Link href="/photography" className="text-accent-400 hover:text-accent-300 transition-colors">photography portfolio</Link> alongside this site.
               </p>
             </div>
 
 
-            {/* Spotify Widget */}
-            {spotifyData && (
-              <div className="mb-8">
-                <p className="text-neutral-300 text-center mb-6 max-w-2xl mx-auto">
-                  Here&apos;s what I&apos;ve been listening to.
-                </p>
-                <SpotifyWidget data={spotifyData} />
-              </div>
-            )}
+            <ul className="grid grid-cols-3 gap-2 sm:gap-4">
+              {photos.map((photo) => (
+                <li key={photo.name}>
+                  <Link href={photo.href} className="group block">
+                    <div className="overflow-hidden rounded-lg">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={828}
+                        height={552}
+                        sizes="(min-width: 896px) 290px, 32vw"
+                        className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <p className="mt-2 text-sm text-neutral-300 transition-colors group-hover:text-accent-300">{photo.name}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         </ScrollFadeIn>
 
-
+        <Music data={spotifyData} />
       </div>
     </main>
   );
