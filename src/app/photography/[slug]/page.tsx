@@ -5,9 +5,9 @@ import PhotoNav from '@/components/PhotoNav';
 import PhotoGallery from '@/components/PhotoGallery';
 import PhotoFooter from '@/components/photography/PhotoFooter';
 import PlaceCard from '@/components/photography/PlaceCard';
-import { getAllCollections, getCollection } from '@/lib/collections';
+import { getAllCollections, getCollection, type Collection } from '@/lib/collections';
 import { heroTransitionName } from '@/lib/photoTransitionName';
-import { getCollectionCover, getCollectionPhotos, getDiscoveredCollectionSlugs, getCollectionCoverUrl } from '@/lib/cloudinary';
+import { getCollectionCover, getCollectionPhotos, getDiscoveredCollectionSlugs, pickCover } from '@/lib/cloudinary';
 import type { Metadata } from 'next';
 
 export const revalidate = 3600;
@@ -25,7 +25,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const collection = await getCollection(slug);
   if (!collection) return {};
-  const cover = await getCollectionCoverUrl(collection.folder);
+  const cover = (await getCollectionCover(collection.folder, collection.cover))?.photo;
 
   const yearSuffix = collection.year ? ` (${collection.year})` : '';
   const title = `${collection.title}${yearSuffix} – Photography – Pryce Tharpe`;
@@ -66,13 +66,21 @@ export default async function CollectionPage({
   const collection = await getCollection(slug);
   if (!collection) notFound();
 
-  const [photos, cover, collections] = await Promise.all([
+  const [photos, collections] = await Promise.all([
     getCollectionPhotos(collection.folder),
-    getCollectionCover(collection.folder, collection.cover),
     getAllCollections(),
   ]);
-  const next = collections[(collections.findIndex((c) => c.slug === slug) + 1) % collections.length];
-  const nextCover = next && next.slug !== slug ? await getCollectionCover(next.folder, next.cover) : null;
+  const cover = pickCover(photos, collection.cover);
+  const position = collections.findIndex((c) => c.slug === slug);
+  const others = [...collections.slice(position + 1), ...collections.slice(0, position)];
+  let next: { collection: Collection; cover: NonNullable<Awaited<ReturnType<typeof getCollectionCover>>> } | null = null;
+  for (const other of others) {
+    const otherCover = await getCollectionCover(other.folder, other.cover);
+    if (otherCover) {
+      next = { collection: other, cover: otherCover };
+      break;
+    }
+  }
 
   return (
     <>
@@ -94,8 +102,8 @@ export default async function CollectionPage({
       <main style={{ viewTransitionName: 'photo-main' }} className="min-h-screen bg-neutral-900 text-white">
         <section className={`relative flex items-end overflow-hidden ${cover ? 'h-[82svh] min-h-[480px]' : 'pt-32'}`}>
           {cover && (
-            <div className="absolute inset-0" style={{ viewTransitionName: heroTransitionName(cover.photo.id) }}>
-              <Image src={cover.photo.url} alt="" fill priority quality={90} sizes="max(100vw, 123vh)" className="object-cover" />
+            <div className="absolute inset-0" style={{ viewTransitionName: heroTransitionName(cover.id) }}>
+              <Image src={cover.url} alt="" fill priority quality={90} sizes="max(100vw, 123vh)" className="object-cover" />
               <div className="absolute inset-0 bg-[url(/images/photography/opening-fade.png)] bg-[length:64px_100%]" />
             </div>
           )}
@@ -115,10 +123,10 @@ export default async function CollectionPage({
           <PhotoGallery photos={photos} />
         </section>
 
-        {nextCover && (
+        {next && (
           <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-8">
             <p className="mb-4 text-base text-neutral-300">Next</p>
-            <PlaceCard collection={next} cover={nextCover} wide />
+            <PlaceCard collection={next.collection} cover={next.cover} wide />
           </section>
         )}
 

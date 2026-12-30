@@ -241,12 +241,13 @@ export async function getFeaturedPhotos(): Promise<CloudinaryPhoto[]> {
   return getCollectionPhotos('featured');
 }
 
+export function pickCover(photos: CloudinaryPhoto[], coverId?: string): CloudinaryPhoto | undefined {
+  return photos.find((p) => p.id === coverId) ?? photos.find((p) => p.aspectRatio > 1.3) ?? photos[0];
+}
+
 export async function getCollectionCover(folder: string, coverId?: string): Promise<{ photo: CloudinaryPhoto; count: number } | null> {
   const photos = await getCollectionPhotos(folder);
-  const photo =
-    photos.find((p) => p.id === coverId) ??
-    photos.find((p) => p.aspectRatio > 1.3) ??
-    photos[0];
+  const photo = pickCover(photos, coverId);
   return photo ? { photo, count: photos.length } : null;
 }
 

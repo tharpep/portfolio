@@ -41,7 +41,7 @@ export default async function Photography() {
   const places = await Promise.all(
     collections.map(async (collection) => ({ collection, cover: await getCollectionCover(collection.folder, collection.cover) }))
   );
-  const opening = featured.find((photo) => photo.aspectRatio > 1.3) ?? places[0]?.cover?.photo;
+  const opening = featured.find((photo) => photo.aspectRatio > 1.3) ?? places.find((place) => place.cover)?.cover?.photo;
 
   return (
     <>
@@ -71,6 +71,7 @@ export default async function Photography() {
         </section>
 
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:grid-cols-2 sm:gap-6 sm:px-8">
+          {places.length === 0 && <p className="text-neutral-300">The photos aren&apos;t loading right now.</p>}
           {places.map(({ collection, cover }, index) => (
             <PlaceCard
               key={collection.slug}

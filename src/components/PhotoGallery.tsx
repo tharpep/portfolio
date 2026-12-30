@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState, useEffect, useRef, KeyboardEvent } from 'react';
-import { flushSync } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { motion, AnimatePresence, type Variants } from 'motion/react';
 import type { CloudinaryPhoto, ExifData } from '@/lib/cloudinary';
 import { photoTransitionName } from '@/lib/photoTransitionName';
@@ -77,7 +77,9 @@ interface PhotoGalleryProps {
   photos: CloudinaryPhoto[];
 }
 
-export default function PhotoGallery({ photos }: PhotoGalleryProps) {
+export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
+  const rows = splitIntoRows(unordered);
+  const photos = rows.flat();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const lightboxRef = useRef<HTMLDivElement>(null);
@@ -177,8 +179,6 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
     );
   }
 
-  const rows = splitIntoRows(photos);
-
   return (
     <>
       <div className="space-y-4 sm:space-y-6">
@@ -196,7 +196,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
                   <button
                     key={photo.id}
                     onClick={(e) => openLightbox(index, e.currentTarget)}
-                    style={{ flex: `${photo.aspectRatio} 1 0%` }}
+                    style={{ flex: `${isPair ? photo.aspectRatio : 1} 1 0%` }}
                     className="block min-w-0 cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label={`View ${photo.title}`}
                   >
@@ -222,7 +222,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
       </div>
 
       {/* Lightbox */}
-      {lightboxIndex !== null && (
+      {lightboxIndex !== null && createPortal(
         <div
           ref={lightboxRef}
           role="dialog"
@@ -337,7 +337,8 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
               })()}
             </AnimatePresence>
           </motion.div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

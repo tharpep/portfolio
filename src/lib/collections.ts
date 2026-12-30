@@ -7,7 +7,6 @@ export interface Collection {
   title: string;
   year: string;
   description: string;
-  featured?: boolean;
   location?: string;
   camera?: string;
   cover?: string;
@@ -18,7 +17,6 @@ export interface Collection {
 // To add a new collection: just upload to Cloudinary. No entry needed here.
 export const collectionOverrides: Record<string, Partial<Collection>> = {
   'nyc-2025': {
-    featured: true,
     location: 'Manhattan, Brooklyn',
     camera: 'Sony A7C',
   },
@@ -56,11 +54,6 @@ export async function getAllCollections(): Promise<Collection[]> {
   collections.sort(
     (a, b) => b.year.localeCompare(a.year) || a.title.localeCompare(b.title)
   );
-
-  // Auto-feature the newest if none explicitly marked
-  if (!collections.some((c) => c.featured) && collections.length > 0) {
-    collections[0] = { ...collections[0], featured: true };
-  }
 
   return collections;
 }
