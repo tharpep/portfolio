@@ -49,7 +49,7 @@ export default function SystemDiagram({ map, title }: { map: SystemMap; title: s
         ))}
       </ul>
 
-      <figcaption className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-neutral-400">
+      <figcaption className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-neutral-300">
         {Object.values(kinds).map((kind) => (
           <span key={kind.label} className="inline-flex items-center gap-2">
             <svg viewBox="0 0 8 8" className="size-2" aria-hidden="true"><circle cx="4" cy="4" r="4" className={kind.stripe} /></svg>

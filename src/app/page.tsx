@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const ambient = [{ id: "intro", url: "/images/denver-mountains.jpg" }];
 
 export default function Home() {
-  preload("/images/hero-mask.png", { as: "image", fetchPriority: "high" });
+  preload("/images/hero-mask.png", { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
   const featuredProjects = getFeaturedProjects();
   const projectCount = getListedCount();
 

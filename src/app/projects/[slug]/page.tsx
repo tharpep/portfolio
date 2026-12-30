@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </header>
 
                 {/* Divider */}
-                <div className="h-px bg-neutral-800 mb-10"></div>
+                <div className="h-px bg-neutral-700 mb-10"></div>
 
                 {/* Hero Image */}
                 {project.images && project.images.length > 0 && (
@@ -262,7 +262,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 {/* Secondary Images (if more than 1 image) */}
                 {project.images && project.images.length > 1 && (
                     <ScrollFadeIn>
-                        <section className="mt-10 pt-8 border-t border-neutral-800">
+                        <section className="mt-10 pt-8 border-t border-neutral-700">
                             <h2 className={`${text.subTitle} mb-4`}>Additional Screenshots</h2>
                             <div className="space-y-6">
                                 {project.images.slice(1).map((image, index) => (

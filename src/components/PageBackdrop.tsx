@@ -10,7 +10,7 @@ export default function PageBackdrop({ page }: { page: BackdropPage }) {
   const fades = [fadeDown, fadeAcross].filter(Boolean).map((fade) => `/images/backdrops/${fade}`);
 
   if (atTop) {
-    for (const fade of fades) preload(fade, { as: "image", fetchPriority: "high" });
+    for (const fade of fades) preload(fade, { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
   }
 
   return (

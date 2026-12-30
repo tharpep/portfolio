@@ -10,12 +10,12 @@ export interface AmbientPhoto {
 
 const SETTLE_MS = 150;
 
-function Glow({ url, onCovered }: { url: string; onCovered: () => void }) {
+function Glow({ url, first, onCovered }: { url: string; first: boolean; onCovered: () => void }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <div
-      className={`absolute inset-0 bg-neutral-900 transition-opacity duration-[1200ms] ease-in-out ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      className={`absolute inset-0 bg-neutral-900 transition-opacity ease-in-out ${first ? 'duration-200' : 'duration-[1200ms]'} ${loaded ? 'opacity-100' : 'opacity-0'}`}
       onTransitionEnd={onCovered}
     >
       <Image
@@ -66,6 +66,7 @@ export default function AmbientBackdrop({ photos }: { photos: AmbientPhoto[] }) 
         <Glow
           key={key}
           url={photo.url}
+          first={key === 0}
           onCovered={() => setLayers((current) => current.filter((layer) => layer.key >= key))}
         />
       ))}
