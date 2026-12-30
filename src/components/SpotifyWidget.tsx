@@ -98,11 +98,11 @@ export default function SpotifyWidget({ data }: SpotifyWidgetProps) {
           </div>
         </div>
 
-        {/* Top 5 Artists This Year - Hidden on mobile (data: Spotify medium_term ~6 months) */}
+        {/* Top 5 Artists Last 6 Months - Hidden on mobile */}
         <div className="hidden md:block">
           <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
             <span className="text-green-400">Top 5</span>
-            Artists This Year
+            Artists Last 6 Months
           </h3>
           <div className="space-y-3">
             {data.topArtistsYear.map((artist, index) => (
