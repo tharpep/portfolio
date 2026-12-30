@@ -64,13 +64,5 @@
     "artists": "Phantogram",
     "albumImage": "https://i.scdn.co/image/ab67616d0000b2732b9ba6e48a59fedf157ce0f0",
     "spotifyUrl": "https://open.spotify.com/track/5UKj2UGT4AMc1GMLk5S5sw"
-  },
-  "weeklyListening": {
-    "totalMs": 400255,
-    "trackCount": 2
-  },
-  "ytdListening": {
-    "totalMs": 1892724193,
-    "trackCount": 9078
   }
 }

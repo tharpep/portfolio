@@ -2,7 +2,7 @@ name: Update Spotify Data
 
 on:
   schedule:
-    # Run every 2 hours to accumulate play history (50-track API cap per poll)
+    # Run every 2 hours
     - cron: '0 */2 * * *'
   workflow_dispatch: # Allow manual triggering
 
@@ -50,7 +50,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add src/data/spotify-data.json src/data/spotify-history.json src/data/spotify-archive.json
+          git add src/data/spotify-data.json
           git commit -m "Update Spotify data [skip ci]"
           git push
       
