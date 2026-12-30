@@ -28,8 +28,7 @@ export default function Projects() {
             </h1>
           </div>
           <p className="text-xl text-neutral-300 leading-relaxed max-w-4xl mx-auto">
-            Projects spanning data pipelines, AI systems, full-stack development, and research.
-            From embedded systems to cloud automation, these reflect what I&apos;ve built and learned.
+            Things I&apos;m building now, projects from Purdue, and a few others.
           </p>
         </section>
 
