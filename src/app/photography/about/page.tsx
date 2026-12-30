@@ -45,7 +45,7 @@ export default async function PhotographyAbout() {
         {photo && (
           <div className="relative h-[62svh] overflow-hidden md:absolute md:inset-y-0 md:left-0 md:h-auto md:w-[60%]">
             <div className="absolute inset-0 [mask-image:url(/images/photography/about-soft-down.png)] [mask-size:100%_100%] md:[mask-image:url(/images/photography/about-soft-across.png)]">
-              <Image src={photo.url} alt="" fill sizes="128px" className="scale-110 object-cover blur-2xl" />
+              <Image src={photo.url} alt="" fill sizes="128px" className="scale-125 object-cover blur-2xl" />
             </div>
             <Image
               src={photo.url}
