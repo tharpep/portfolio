@@ -43,11 +43,13 @@ function spreadEnds(ends: End[]) {
   }
   for (const group of groups.values()) {
     group.sort((a, b) => centre(a.other) - centre(b.other));
+    const room = group[0].box.w - 24;
+    const gap = Math.min(PORT_GAP, room / Math.max(group.length - 1, 1));
     group.forEach((end, i) => {
       const { box, other } = end;
       end.x = box.wide
         ? wideEndX(box, other)
-        : centre(box) + (i - (group.length - 1) / 2) * PORT_GAP;
+        : centre(box) + (i - (group.length - 1) / 2) * gap;
       if (box.wide && i > 0) end.x = Math.max(end.x, group[i - 1].x + PORT_GAP);
     });
   }
@@ -63,13 +65,14 @@ export function layOut(map: SystemMap) {
     const { row, col, span = 1 } = place!;
     return [id, { id, x: col * pitch, y: row * ROW, w: span * pitch - GAP, h: CARD_HEIGHT, wide: span > 1 }];
   }));
-  for (const { id, name, sub = "" } of placed) {
+  for (const { id, name, sub = "", place } of placed) {
+    if (place!.row < 0 || place!.col < 0) throw new Error(`[map] "${id}" is placed off the top or left edge`);
     const room = boxes.get(id)!.w - 20;
     if (name.length * 8.2 > room || sub.length * 6 > room) throw new Error(`[map] the text on "${id}" is too long for its card`);
   }
   const all = [...boxes.values()];
   all.forEach((a, i) => all.slice(i + 1).forEach((b) => {
-    if (a.y === b.y && a.x < b.x + b.w && b.x < a.x + a.w) throw new Error(`[map] "${a.id}" and "${b.id}" overlap`);
+    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) throw new Error(`[map] "${a.id}" and "${b.id}" overlap`);
   }));
 
   const pairs = map.links.map(([from, to]) => {
