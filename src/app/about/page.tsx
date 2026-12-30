@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const photos = [
-  { name: "Japan", href: "/photography/japan", src: "/images/about/japan.jpg", alt: "People with umbrellas waiting at a railway crossing as a train passes" },
+  { name: "Japan", href: "/photography/japan", src: "/images/about/japan-crossing.jpg", alt: "People with umbrellas waiting at a railway crossing as a train passes" },
   { name: "Denver", href: "/photography/denver", src: "/images/about/denver.jpg", alt: "The neon sign on Union Station at night" },
   { name: "Wildlife", href: "/photography/wildlife", src: "/images/about/butterfly.jpg", alt: "A yellow swallowtail butterfly on a clover flower" },
 ];
