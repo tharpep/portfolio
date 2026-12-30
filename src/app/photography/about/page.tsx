@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const cover = await getCollectionCoverUrl('about');
 
   const ogImages = cover
-    ? [{ url: cover.url, width: 1600, height: Math.round(1600 / cover.aspectRatio), alt: 'Pryce Tharpe' }]
+    ? [{ url: cover.url, width: 1600, height: Math.round(1600 / cover.aspectRatio), alt: 'Railway lines running through a city toward a lake' }]
     : [];
 
   return {

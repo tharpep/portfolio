@@ -36,7 +36,7 @@ function Glow({ url, onCovered }: { url: string; onCovered: () => void }) {
 }
 
 export default function AmbientBackdrop({ photos }: { photos: AmbientPhoto[] }) {
-  const [layers, setLayers] = useState(photos.slice(0, 1));
+  const [layers, setLayers] = useState(photos.slice(0, 1).map((photo) => ({ photo, key: 0 })));
 
   useEffect(() => {
     let settle: ReturnType<typeof setTimeout>;
@@ -48,7 +48,9 @@ export default function AmbientBackdrop({ photos }: { photos: AmbientPhoto[] }) 
         clearTimeout(settle);
         settle = setTimeout(() => {
           setLayers((current) =>
-            current.at(-1)?.id === photo.id ? current : [...current.filter((p) => p.id !== photo.id).slice(-2), photo]
+            current[current.length - 1].photo.id === photo.id
+              ? current
+              : [current[0], ...current.slice(1).slice(-1), { photo, key: current[current.length - 1].key + 1 }]
           );
         }, SETTLE_MS);
       },
@@ -65,11 +67,11 @@ export default function AmbientBackdrop({ photos }: { photos: AmbientPhoto[] }) 
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {layers.map((photo) => (
+      {layers.map(({ photo, key }) => (
         <Glow
-          key={photo.id}
+          key={key}
           url={photo.url}
-          onCovered={() => setLayers((current) => current.slice(current.findIndex((p) => p.id === photo.id)))}
+          onCovered={() => setLayers((current) => current.filter((layer) => layer.key >= key))}
         />
       ))}
       <div className="absolute inset-0 bg-[url(/images/photography/grain.png)]" />
