@@ -1,29 +1,52 @@
 import Image from "next/image";
-import { reading, watching } from "@/data/now";
+import { reading, readingNext, watching, type NowEntry } from "@/data/now";
 import { getSpotifyData } from "@/lib/spotify-data";
+
+function Entry({ title, by }: NowEntry) {
+  return (
+    <div className="min-w-0">
+      <span className="block font-medium leading-snug text-white">{title}</span>
+      {by && <span className="block text-sm text-neutral-300">{by}</span>}
+    </div>
+  );
+}
 
 export default async function RightNow() {
   const song = (await getSpotifyData())?.topTracksWeek[0];
-  const items: { label: string; title: string; by: string; image?: string }[] = [
-    ...(song ? [{ label: "Listening", title: song.name, by: song.artists, image: song.albumImage }] : []),
-    { label: "Watching", ...watching },
-    { label: "Reading", ...reading },
-  ];
+  const column = "border-t border-neutral-700 pt-4";
+  const label = "text-sm text-accent-300";
 
   return (
     <dl className="mt-8 grid gap-6 sm:auto-cols-fr sm:grid-flow-col">
-      {items.map(({ label, title, by, image }) => (
-        <div key={label} className="border-t border-neutral-700 pt-4">
-          <dt className="text-sm text-accent-300">{label}</dt>
+      {song && (
+        <div className={column}>
+          <dt className={label}>Listening</dt>
           <dd className="mt-1 flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <span className="block font-medium leading-snug text-white">{title}</span>
-              <span className="block text-sm text-neutral-300">{by}</span>
-            </div>
-            {image && <Image src={image} alt="" width={64} height={64} className="size-14 rounded" />}
+            <Entry title={song.name} by={song.artists} />
+            {song.albumImage && <Image src={song.albumImage} alt="" width={64} height={64} className="size-14 rounded" />}
           </dd>
         </div>
-      ))}
+      )}
+      <div className={column}>
+        <dt className={label}>Watching</dt>
+        {watching.map((show) => (
+          <dd key={show.title} className="mt-1">
+            <Entry {...show} />
+          </dd>
+        ))}
+      </div>
+      <div className={column}>
+        <dt className={label}>Reading</dt>
+        {reading.map((book) => (
+          <dd key={book.title} className="mt-1 [&+dd]:mt-3">
+            <Entry {...book} />
+          </dd>
+        ))}
+        <dt className={`${label} mt-4`}>Next up</dt>
+        <dd className="mt-1">
+          <Entry {...readingNext} />
+        </dd>
+      </div>
     </dl>
   );
 }
