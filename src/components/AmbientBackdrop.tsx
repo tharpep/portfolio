@@ -15,7 +15,7 @@ function Glow({ url, onCovered }: { url: string; onCovered: () => void }) {
 
   return (
     <div
-      className={`absolute inset-0 bg-neutral-900 transition-opacity duration-[1200ms] ease-in-out motion-reduce:transition-none ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      className={`absolute inset-0 bg-neutral-900 transition-opacity duration-[1200ms] ease-in-out ${loaded ? 'opacity-100' : 'opacity-0'}`}
       onTransitionEnd={onCovered}
     >
       <Image

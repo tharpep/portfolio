@@ -90,7 +90,7 @@ export default function Nav() {
                     key={link.href}
                     href={link.href}
                     className={`relative text-base font-medium transition-all duration-200 ease-out ${isActive
-                        ? 'text-accent-300'
+                        ? 'text-accent-200'
                         : 'text-neutral-100 hover:text-white'
                       } after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-accent-400 after:transition-transform after:duration-200 after:ease-out ${isActive
                         ? 'after:scale-x-100'
@@ -112,7 +112,7 @@ export default function Nav() {
             <button
               ref={menuButtonRef}
               onClick={toggleMobileMenu}
-              className="md:hidden p-2 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800/40 transition-colors"
+              className="md:hidden p-2 text-neutral-100 hover:text-white rounded-lg hover:bg-neutral-800/40 transition-colors"
               aria-label="Toggle mobile menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
