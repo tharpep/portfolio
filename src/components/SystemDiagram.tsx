@@ -10,7 +10,9 @@ export default function SystemDiagram({ map, title }: { map: SystemMap; title: s
   const { width, height, boxes, lines } = layOut(map);
   const nodes = map.nodes.filter((node) => boxes.has(node.id));
   const name = (id: string) => nodes.find((node) => node.id === id)?.name;
-  const rows = [...new Set(nodes.map((node) => node.place!.row))].sort((a, b) => a - b);
+  const sources = nodes
+    .filter((node) => map.links.some(([from]) => from === node.id))
+    .sort((a, b) => a.place!.row - b.place!.row || a.place!.col - b.place!.col);
 
   return (
     <figure>
@@ -36,23 +38,15 @@ export default function SystemDiagram({ map, title }: { map: SystemMap; title: s
         })}
       </svg>
 
-      <div aria-hidden="true" className="md:hidden">
-        {rows.map((row, i) => (
-          <div key={row}>
-            {i > 0 && <p className="py-1.5 text-center text-cyan-400">↓</p>}
-            <div className="flex flex-wrap justify-center gap-2">
-              {nodes.filter((node) => node.place!.row === row).sort((a, b) => a.place!.col - b.place!.col).map((node) => (
-                <span key={node.id} className={`rounded-md border border-l-[3px] border-white/10 px-3 py-1.5 text-sm font-medium text-white ${kinds[node.kind].chip}`}>
-                  {node.name}
-                </span>
-              ))}
-            </div>
-          </div>
+      <ul className="space-y-2 md:sr-only" aria-label={`${title}: what connects to what`}>
+        {sources.map((node) => (
+          <li key={node.id} className={`rounded-md border border-l-[3px] border-white/10 px-3 py-2 text-sm ${kinds[node.kind].chip}`}>
+            <span className="font-semibold text-white">{node.name}</span>
+            <span className="text-cyan-400" aria-hidden="true"> → </span>
+            <span className="sr-only"> connects to </span>
+            <span className="text-neutral-300">{map.links.filter(([from]) => from === node.id).map(([, to]) => name(to)).join(", ")}</span>
+          </li>
         ))}
-      </div>
-
-      <ul className="sr-only" aria-label={`${title}: what connects to what`}>
-        {map.links.map(([from, to]) => <li key={`${from}-${to}`}>{name(from)} connects to {name(to)}</li>)}
       </ul>
 
       <figcaption className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-neutral-400">
