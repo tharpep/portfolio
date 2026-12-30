@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Link } from "@/components/PageTransitions";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import ProjectGrid from "@/components/ProjectGrid";
+import { getHomeLessons, lessonGroups } from "@/data/lessons";
 import { getFeaturedProjects, getListedCount } from "@/lib/getProjects";
 import { text } from "@/lib/typography";
 
@@ -89,6 +90,35 @@ export default function Home() {
           </section>
         </ScrollFadeIn>
 
+
+        <ScrollFadeIn>
+          <section className="mb-12 md:mb-16">
+            <h2 className={`${text.sectionTitle} mb-6 md:mb-8 text-center`}>
+              Things I learned
+            </h2>
+            <ul className="max-w-6xl mx-auto grid gap-4 md:grid-cols-3 md:gap-6">
+              {getHomeLessons().map((lesson) => (
+                <li key={lesson.id}>
+                  <Link
+                    href={`/learned#${lesson.id}`}
+                    className="flex h-full items-center rounded-xl border border-neutral-700 bg-neutral-800/30 p-5 font-medium text-neutral-100 transition-colors hover:border-cyan-500/50 hover:text-cyan-300"
+                  >
+                    {lesson.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="text-center mt-8">
+              <Link
+                href="/learned"
+                className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors text-lg group"
+              >
+                All {lessonGroups.flatMap((group) => group.lessons).length} lessons
+                <span className="inline-block group-hover:translate-x-1 transition-transform duration-300 ease-out ml-1">→</span>
+              </Link>
+            </div>
+          </section>
+        </ScrollFadeIn>
 
         {/* ─────────── Current Work ─────────── */}
         <ScrollFadeIn>
