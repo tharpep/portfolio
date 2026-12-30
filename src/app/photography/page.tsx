@@ -42,7 +42,7 @@ export default async function Photography() {
   const places = await Promise.all(
     collections.map(async (collection) => ({ collection, cover: await getCollectionCover(collection.folder, collection.cover) }))
   );
-  const opening = (await getOpeningPhoto()) ?? places.find((place) => place.cover)?.cover?.photo;
+  const opening = await getOpeningPhoto();
   const ambient = [opening, ...places.map((place) => place.cover?.photo)]
     .filter((photo) => photo !== undefined)
     .map(({ id, url }) => ({ id, url }));

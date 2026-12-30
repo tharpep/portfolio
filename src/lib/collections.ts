@@ -1,5 +1,5 @@
 import { generateCollectionMetadata } from './ai-metadata';
-import { getCollectionPhotos, getDiscoveredCollections, type CloudinaryPhoto } from './cloudinary';
+import { getCollectionPhotos, getDiscoveredCollections, pickCover, type CloudinaryPhoto } from './cloudinary';
 
 export interface Collection {
   slug: string;
@@ -78,7 +78,16 @@ export async function getCollection(slug: string): Promise<Collection | null> {
 }
 
 export async function getOpeningPhoto(): Promise<CloudinaryPhoto | undefined> {
-  const folder = (await getDiscoveredCollections()).find((d) => d.slug === openingPhoto.slug)?.folder;
+  const collections = await getAllCollections();
+  const folder = collections.find((c) => c.slug === openingPhoto.slug)?.folder;
   const chosen = folder && (await getCollectionPhotos(folder)).find((photo) => photo.id === openingPhoto.id);
-  return chosen || (await getCollectionPhotos('featured')).find((photo) => photo.aspectRatio > 1.3);
+  if (chosen) return chosen;
+
+  const featured = (await getCollectionPhotos('featured')).find((photo) => photo.aspectRatio > 1.3);
+  if (featured) return featured;
+
+  for (const collection of collections) {
+    const cover = pickCover(await getCollectionPhotos(collection.folder), collection.cover);
+    if (cover) return cover;
+  }
 }

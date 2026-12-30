@@ -2,23 +2,26 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 export interface AmbientPhoto {
   id: string;
   url: string;
 }
 
-function Glow({ url }: { url: string }) {
+const SETTLE_MS = 150;
+
+function Glow({ url, onCovered }: { url: string; onCovered: () => void }) {
   const [loaded, setLoaded] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   return (
     <motion.div
-      className="absolute inset-0"
+      className="absolute inset-0 bg-neutral-900"
       initial={{ opacity: 0 }}
       animate={{ opacity: loaded ? 1 : 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 1.2, ease: 'easeInOut' }}
+      transition={{ duration: reducedMotion ? 0 : 1.2, ease: 'easeInOut' }}
+      onAnimationComplete={() => loaded && onCovered()}
     >
       <Image
         src={url}
@@ -33,28 +36,42 @@ function Glow({ url }: { url: string }) {
 }
 
 export default function AmbientBackdrop({ photos }: { photos: AmbientPhoto[] }) {
-  const [activeId, setActiveId] = useState<string | undefined>(photos[0]?.id);
-  const active = photos.find((photo) => photo.id === activeId) ?? photos[0];
+  const [layers, setLayers] = useState(photos.slice(0, 1));
 
   useEffect(() => {
+    let settle: ReturnType<typeof setTimeout>;
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries.find((e) => e.isIntersecting);
-        if (entry) setActiveId((entry.target as HTMLElement).dataset.ambient);
+        const photo = photos.find((p) => p.id === (entry?.target as HTMLElement | undefined)?.dataset.ambient);
+        if (!photo) return;
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          setLayers((current) =>
+            current.at(-1)?.id === photo.id ? current : [...current.filter((p) => p.id !== photo.id).slice(-2), photo]
+          );
+        }, SETTLE_MS);
       },
       { rootMargin: '-49% 0px -49% 0px' }
     );
     document.querySelectorAll('[data-ambient]').forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    return () => {
+      clearTimeout(settle);
+      observer.disconnect();
+    };
   }, [photos]);
 
-  if (!active) return null;
+  if (layers.length === 0) return null;
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <AnimatePresence initial={false}>
-        <Glow key={active.id} url={active.url} />
-      </AnimatePresence>
+      {layers.map((photo) => (
+        <Glow
+          key={photo.id}
+          url={photo.url}
+          onCovered={() => setLayers((current) => current.slice(current.findIndex((p) => p.id === photo.id)))}
+        />
+      ))}
       <div className="absolute inset-0 bg-[url(/images/photography/grain.png)]" />
     </div>
   );

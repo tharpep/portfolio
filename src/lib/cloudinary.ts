@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import 'server-only';
 import { v2 as cloudinary } from 'cloudinary';
 import { unstable_cache } from 'next/cache';
@@ -132,7 +133,7 @@ const generateBlurDataURL = unstable_cache(
   { revalidate: 86400 } // blur placeholders never change — cache 24h
 );
 
-export async function getCollectionPhotos(slug: string): Promise<CloudinaryPhoto[]> {
+async function fetchCollectionPhotos(slug: string): Promise<CloudinaryPhoto[]> {
   if (!process.env.CLOUDINARY_API_KEY) return [];
   try {
     const allResources: CloudinaryResource[] = [];
@@ -236,6 +237,8 @@ export async function getDiscoveredCollectionSlugs(): Promise<string[]> {
   const collections = await getDiscoveredCollections();
   return collections.map((c) => c.slug);
 }
+
+export const getCollectionPhotos = cache(fetchCollectionPhotos);
 
 export function pickCover(photos: CloudinaryPhoto[], coverId?: string): CloudinaryPhoto | undefined {
   return photos.find((p) => p.id === coverId) ?? photos.find((p) => p.aspectRatio > 1.3) ?? photos[0];

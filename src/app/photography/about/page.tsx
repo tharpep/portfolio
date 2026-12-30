@@ -46,7 +46,7 @@ export default async function PhotographyAbout() {
           <div className="relative h-[62svh] md:absolute md:inset-y-0 md:left-0 md:h-auto md:w-[58%]">
             <Image
               src={photo.url}
-              alt=""
+              alt="Railway lines running through a city toward a lake, seen from high above"
               fill
               priority
               quality={90}
