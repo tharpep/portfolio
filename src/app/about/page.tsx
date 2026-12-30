@@ -84,14 +84,14 @@ export default async function About() {
                 AI is a tool, and I use it a lot. It helped me design this site. It also makes it easy to build faster than I can understand, and I&apos;m still working on that.
               </p>
               <p>
-                I don&apos;t support using AI to make art, especially art that someone is selling. I won&apos;t take money for anything AI helped me make artistically. Using it as a tool on your own work is different. I&apos;ve upscaled some of my photos in Lightroom, and they&apos;re still my photos.
+                I don&apos;t support generative AI for artistic work. I do support AI as a tool, as long as the artist is still the one creating.
               </p>
               <p>
-                I think the future of AI is on hardware people own, not in giant data centers. It&apos;s like a game built on a really expensive PC that runs badly on everyone else&apos;s. If AI had to fit on a normal computer, people would have to make it efficient. I&apos;m trying that myself with{" "}
-                <Link href="/projects/local-harness" className="text-accent-400 hover:text-accent-300 transition-colors">Local Harness</Link>, which runs on my own PC.
+                When I build with AI, I want the result to be effective and efficient. I think efficiency is AI&apos;s biggest problem. With a giant data center, it&apos;s easy to make a model better by making it bigger, and the art of optimization starts to get lost.
               </p>
               <p>
-                Needing that much hardware also leaves AI in the hands of a few big companies. I think that&apos;s where most of the ethical problems come from.
+                I think the future of AI is on hardware people own. I&apos;m working toward that with{" "}
+                <Link href="/projects/local-harness" className="text-accent-400 hover:text-accent-300 transition-colors">Local Harness</Link>, which runs AI models on my own PC.
               </p>
             </div>
           </section>
