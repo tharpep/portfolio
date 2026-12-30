@@ -1,7 +1,7 @@
-import { getProjectsByCategory, type ProjectCategory } from "@/lib/getProjects";
+import { getProjectGroups } from "@/lib/getProjects";
 import type { Metadata } from "next";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectGrid from "@/components/ProjectGrid";
 import { text } from "@/lib/typography";
 
 export const metadata: Metadata = {
@@ -12,36 +12,6 @@ export const metadata: Metadata = {
 
 // Enable static generation for better performance
 export const dynamic = 'force-static';
-
-function CategorySection({ category }: { category: ProjectCategory }) {
-  return (
-    <section className="mb-20">
-      <ScrollFadeIn>
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-8">
-            <h2 className={`${text.sectionTitle} mb-3`}>
-              {category.name}
-            </h2>
-            <p className="text-neutral-300 text-lg leading-relaxed max-w-3xl">
-              {category.description}
-            </p>
-          </div>
-
-          <div className="grid gap-4 md:gap-6 md:grid-cols-2 lg:grid-cols-2 items-stretch">
-            {category.projects.map((project) => (
-              <ScrollFadeIn key={project.slug} className="h-full">
-                <ProjectCard project={project} />
-              </ScrollFadeIn>
-            ))}
-          </div>
-        </div>
-      </ScrollFadeIn>
-    </section>
-  );
-}
-
-// Pre-compute categories at build time for better performance
-const categories = getProjectsByCategory();
 
 export default function Projects() {
   
@@ -63,12 +33,14 @@ export default function Projects() {
 
       </ScrollFadeIn>
 
-      {/* Project Categories */}
-      <div className="space-y-1">
-        {categories.map((category) => (
-          <CategorySection key={category.id} category={category} />
-        ))}
-      </div>
+      {getProjectGroups().map((group) => (
+        <section key={group.id} className="mb-16 max-w-6xl mx-auto">
+          <ScrollFadeIn>
+            <h2 className={`${text.sectionTitle} mb-6 md:mb-8`}>{group.name}</h2>
+            <ProjectGrid projects={group.projects} />
+          </ScrollFadeIn>
+        </section>
+      ))}
     </main>
   );
 }

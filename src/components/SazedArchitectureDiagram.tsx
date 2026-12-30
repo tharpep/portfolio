@@ -222,7 +222,7 @@ export default function SazedArchitectureDiagram() {
 
             <div className={`${styles.node} ${styles.nDb}`} id="postgres">
               <div className={styles.name}>PostgreSQL</div>
-              <div className={styles.stack}>GCP Cloud SQL · asyncpg pool</div>
+              <div className={styles.stack}>asyncpg pool</div>
               <div className={styles.desc}>
                 Long-term memory. Stores conversation history and extracted facts — surfaced automatically so context carries across sessions.
               </div>

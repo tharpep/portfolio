@@ -159,19 +159,57 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     </ScrollFadeIn>
                 )}
 
+                {/* Architecture Diagram */}
+                {project.architectureDiagram && (
+                    <ScrollFadeIn>
+                        <section className="mb-10">
+                            <h2 className={`${text.subTitle} mb-4`}>
+                                How it fits together
+                            </h2>
+                            {project.architectureDiagram.type === 'component' &&
+                             project.architectureDiagram.name === 'sazed' && (
+                                <SazedArchitectureDiagramWrapper />
+                            )}
+                        </section>
+                    </ScrollFadeIn>
+                )}
+
+                {project.parts && (
+                    <ScrollFadeIn>
+                        <section className="mb-10">
+                            <h2 className={`${text.subTitle} mb-4`}>The parts</h2>
+                            <dl className="grid gap-3 sm:grid-cols-2">
+                                {project.parts.map((part) => (
+                                    <div key={part.name} className="rounded-lg border border-neutral-800 bg-neutral-800/30 p-4">
+                                        <dt className="font-semibold text-white">{part.name}</dt>
+                                        <dd className="mt-1 text-sm text-neutral-300 leading-relaxed">
+                                            {part.text}
+                                            {part.slug && (
+                                                <Link href={`/projects/${part.slug}`} aria-label={`More about the ${part.name}`} className="ml-2 whitespace-nowrap text-cyan-300 hover:text-cyan-200 transition-colors">
+                                                    More →
+                                                </Link>
+                                            )}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
+                    </ScrollFadeIn>
+                )}
+
                 {/* Challenge / Solution / Result - New Format */}
                 {hasNewFormat ? (
                     <>
                         <ScrollFadeIn>
                             <section className="mb-8">
-                                <h2 className={`${text.subTitle} mb-3`}>Challenge</h2>
+                                <h2 className={`${text.subTitle} mb-3`}>Why I built it</h2>
                                 <p className="text-neutral-300 leading-relaxed">{project.challenge}</p>
                             </section>
                         </ScrollFadeIn>
 
                         <ScrollFadeIn>
                             <section className="mb-8">
-                                <h2 className={`${text.subTitle} mb-3`}>Solution</h2>
+                                <h2 className={`${text.subTitle} mb-3`}>What I did</h2>
                                 <div className="space-y-2">
                                     {project.solution?.map((point, index) => (
                                         <div key={index} className="flex items-start gap-3">
@@ -185,10 +223,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
                         <ScrollFadeIn>
                             <section className="mb-10">
-                                <h2 className={`${text.subTitle} mb-3`}>Result</h2>
+                                <h2 className={`${text.subTitle} mb-3`}>How it turned out</h2>
                                 <p className="text-neutral-300 leading-relaxed">{project.result}</p>
                             </section>
                         </ScrollFadeIn>
+
+                        {project.note && (
+                            <ScrollFadeIn>
+                                <section className="mb-10">
+                                    <h2 className={`${text.subTitle} mb-3`}>Always changing</h2>
+                                    <p className="text-neutral-300 leading-relaxed">{project.note}</p>
+                                </section>
+                            </ScrollFadeIn>
+                        )}
                     </>
                 ) : (
                     /* Fallback to highlights for projects not yet migrated */
@@ -209,21 +256,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             </ScrollFadeIn>
                         )}
                     </>
-                )}
-
-                {/* Architecture Diagram */}
-                {project.architectureDiagram && (
-                    <ScrollFadeIn>
-                        <section className="mb-10 pt-8 border-t border-neutral-800">
-                            <h2 className={`${text.subTitle} mb-4`}>
-                                Architecture
-                            </h2>
-                            {project.architectureDiagram.type === 'component' &&
-                             project.architectureDiagram.name === 'sazed' && (
-                                <SazedArchitectureDiagramWrapper />
-                            )}
-                        </section>
-                    </ScrollFadeIn>
                 )}
 
                 {/* Secondary Images (if more than 1 image) */}

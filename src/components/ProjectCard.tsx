@@ -10,7 +10,7 @@ import ProjectLinks from "./ProjectLinks";
  *   title → dates · status → description (3 lines, reserved) → stack (1 line) → links
  * so the layout doesn't shift with content length.
  */
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
   const stack = project.technologies.slice(0, 3).join(" · ");
 
   return (
@@ -29,8 +29,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {formatDateRange(project.dates)} · {projectStatusLabel(project.status)}
       </p>
 
-      {/* Always three lines tall (clamped and reserved) so cards line up */}
-      <p className="mt-3 line-clamp-3 min-h-[4.875em] text-sm leading-relaxed text-neutral-300">
+      <p className={`mt-3 line-clamp-3 text-sm leading-relaxed text-neutral-300 ${wide ? "" : "min-h-[4.875em]"}`}>
         {project.description}
       </p>
 

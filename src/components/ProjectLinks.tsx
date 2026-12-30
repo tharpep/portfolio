@@ -27,7 +27,7 @@ export default function ProjectLinks({ project }: { project: Project }) {
           rel="noopener noreferrer"
           className="relative z-10 text-neutral-300 hover:text-white hover:underline underline-offset-4"
         >
-          {link.label} ↗
+          {link.label} ↗︎
         </a>
       ))}
     </div>

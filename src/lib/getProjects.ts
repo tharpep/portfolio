@@ -9,7 +9,6 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
-  category: string;
   technologies: string[];
   dates: DateRange;
   status: 'completed' | 'in-progress' | 'planned';
@@ -23,13 +22,19 @@ export interface Project {
   solution?: string[];
   result?: string;
   architectureDiagram?: { type: 'component'; name: 'sazed' };
+  parts?: ProjectPart[];
+  note?: string;
 }
 
-export interface ProjectCategory {
+export interface ProjectPart {
+  name: string;
+  text: string;
+  slug?: string;
+}
+
+export interface ProjectGroup {
   id: string;
   name: string;
-  description: string;
-  icon: string;
   projects: Project[];
 }
 
@@ -38,8 +43,7 @@ const projects: Project[] = [
     slug: "personal-api-gateway",
     title: "Personal API Gateway",
     description: "Centralized API gateway providing unified access to Google services, AI providers, and internal microservices.",
-    category: "devops-cloud",
-    technologies: ["FastAPI", "Python", "Google OAuth", "Cloud Run", "Docker", "Secret Manager", "Anthropic API", "OpenRouter"],
+    technologies: ["FastAPI", "Python", "Google OAuth", "Docker", "Anthropic API", "OpenRouter"],
     dates: { start: "2025-01", end: "present" },
     status: "completed",
     highlights: [],
@@ -48,7 +52,7 @@ const projects: Project[] = [
       "Built a centralized FastAPI gateway with unified authentication via API keys",
       "Implemented Google OAuth 2.0 with automatic token refresh for all Google services",
       "Created OpenAI-compatible AI routing supporting Claude and OpenRouter providers",
-      "Deployed to GCP Cloud Run with secrets managed via Secret Manager"
+      "First deployed to GCP Cloud Run, now running on my server at home"
     ],
     result: "Single endpoint powers the Sazed agent, automations platform, and knowledge base service. Clean separation of auth logic from application code, with consistent rate limiting and error handling across all consumers.",
     githubUrl: "https://github.com/tharpep/api-gateway",
@@ -56,9 +60,8 @@ const projects: Project[] = [
   {
     slug: "personal-automations",
     title: "Personal Automations Platform",
-    description: "Automation platform organized by trigger type with YAML-driven configuration and deployment to GCP Cloud Run Jobs and Cloud Functions.",
-    category: "devops-cloud",
-    technologies: ["Python", "Cloud Run Jobs", "Cloud Scheduler", "Cloud Functions", "Docker", "Pushover", "Prompt Engineering"],
+    description: "Automation platform organized by trigger type with YAML-driven configuration.",
+    technologies: ["Python", "Docker", "Pushover", "Prompt Engineering"],
     dates: { start: "2025-01", end: "present" },
     status: "in-progress",
     highlights: [],
@@ -76,7 +79,6 @@ const projects: Project[] = [
     slug: "azure-etl-pipeline",
     title: "Azure ETL Pipeline",
     description: "Automated Azure financial cost analysis pipeline using Microsoft Fabric and SQL.",
-    category: "data-analytics",
     technologies: ["Microsoft Fabric", "Azure Data Factory", "SQL", "Azure Functions", "Python", "Power BI"],
     dates: { start: "2025-05", end: "present" },
     status: "completed",
@@ -93,7 +95,6 @@ const projects: Project[] = [
     slug: "devops-scorecard",
     title: "Azure DevOps Sprint Scorecard",
     description: "Azure DevOps extension providing sprint health and status visibility.",
-    category: "data-analytics",
     technologies: ["React", "Next.js", "Node.js", "Azure DevOps Extension SDK", "VSIX", "Vite", "TypeScript"],
     dates: { start: "2025-06", end: "present" },
     status: "completed",
@@ -110,7 +111,6 @@ const projects: Project[] = [
     slug: "python-spotify-manager",
     title: "Python Spotify Data Manager",
     description: "Python-based tools for Spotify data manipulation and visualization using RESTful API integration.",
-    category: "data-analytics",
     technologies: ["Python", "Spotify API", "Pandas", "RESTful APIs", "OAuth", "Data Visualization", "JSON"],
     dates: { start: "2024-01", end: "present" },
     status: "in-progress",
@@ -126,7 +126,6 @@ const projects: Project[] = [
     slug: "dj-pete-beat-sequencer",
     title: "DJ Pete Beat Sequencer",
     description: "Embedded firmware with a STM32 microcontroller for interactive music production.",
-    category: "hardware-embedded",
     technologies: ["STM32", "C", "I2C", "DMA", "DAC", "SPI", "Adafruit NeoTrellis", "Embedded Systems"],
     dates: { start: "2024" },
     status: "completed",
@@ -145,7 +144,6 @@ const projects: Project[] = [
     slug: "kelsier",
     title: "Kelsier",
     description: "Terminal workspace for running several coding agents at once, tracking each one's task, branch, and whether it's waiting on me.",
-    category: "ai-ml",
     technologies: ["Bash", "Go", "tmux", "Claude Code hooks", "fzf", "jq", "GitHub Actions"],
     dates: { start: "2026-08", end: "present" },
     status: "in-progress",
@@ -159,13 +157,45 @@ const projects: Project[] = [
       "Bash script with a faster Go path; CI runs the test suite on Linux and macOS on every push"
     ],
     result: "Still in progress at v0.9. The status bar, the jump key, the dashboard and the board all work.",
+    images: [{ path: "kelsier-board.jpg", caption: "The board, with sample data" }],
     githubUrl: "https://github.com/tharpep/kelsier"
+  },
+  {
+    slug: "local-harness",
+    title: "Local Harness",
+    description: "An assistant that runs on AI models on my own PC, started with one command.",
+    technologies: ["JavaScript", "llama.cpp", "Pi", "Qwen", "WSL2"],
+    dates: { start: "2026-12", end: "present" },
+    status: "in-progress",
+    highlights: [],
+    challenge: "I wanted an everyday assistant that runs on models on my own PC.",
+    solution: [
+      "One command starts the model server and the assistant together, and stops the server when the last session closes",
+      "Three profiles: a small model, an everyday one and a larger one for coding",
+      "Built Agent Box alongside it: a sandbox where an agent's commands can only write to their own folder, can't read my files, and have no internet unless I allow a site"
+    ],
+    result: "An early prototype that runs on my PC. A laptop and a handheld are next.",
+  },
+  {
+    slug: "carousel-studio",
+    title: "Carousel Studio",
+    description: "A browser editor for multi-slide photo and video posts.",
+    technologies: ["TypeScript", "React", "Vite"],
+    dates: { start: "2026-11", end: "present" },
+    status: "in-progress",
+    highlights: [],
+    challenge: "I wanted to lay out multi-slide posts from my own photos and videos in the browser.",
+    solution: [
+      "Slides sit side by side on one canvas, so a photo can run across two of them",
+      "Works with both photos and video"
+    ],
+    result: "Still in progress.",
+    images: [{ path: "carousel-studio.jpg", caption: "A post made from my Japan photos" }],
   },
   {
     slug: "ai-system-prompt",
     title: "AI System Prompt Framework",
     description: "IDE prompt that aims to standardize AI-assisted coding workflows across engineering teams.",
-    category: "ai-ml",
     technologies: ["OpenAI API", "Prompt Engineering", "Cursor IDE", "Windsurf IDE", "Python", "Custom GPTs"],
     dates: { start: "2025-08", end: "present" },
     status: "completed",
@@ -182,7 +212,6 @@ const projects: Project[] = [
     slug: "custom-gpts",
     title: "Custom GPTs",
     description: "Custom GPTs for enterprise and personal use, including a system prompt builder and student career archivist.",
-    category: "ai-ml",
     technologies: ["OpenAI GPT", "Custom GPT Development", "Prompt Engineering", "API Integration", "Workflow Automation"],
     dates: { start: "2024-01", end: "present" },
     status: "completed",
@@ -198,7 +227,6 @@ const projects: Project[] = [
     slug: "fm-radio-research",
     title: "FM Radio Detection & Demodulation",
     description: "Research project engineering automated FM radio signal detection using USRP software-defined radio and GNU Radio.",
-    category: "hardware-embedded",
     technologies: ["USRP", "GNU Radio", "Signal Processing", "Python", "Software-Defined Radio", "RF Engineering"],
     dates: { start: "2024" },
     status: "completed",
@@ -214,9 +242,8 @@ const projects: Project[] = [
   {
     slug: "knowledge-base",
     title: "Personal Knowledge Base",
-    description: "Cloud-hosted knowledge base with hybrid retrieval, Google Drive sync, and Voyage AI embeddings for personal document search.",
-    category: "ai-ml",
-    technologies: ["FastAPI", "Python", "PostgreSQL", "pgvector", "Voyage AI", "Google Drive API", "GCP Cloud Run", "Docker", "Poetry"],
+    description: "Self-hosted knowledge base with hybrid retrieval, Google Drive sync, and Voyage AI embeddings for personal document search.",
+    technologies: ["FastAPI", "Python", "PostgreSQL", "pgvector", "Voyage AI", "Google Drive API", "Docker", "Poetry"],
     dates: { start: "2025-08", end: "present" },
     status: "in-progress",
     highlights: [],
@@ -226,7 +253,7 @@ const projects: Project[] = [
       "Applied Voyage AI reranking as a final stage to maximize result relevance",
       "Implemented incremental Google Drive sync with folder change detection and category-based document filtering",
       "Exposed an OpenAI-compatible chat completions endpoint with RAG injection",
-      "Deployed to GCP Cloud Run with a Neon PostgreSQL database as the vector store"
+      "First deployed to GCP Cloud Run, now running on my server at home"
     ],
     result: "Deployed and in active use. Powers document retrieval for the Sazed agent.",
     githubUrl: "https://github.com/tharpep/knowledge-base",
@@ -235,8 +262,7 @@ const projects: Project[] = [
     slug: "sazed",
     title: "Sazed – Personal AI Agent",
     description: "End-to-end personal AI agent with agentic tool use, persistent memory, streaming chat, and Claude Desktop integration via MCP.",
-    category: "ai-ml",
-    technologies: ["Python", "FastAPI", "Anthropic SDK", "React 19", "TypeScript", "Tauri", "Vite", "Zustand", "FastMCP", "PostgreSQL", "GCP Cloud Run", "Docker", "Poetry"],
+    technologies: ["Python", "FastAPI", "Anthropic SDK", "React 19", "TypeScript", "Tauri", "Vite", "Zustand", "FastMCP", "PostgreSQL", "Docker", "Poetry"],
     dates: { start: "2025-01", end: "present" },
     status: "in-progress",
     highlights: [],
@@ -248,15 +274,26 @@ const projects: Project[] = [
       "Built a cross-platform desktop and web frontend with React 19, Vite, and Tauri featuring real-time SSE streaming and tool call visualization",
       "Created a FastMCP bridge exposing Sazed to Claude Desktop via stdio MCP transport as a single ask_sazed tool"
     ],
-    result: "Fully operational personal AI agent in daily use. All backend services deployed to GCP Cloud Run; desktop app available cross-platform via Tauri.",
+    result: "Fully operational personal AI agent in daily use. It runs on a server at home, with a web console and a desktop app.",
     githubUrl: "https://github.com/tharpep/sazed",
     architectureDiagram: { type: 'component', name: 'sazed' },
+    images: [{ path: "sazed-home.jpg", caption: "The home screen, with sample data" }],
+    parts: [
+      { name: "Console", text: "The web app where I chat with Sazed, see what is waiting on me and approve its work." },
+      { name: "Desktop app", text: "The same console as a Windows app." },
+      { name: "Worker", text: "Runs longer jobs, such as research or code. Code comes back as pull requests that I review." },
+      { name: "Automations", text: "Jobs that run on a schedule or when something happens, such as a morning briefing.", slug: "personal-automations" },
+      { name: "Knowledge base", text: "Searches my documents by meaning and by exact words, then ranks the two together.", slug: "knowledge-base" },
+      { name: "Vault", text: "My notes, which Sazed can read, file and link under rules I set." },
+      { name: "API gateway", text: "Handles access to Google, GitHub and the AI providers, so the other parts don't hold those keys.", slug: "personal-api-gateway" },
+      { name: "Homelab", text: "The server at home that runs it all, each part in its own container." }
+    ],
+    note: "A lot of Sazed is an experiment. I like ideating, and building it is fun, so I'm always adding and removing things to test what would actually be practical. Some of it may never end up being used.",
   },
   {
     slug: "portfolio",
     title: "Portfolio Website",
     description: "Portfolio website with Next.js 15 App Router.",
-    category: "full-stack",
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Vercel", "GitHub Actions", "Python", "Spotify API"],
     dates: { start: "2025-05", end: "present" },
     status: "completed",
@@ -275,7 +312,6 @@ const projects: Project[] = [
     slug: "photography-portfolio",
     title: "Photography Portfolio",
     description: "Photography portfolio with auto-discovered collections from Cloudinary, AI-generated metadata, EXIF extraction, and mood-aware theming.",
-    category: "full-stack",
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Cloudinary", "Anthropic SDK", "View Transitions API"],
     dates: { start: "2025-05", end: "present" },
     status: "completed",
@@ -296,7 +332,6 @@ const projects: Project[] = [
     slug: "simrag-reproduction",
     title: "SimRAG Reproduction Study",
     description: "Reproduction study of a paper implementing similarity-based RAG with two-stage fine-tuning on consumer hardware.",
-    category: "ai-ml",
     technologies: ["Python", "RAG", "Qdrant", "Sentence Transformers", "Ollama", "Purdue GenAI API", "PyTorch", "Docker", "Poetry"],
     dates: { start: "2025-08", end: "2025-12" },
     status: "completed",
@@ -315,7 +350,6 @@ const projects: Project[] = [
     slug: "ece461-model-registry",
     title: "Trustworthy Model Registry",
     description: "Group project building a model registry with AWS deployment.",
-    category: "devops-cloud",
     technologies: ["AWS ECS", "AWS Fargate", "Python", "FastAPI", "React", "Next.js", "Docker", "GitHub Actions"],
     dates: { start: "2025-08", end: "2025-12" },
     status: "completed",
@@ -334,7 +368,6 @@ const projects: Project[] = [
     slug: "team35-seniordesign",
     title: "Senior Design GenAI Subsystem",
     description: "Built the generative AI subsystem for a multi-platform cognitive coaching application.",
-    category: "ai-ml",
     technologies: ["Python", "FastAPI", "RAG", "Qdrant", "Ollama", "Purdue GenAI API", "Typer CLI", "Docker"],
     dates: { start: "2025-08", end: "2025-12" },
     status: "completed",
@@ -353,11 +386,11 @@ const projects: Project[] = [
     slug: "tradingcard-collection-manager",
     title: "Trading Card Collection Manager",
     description: "Full-stack web application for managing trading card collections with multi-user authentication.",
-    category: "full-stack",
     technologies: ["React", "TypeScript", "FastAPI", "Supabase", "PostgreSQL", "Row Level Security", "Shadcn UI", "Vite"],
     dates: { start: "2025-08", end: "2025-12" },
     status: "in-progress",
     highlights: [],
+    hidden: true,
     challenge: "Side project to learn authentication and database security. Building a multi-user app with Supabase.",
     solution: [
       "Implemented Supabase Auth with JWT token management",
@@ -388,89 +421,53 @@ for (const p of visibleProjects) {
   }
 }
 
-export const projectCategories: ProjectCategory[] = [
+const bySlugs = (slugs: string[]): Project[] =>
+  slugs
+    .map(slug => visibleProjects.find(p => p.slug === slug))
+    .filter((p): p is Project => p !== undefined);
+
+const projectGroups: ProjectGroup[] = [
   {
-    id: "ai-ml",
-    name: "AI & Machine Learning",
-    description: "AI solutions leveraging machine learning, natural language processing, and prompt engineering to solve business challenges.",
-    icon: "",
-    projects: visibleProjects.filter(p => p.category === "ai-ml")
+    id: "building",
+    name: "What I'm Building",
+    projects: bySlugs(["sazed", "kelsier", "local-harness", "carousel-studio"])
   },
   {
-    id: "data-analytics",
-    name: "Data & Analytics",
-    description: "Solutions transforming raw data into actionable insights through ETL pipelines, processing, and automation.",
-    icon: "",
-    projects: visibleProjects.filter(p => p.category === "data-analytics")
+    id: "purdue",
+    name: "At Purdue",
+    projects: bySlugs(["simrag-reproduction", "ece461-model-registry", "team35-seniordesign", "dj-pete-beat-sequencer", "fm-radio-research"])
   },
   {
-    id: "devops-cloud",
-    name: "DevOps & Cloud",
-    description: "Cloud infrastructure, deployment automation, and DevOps practices for reliable software delivery.",
-    icon: "",
-    projects: visibleProjects.filter(p => p.category === "devops-cloud")
-  },
-  {
-    id: "full-stack",
-    name: "Full-Stack Development",
-    description: "End-to-end web applications combining frontend and backend technologies with modern frameworks and best practices.",
-    icon: "",
-    projects: visibleProjects.filter(p => p.category === "full-stack")
-  },
-  {
-    id: "hardware-embedded",
-    name: "Hardware & Embedded Systems",
-    description: "Low-level systems engineering projects exploring embedded firmware, signal processing, and RF technologies in hardware and software systems.",
-    icon: "",
-    projects: visibleProjects.filter(p => p.category === "hardware-embedded")
+    id: "other",
+    name: "Also Built",
+    projects: bySlugs(["ai-system-prompt", "azure-etl-pipeline", "devops-scorecard", "portfolio", "photography-portfolio"])
   }
 ];
 
-// Featured projects for the home page, in display order
-const featuredSlugs = ["ai-system-prompt", "sazed", "simrag-reproduction", "kelsier"];
+const sazedParts = bySlugs(["personal-api-gateway", "personal-automations", "knowledge-base"]);
 
-export const getFeaturedProjects = (): Project[] => {
-  return featuredSlugs
-    .map(slug => visibleProjects.find(p => p.slug === slug))
-    .filter((p): p is Project => p !== undefined);
-};
+export const getProjectGroups = (): ProjectGroup[] => projectGroups;
+
+export const getFeaturedProjects = (): Project[] => projectGroups[0].projects;
+
+export const getListedCount = (): number =>
+  projectGroups.reduce((total, group) => total + group.projects.length, 0);
 
 export const getAllProjects = (): Project[] => {
   return visibleProjects;
-};
-
-export const getProjectsByCategory = (): ProjectCategory[] => {
-  return projectCategories;
 };
 
 export const getProjectBySlug = (slug: string): Project | undefined => {
   return projects.find(p => p.slug === slug);
 };
 
-export const getNextProject = (currentSlug: string): Project | undefined => {
-  const currentProject = visibleProjects.find(p => p.slug === currentSlug);
-  if (!currentProject) return undefined;
-
-  // Get all visible projects in the same category, maintaining array order
-  const categoryProjects = visibleProjects.filter(p => p.category === currentProject.category);
-  const currentIndex = categoryProjects.findIndex(p => p.slug === currentSlug);
-  if (currentIndex === -1) return undefined;
-
-  // Navigate within the category
-  const nextIndex = (currentIndex + 1) % categoryProjects.length;
-  return categoryProjects[nextIndex];
+const neighbour = (slug: string, step: 1 | -1): Project | undefined => {
+  const siblings = [...projectGroups.map(g => g.projects), sazedParts].find(list => list.some(p => p.slug === slug));
+  if (!siblings) return undefined;
+  const index = siblings.findIndex(p => p.slug === slug);
+  return siblings[(index + step + siblings.length) % siblings.length];
 };
 
-export const getPreviousProject = (currentSlug: string): Project | undefined => {
-  const currentProject = visibleProjects.find(p => p.slug === currentSlug);
-  if (!currentProject) return undefined;
+export const getNextProject = (slug: string): Project | undefined => neighbour(slug, 1);
 
-  // Get all visible projects in the same category, maintaining array order
-  const categoryProjects = visibleProjects.filter(p => p.category === currentProject.category);
-  const currentIndex = categoryProjects.findIndex(p => p.slug === currentSlug);
-  if (currentIndex === -1) return undefined;
-
-  // Navigate within the category
-  const prevIndex = currentIndex === 0 ? categoryProjects.length - 1 : currentIndex - 1;
-  return categoryProjects[prevIndex];
-};
+export const getPreviousProject = (slug: string): Project | undefined => neighbour(slug, -1);

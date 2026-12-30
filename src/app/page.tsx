@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/components/PageTransitions";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
-import ProjectCard from "@/components/ProjectCard";
-import { getAllProjects, getFeaturedProjects } from "@/lib/getProjects";
+import ProjectGrid from "@/components/ProjectGrid";
+import { getFeaturedProjects, getListedCount } from "@/lib/getProjects";
 import { text } from "@/lib/typography";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const featuredProjects = getFeaturedProjects();
-  const projectCount = getAllProjects().length;
+  const projectCount = getListedCount();
 
   return (
     <main id="main" className="text-neutral-100 relative z-10">
@@ -73,10 +73,8 @@ export default function Home() {
             <h2 className={`${text.sectionTitle} mb-6 md:mb-8 text-center`}>
               Featured Projects
             </h2>
-            <div className="grid gap-4 md:gap-6 md:grid-cols-2 max-w-6xl mx-auto">
-              {featuredProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
+            <div className="max-w-6xl mx-auto">
+              <ProjectGrid projects={featuredProjects} />
             </div>
             <div className="text-center mt-10">
               <Link

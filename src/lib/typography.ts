@@ -10,7 +10,6 @@ export const text = {
   pageTitle: "text-3xl sm:text-4xl md:text-5xl font-bold font-mono tracking-tight leading-tight text-white",
   /** H2 section headings. */
   sectionTitle: "text-2xl md:text-3xl font-bold font-mono tracking-tight text-white",
-  /** Labels inside a page section (e.g. Challenge / Solution / Result). */
   subTitle: "text-lg font-bold font-mono text-cyan-300",
   /** Titles of cards and list items. Sans: easier to read and wraps less than mono. */
   cardTitle: "text-lg font-semibold leading-snug text-white",
