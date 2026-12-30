@@ -18,10 +18,10 @@ export const backdrops: Record<BackdropPage, Backdrop> = {
     fadeDown: "projects-down.png",
   },
   learned: {
-    photo: "denver-dusk.jpg",
-    box: "-top-20 inset-x-0 h-[440px] md:h-[520px]",
-    crop: "object-[50%_100%] md:object-[50%_54%]",
-    sizes: "100vw",
+    photo: "red-rocks.jpg",
+    box: "-top-20 inset-x-0 h-[520px] md:h-[max(560px,54vw)]",
+    crop: "object-[24%_40%] md:object-[50%_40%]",
+    sizes: "(min-width: 840px) 100vw, max(100vw, 840px)",
     fadeDown: "learned-down.png",
   },
   about: {
@@ -33,9 +33,9 @@ export const backdrops: Record<BackdropPage, Backdrop> = {
     fadeAcross: "about-across.png",
   },
   resume: {
-    photo: "brick-walker.jpg",
+    photo: "new-york-above.jpg",
     box: "inset-x-0 -bottom-26 h-[560px] sm:-bottom-17 md:h-[max(640px,44vw)]",
-    crop: "object-[30%_40%]",
+    crop: "object-[20%_50%] md:object-center",
     sizes: "(min-width: 960px) 100vw, (min-width: 768px) 960px, max(100vw, 840px)",
     fadeDown: "resume-down.png",
   },
