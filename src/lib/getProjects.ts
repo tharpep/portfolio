@@ -296,17 +296,16 @@ const projects: Project[] = [
   {
     slug: "photography-portfolio",
     title: "Photography Portfolio",
-    description: "Photography portfolio with auto-discovered collections from Cloudinary, AI-generated metadata, EXIF extraction, and mood-aware theming.",
+    description: "Photography portfolio with auto-discovered collections from Cloudinary, AI-generated titles, and camera details for each photo.",
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Cloudinary", "Anthropic SDK", "View Transitions API"],
     dates: { start: "2025-05", end: "present" },
     status: "completed",
     highlights: [],
-    challenge: "Wanted a photography site that required zero code changes to add new content — just upload a folder to Cloudinary and it appears automatically with proper titles, descriptions, and theming.",
+    challenge: "Wanted a photography site that required zero code changes to add new content — just upload a folder to Cloudinary and it appears automatically with a proper title and description.",
     solution: [
       "Built zero-config collection discovery from Cloudinary folder structure via the Admin API",
-      "Integrated Claude Haiku to generate collection titles, descriptions, and mood classification at request time, cached with ISR",
+      "Integrated Claude Haiku to generate collection titles and descriptions at request time, cached with ISR",
       "Implemented EXIF metadata extraction pipeline from Cloudinary and blur-up placeholder generation with aggressive caching",
-      "Added mood-aware theming that adapts page backgrounds and navigation based on collection content",
       "Used the View Transitions API for smooth page-to-page navigation as a progressive enhancement"
     ],
     result: "Adding a new collection is just uploading a folder to Cloudinary — no code changes, no config files, no redeployment.",

@@ -39,8 +39,8 @@ export default async function PhotographyAbout() {
   return (
     <>
       <PhotoNav />
-      <main className="min-h-screen bg-white">
-        <div className="px-6 md:px-12 lg:px-16 pt-16 pb-24">
+      <main className="min-h-screen bg-neutral-900">
+        <div className="px-6 md:px-12 lg:px-16 pt-28 pb-24">
 
           {photo ? (
             /* Two-column layout: photo left, text right */
@@ -48,7 +48,7 @@ export default async function PhotographyAbout() {
               {/* Left: photo */}
               <div className="md:w-[42%] flex-shrink-0">
                 <div
-                  className="relative w-full overflow-hidden bg-gray-100"
+                  className="relative w-full overflow-hidden rounded-2xl bg-neutral-800"
                   style={{ aspectRatio: photo.aspectRatio }}
                 >
                   <Image
@@ -64,20 +64,20 @@ export default async function PhotographyAbout() {
 
               {/* Right: text */}
               <div className="mt-10 md:mt-0 md:flex-1">
-                <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold text-gray-900 mb-8 leading-tight">
+                <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold text-white mb-8 leading-tight">
                   About
                 </h1>
-                <div className="border-t border-gray-200 mb-10" />
+                <div className="border-t border-neutral-700 mb-10" />
                 <Prose />
               </div>
             </div>
           ) : (
             /* Single-column fallback */
             <div className="max-w-2xl">
-              <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold text-gray-900 mb-8 leading-tight">
+              <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold text-white mb-8 leading-tight">
                 About
               </h1>
-              <div className="border-t border-gray-200 mb-10" />
+              <div className="border-t border-neutral-700 mb-10" />
               <Prose />
             </div>
           )}
@@ -90,7 +90,7 @@ export default async function PhotographyAbout() {
 
 function Prose() {
   return (
-    <div className="space-y-6 text-gray-600 leading-relaxed text-base">
+    <div className="space-y-6 text-neutral-300 leading-relaxed text-base">
       <p>
         When I was younger, art was a big part of my life. Most of all, I loved to draw.
         I would draw what I saw, and eventually started working from photos I liked. After
@@ -115,7 +115,7 @@ function Prose() {
           href="https://www.instagram.com/pryce_tharpe/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+          className="text-white underline underline-offset-4 decoration-neutral-500 hover:decoration-white transition-colors"
         >
           @pryce_tharpe &rarr;
         </a>
@@ -124,7 +124,7 @@ function Prose() {
         Oh &mdash; and I built this site myself. Check out my{' '}
         <Link
           href="/"
-          className="text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-600 transition-colors"
+          className="text-white underline underline-offset-4 decoration-neutral-500 hover:decoration-white transition-colors"
         >
           portfolio &rarr;
         </Link>

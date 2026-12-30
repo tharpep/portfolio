@@ -6,17 +6,35 @@ import { flushSync } from 'react-dom';
 import { motion, AnimatePresence, type Variants } from 'motion/react';
 import type { CloudinaryPhoto, ExifData } from '@/lib/cloudinary';
 import { photoTransitionName } from '@/lib/photoTransitionName';
-import { RevealGroup, RevealItem } from '@/components/photography/RevealOnScroll';
+import RevealOnScroll from '@/components/photography/RevealOnScroll';
 
-function splitIntoColumns(photos: CloudinaryPhoto[], numColumns: number): CloudinaryPhoto[][] {
-  const columns: Array<{ photos: CloudinaryPhoto[]; height: number }> =
-    Array.from({ length: numColumns }, () => ({ photos: [], height: 0 }));
+function splitIntoRows(photos: CloudinaryPhoto[]): CloudinaryPhoto[][] {
+  const rows: CloudinaryPhoto[][] = [];
+  let portraits: CloudinaryPhoto[] = [];
+  let landscapes: CloudinaryPhoto[] = [];
+  let fullWidthNext = true;
+
   for (const photo of photos) {
-    const shortest = columns.reduce((min, col) => col.height < min.height ? col : min);
-    shortest.photos.push(photo);
-    shortest.height += 1 / photo.aspectRatio;
+    if (photo.aspectRatio < 1) {
+      portraits.push(photo);
+      if (portraits.length === 2) {
+        rows.push(portraits);
+        portraits = [];
+      }
+    } else if (fullWidthNext) {
+      rows.push([photo]);
+      fullWidthNext = false;
+    } else {
+      landscapes.push(photo);
+      if (landscapes.length === 2) {
+        rows.push(landscapes);
+        landscapes = [];
+        fullWidthNext = true;
+      }
+    }
   }
-  return columns.map((col) => col.photos);
+
+  return [...rows, landscapes, portraits].filter((row) => row.length > 0);
 }
 
 // Direction-aware slide for navigating between two *different* photos while
@@ -57,11 +75,9 @@ function ExifLine({ exif }: { exif: ExifData }) {
 
 interface PhotoGalleryProps {
   photos: CloudinaryPhoto[];
-  isDark?: boolean;
 }
 
-export default function PhotoGallery({ photos, isDark = false }: PhotoGalleryProps) {
-  const [numCols, setNumCols] = useState(3);
+export default function PhotoGallery({ photos }: PhotoGalleryProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const lightboxRef = useRef<HTMLDivElement>(null);
@@ -126,19 +142,6 @@ export default function PhotoGallery({ photos, isDark = false }: PhotoGalleryPro
   };
 
   useEffect(() => {
-    const update = () => {
-      const w = window.innerWidth;
-      if (w < 640) setNumCols(1);
-      else if (w < 1024) setNumCols(2);
-      else if (w < 1280) setNumCols(3);
-      else setNumCols(4);
-    };
-    update();
-    window.addEventListener('resize', update, { passive: true });
-    return () => window.removeEventListener('resize', update);
-  }, []);
-
-  useEffect(() => {
     if (lightboxIndex !== null) {
       lightboxRef.current?.focus();
     }
@@ -167,51 +170,56 @@ export default function PhotoGallery({ photos, isDark = false }: PhotoGalleryPro
   if (photos.length === 0) {
     return (
       <div className="py-16 text-center">
-        <p className={`text-sm ${isDark ? 'text-gray-500' : 'text-gray-400'} font-light`}>
+        <p className="text-sm text-neutral-300">
           No photos in this collection yet.
         </p>
       </div>
     );
   }
 
-  const columns = splitIntoColumns(photos, numCols);
-  const focusRing = isDark ? 'focus-visible:ring-gray-200' : 'focus-visible:ring-gray-900';
+  const rows = splitIntoRows(photos);
 
   return (
     <>
-      <RevealGroup className="flex gap-2 lg:gap-3">
-        {columns.map((colPhotos, colIdx) => (
-          <div key={colIdx} className="flex-1 flex flex-col gap-2 lg:gap-3">
-            {colPhotos.map((photo) => {
-              const globalIndex = photos.indexOf(photo);
-              const isOpenInLightbox = lightboxIndex === globalIndex;
-              return (
-                <RevealItem key={photo.id}>
+      <div className="space-y-4 sm:space-y-6">
+        {rows.map((row) => {
+          const isPortrait = row[0].aspectRatio < 1;
+          const isPair = row.length === 2;
+          return (
+            <RevealOnScroll
+              key={row[0].id}
+              className={`flex gap-4 sm:gap-6 ${isPair && !isPortrait ? 'flex-col sm:flex-row' : ''} ${isPortrait && !isPair ? 'mx-auto max-w-2xl' : ''}`}
+            >
+              {row.map((photo) => {
+                const index = photos.indexOf(photo);
+                return (
                   <button
-                    onClick={(e) => openLightbox(globalIndex, e.currentTarget)}
-                    className={`group block w-full overflow-hidden cursor-zoom-in focus:outline-none focus-visible:ring-2 ${focusRing}`}
+                    key={photo.id}
+                    onClick={(e) => openLightbox(index, e.currentTarget)}
+                    style={{ flex: `${photo.aspectRatio} 1 0%` }}
+                    className="block min-w-0 cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label={`View ${photo.title}`}
                   >
-                    <div style={{ viewTransitionName: isOpenInLightbox ? undefined : photoTransitionName(photo.id) }}>
+                    <div style={{ viewTransitionName: lightboxIndex === index ? undefined : photoTransitionName(photo.id) }}>
                       <Image
                         src={photo.url}
                         alt={photo.title}
                         width={photo.width}
                         height={photo.height}
-                        className="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                        loading={globalIndex < 6 ? 'eager' : 'lazy'}
+                        className="h-auto w-full"
+                        sizes={isPair ? `(min-width: 1280px) 600px, ${isPortrait ? '50vw' : '(min-width: 640px) 50vw, 100vw'}` : '(min-width: 1280px) 1216px, 100vw'}
+                        loading={index < 3 ? 'eager' : 'lazy'}
                         placeholder={photo.blurDataURL ? 'blur' : 'empty'}
                         blurDataURL={photo.blurDataURL}
                       />
                     </div>
                   </button>
-                </RevealItem>
-              );
-            })}
-          </div>
-        ))}
-      </RevealGroup>
+                );
+              })}
+            </RevealOnScroll>
+          );
+        })}
+      </div>
 
       {/* Lightbox */}
       {lightboxIndex !== null && (

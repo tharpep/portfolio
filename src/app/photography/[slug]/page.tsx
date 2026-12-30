@@ -1,11 +1,13 @@
-import { Link } from 'next-view-transitions';
+import Image from 'next/image';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import PhotoNav from '@/components/PhotoNav';
 import PhotoGallery from '@/components/PhotoGallery';
-import RevealOnScroll from '@/components/photography/RevealOnScroll';
-import { getCollection } from '@/lib/collections';
-import { getCollectionPhotos, getDiscoveredCollectionSlugs, getCollectionCoverUrl } from '@/lib/cloudinary';
+import PhotoFooter from '@/components/photography/PhotoFooter';
+import PlaceCard from '@/components/photography/PlaceCard';
+import { getAllCollections, getCollection } from '@/lib/collections';
+import { heroTransitionName } from '@/lib/photoTransitionName';
+import { getCollectionCover, getCollectionPhotos, getDiscoveredCollectionSlugs, getCollectionCoverUrl } from '@/lib/cloudinary';
 import type { Metadata } from 'next';
 
 export const revalidate = 3600;
@@ -64,13 +66,13 @@ export default async function CollectionPage({
   const collection = await getCollection(slug);
   if (!collection) notFound();
 
-  const photos = await getCollectionPhotos(collection.folder);
-
-  const isDark = collection.mood === 'dark';
-  const bg = isDark ? 'bg-[#0f0f0f]' : 'bg-white';
-  const textPrimary = isDark ? 'text-gray-100' : 'text-gray-900';
-  const textSecondary = isDark ? 'text-gray-400' : 'text-gray-500';
-  const borderColor = isDark ? 'border-gray-800' : 'border-gray-100';
+  const [photos, cover, collections] = await Promise.all([
+    getCollectionPhotos(collection.folder),
+    getCollectionCover(collection.folder, collection.cover),
+    getAllCollections(),
+  ]);
+  const next = collections[(collections.findIndex((c) => c.slug === slug) + 1) % collections.length];
+  const nextCover = next && next.slug !== slug ? await getCollectionCover(next.folder, next.cover) : null;
 
   return (
     <>
@@ -88,50 +90,39 @@ export default async function CollectionPage({
           }),
         }}
       />
-      <PhotoNav isDark={isDark} />
-      <main style={{ viewTransitionName: 'photo-main' }} className={`min-h-screen ${bg}`}>
-
-        {/* Collection Header */}
-        <RevealOnScroll>
-          <section className="px-6 md:px-12 lg:px-16 pt-14 pb-10">
-            <Link
-              href="/photography"
-              className={`inline-flex items-center gap-2 text-sm ${textSecondary} ${isDark ? 'hover:text-gray-100' : 'hover:text-gray-900'} transition-colors duration-200 mb-10`}
-            >
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-              </svg>
-              All Collections
-            </Link>
-
-            <p className={`text-sm font-mono ${textSecondary} mb-2`}>
-              {collection.year}
-            </p>
-            <h1
-              className={`font-[family-name:var(--font-display)] text-5xl md:text-7xl font-semibold ${textPrimary} leading-tight mb-5`}
-            >
+      <PhotoNav transparent={!!cover} />
+      <main style={{ viewTransitionName: 'photo-main' }} className="min-h-screen bg-neutral-900 text-white">
+        <section className={`relative flex items-end overflow-hidden ${cover ? 'h-[82svh] min-h-[480px]' : 'pt-32'}`}>
+          {cover && (
+            <div className="absolute inset-0" style={{ viewTransitionName: heroTransitionName(cover.photo.id) }}>
+              <Image src={cover.photo.url} alt="" fill priority quality={90} sizes="max(100vw, 123vh)" className="object-cover" />
+              <div className="absolute inset-0 bg-[url(/images/photography/opening-fade.png)] bg-[length:64px_100%]" />
+            </div>
+          )}
+          <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 sm:px-8 md:pb-12">
+            <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold leading-none tracking-tight md:text-8xl">
               {collection.title}
             </h1>
-            <p className={`text-base ${textSecondary} max-w-xl leading-relaxed`}>
-              {collection.description}
+            <p className="mt-4 text-base text-neutral-200">
+              {[collection.location, collection.year, collection.camera, `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`]
+                .filter(Boolean)
+                .join(' · ')}
             </p>
-          </section>
-        </RevealOnScroll>
-
-        {/* Masonry Grid */}
-        <section className="px-6 md:px-12 lg:px-16 pb-20">
-          <PhotoGallery photos={photos} isDark={isDark} />
+          </div>
         </section>
 
-        {/* Collection meta footer */}
-        <div className={`border-t ${borderColor} py-8 px-6 md:px-12 lg:px-16`}>
-          <div className={`flex flex-wrap gap-6 text-xs font-mono ${textSecondary}`}>
-            {collection.location && <span>{collection.location}</span>}
-            {collection.camera && <span>{collection.camera}</span>}
-            <span>{photos.length} {photos.length === 1 ? 'photograph' : 'photographs'}</span>
-          </div>
-        </div>
+        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-8">
+          <PhotoGallery photos={photos} />
+        </section>
 
+        {nextCover && (
+          <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-8">
+            <p className="mb-4 text-base text-neutral-300">Next</p>
+            <PlaceCard collection={next} cover={nextCover} wide />
+          </section>
+        )}
+
+        <PhotoFooter />
       </main>
     </>
   );

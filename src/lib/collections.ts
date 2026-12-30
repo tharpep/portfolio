@@ -8,9 +8,9 @@ export interface Collection {
   year: string;
   description: string;
   featured?: boolean;
-  mood: 'light' | 'dark';
   location?: string;
   camera?: string;
+  cover?: string;
 }
 
 // Manual overrides — only specify what you want to change.
@@ -21,7 +21,13 @@ export const collectionOverrides: Record<string, Partial<Collection>> = {
     featured: true,
     location: 'Manhattan, Brooklyn',
     camera: 'Sony A7C',
-  }
+  },
+  japan: { cover: 'DSC07064-Enhanced-SR_bjfai0' },
+  denver: { cover: 'DSC05410-Enhanced-SR_vnpybn' },
+  grenada: { cover: 'DSC_0968-2_mrkhsf' },
+  'new-york-city': { cover: 'DSC02138-2_oym5mj' },
+  toronto: { cover: 'IMG_2110_o1sfbh' },
+  wildlife: { cover: 'IMG_2103_nn6ygf' },
 };
 
 function extractYear(slug: string): string {

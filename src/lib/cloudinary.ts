@@ -241,36 +241,13 @@ export async function getFeaturedPhotos(): Promise<CloudinaryPhoto[]> {
   return getCollectionPhotos('featured');
 }
 
-export async function getCollectionPreviewPhotos(slug: string, limit: number): Promise<CloudinaryPhoto[]> {
-  if (!process.env.CLOUDINARY_API_KEY) return [];
-  try {
-    const result = await cloudinary.api.resources_by_asset_folder(`photography/${slug}`, {
-      max_results: limit,
-      resource_type: 'image',
-    });
-
-    return await Promise.all((result.resources as CloudinaryResource[]).map(async (r) => {
-      const blurDataURL = await generateBlurDataURL(r.public_id);
-      return {
-        id: r.public_id,
-        url: cloudinary.url(r.public_id, {
-          fetch_format: 'auto',
-          quality: 'auto',
-          width: 1200,
-          crop: 'limit',
-          secure: true,
-        }),
-        width: Math.min(r.width, 1200),
-        height: r.width > 1200 ? Math.round(r.height * (1200 / r.width)) : r.height,
-        title: extractTitle(r),
-        aspectRatio: r.width / r.height,
-        blurDataURL,
-      };
-    }));
-  } catch (err) {
-    console.error('[cloudinary] getCollectionPreviewPhotos failed for slug:', slug, err);
-    return [];
-  }
+export async function getCollectionCover(folder: string, coverId?: string): Promise<{ photo: CloudinaryPhoto; count: number } | null> {
+  const photos = await getCollectionPhotos(folder);
+  const photo =
+    photos.find((p) => p.id === coverId) ??
+    photos.find((p) => p.aspectRatio > 1.3) ??
+    photos[0];
+  return photo ? { photo, count: photos.length } : null;
 }
 
 export async function getAboutPhoto(): Promise<CloudinaryPhoto | null> {
