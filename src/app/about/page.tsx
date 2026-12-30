@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { Link } from "@/components/PageTransitions";
+import Music from "@/components/Music";
 import { getSpotifyData } from "@/lib/spotify-data";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import { text } from "@/lib/typography";
-
-// Lazy load SpotifyWidget to reduce initial bundle size
-const SpotifyWidget = dynamic(() => import("@/components/SpotifyWidget"), {
-  ssr: true,
-  loading: () => (
-    <div className="rounded-xl bg-neutral-800 border border-neutral-700 p-4 sm:p-5 md:p-6 animate-pulse">
-      <div className="h-32 bg-neutral-700 rounded-lg"></div>
-    </div>
-  ),
-});
 
 export const metadata: Metadata = {
   title: "About – Pryce Tharpe",
   description: "About Pryce Tharpe: AI Acceleration Fellow at Eli Lilly and Computer Engineering graduate of Purdue.",
   alternates: { canonical: '/about' },
 };
+
+const photos = [
+  { name: "Japan", href: "/photography/japan", src: "/images/about/japan.jpg", alt: "A path through rows of red torii gates" },
+  { name: "Grenada", href: "/photography/grenada", src: "/images/about/grenada.jpg", alt: "A bay with a long beach and green hills under low cloud" },
+  { name: "Wildlife", href: "/photography/wildlife", src: "/images/about/butterfly.jpg", alt: "A yellow swallowtail butterfly on a clover flower" },
+];
 
 // DEV PORTFOLIO ABOUT PAGE
 // This is the professional about page for the development portfolio
@@ -88,19 +85,29 @@ export default async function About() {
             </div>
 
 
-            {/* Spotify Widget */}
-            {spotifyData && (
-              <div className="mb-8">
-                <p className="text-neutral-300 text-center mb-6 max-w-2xl mx-auto">
-                  Here&apos;s what I&apos;ve been listening to.
-                </p>
-                <SpotifyWidget data={spotifyData} />
-              </div>
-            )}
+            <ul className="grid grid-cols-3 gap-2 sm:gap-4">
+              {photos.map((photo) => (
+                <li key={photo.name}>
+                  <Link href={photo.href} className="group block">
+                    <div className="overflow-hidden rounded-lg">
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={828}
+                        height={552}
+                        sizes="(min-width: 896px) 290px, 32vw"
+                        className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <p className="mt-2 text-sm text-neutral-300 transition-colors group-hover:text-cyan-300">{photo.name}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         </ScrollFadeIn>
 
-
+        <Music data={spotifyData} />
       </div>
     </main>
   );
