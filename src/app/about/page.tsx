@@ -87,7 +87,7 @@ export default async function About() {
                 I don&apos;t support using AI to make art, especially art that someone is selling. I won&apos;t take money for anything AI helped me make artistically. Using it as a tool on your own work is different. I&apos;ve upscaled some of my photos in Lightroom, and they&apos;re still my photos.
               </p>
               <p>
-                I think the future of AI is on hardware people own, not in giant data centers. It&apos;s like a game built on a really expensive PC that runs badly on everyone else&apos;s. If AI had to fit on a normal computer, people would have to make it efficient. IThat&apos;s part of why I like working on{" "}apos;m building one version of that myself:{" "}
+                I think the future of AI is on hardware people own, not in giant data centers. It&apos;s like a game built on a really expensive PC that runs badly on everyone else&apos;s. If AI had to fit on a normal computer, people would have to make it efficient. I&apos;m trying that myself with{" "}
                 <Link href="/projects/local-harness" className="text-accent-400 hover:text-accent-300 transition-colors">Local Harness</Link>, which runs on my own PC.
               </p>
               <p>
