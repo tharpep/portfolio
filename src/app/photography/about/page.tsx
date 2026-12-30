@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import PhotoNav from '@/components/PhotoNav';
-import AmbientBackdrop from '@/components/photography/AmbientBackdrop';
+import AmbientBackdrop from '@/components/AmbientBackdrop';
 import PhotoFooter from '@/components/photography/PhotoFooter';
 import { getAboutPhoto, getCollectionCoverUrl } from '@/lib/cloudinary';
 import type { Metadata } from 'next';

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import PhotoNav from '@/components/PhotoNav';
 import PhotoFooter from '@/components/photography/PhotoFooter';
 import PlaceCard from '@/components/photography/PlaceCard';
-import AmbientBackdrop from '@/components/photography/AmbientBackdrop';
+import AmbientBackdrop from '@/components/AmbientBackdrop';
 import { getAllCollections, getOpeningPhoto } from '@/lib/collections';
 import { getCollectionCover } from '@/lib/cloudinary';
 import type { Metadata } from 'next';

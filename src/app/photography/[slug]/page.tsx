@@ -3,7 +3,7 @@ import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import PhotoNav from '@/components/PhotoNav';
 import PhotoGallery from '@/components/PhotoGallery';
-import AmbientBackdrop from '@/components/photography/AmbientBackdrop';
+import AmbientBackdrop from '@/components/AmbientBackdrop';
 import PhotoFooter from '@/components/photography/PhotoFooter';
 import PlaceCard from '@/components/photography/PlaceCard';
 import { getAllCollections, getCollection, type Collection } from '@/lib/collections';

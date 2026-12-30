@@ -74,7 +74,7 @@ export default function AmbientBackdrop({ photos }: { photos: AmbientPhoto[] }) 
           onCovered={() => setLayers((current) => current.filter((layer) => layer.key >= key))}
         />
       ))}
-      <div className="absolute inset-0 bg-[url(/images/photography/grain.png)]" />
+      <div className="absolute inset-0 bg-[url(/images/grain.png)]" />
     </div>
   );
 }

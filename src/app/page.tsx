@@ -1,6 +1,7 @@
 import { preload } from "react-dom";
 import type { Metadata } from "next";
 import Image from "next/image";
+import AmbientBackdrop from "@/components/AmbientBackdrop";
 import { Link } from "@/components/PageTransitions";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import ProjectGrid from "@/components/ProjectGrid";
@@ -12,19 +13,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const ambient = [
+  { id: "intro", url: "/images/denver-mountains.jpg" },
+  { id: "projects", url: "/images/backdrops/bamboo-van.jpg" },
+  { id: "currently", url: "/images/backdrops/new-york-above.jpg" },
+];
+
 export default function Home() {
-  preload("/images/hero-fade.png", { as: "image", fetchPriority: "high" });
+  preload("/images/hero-mask.png", { as: "image", fetchPriority: "high" });
   const featuredProjects = getFeaturedProjects();
   const projectCount = getListedCount();
 
   return (
     <main id="main" className="text-neutral-100 relative z-10">
+      <AmbientBackdrop photos={ambient} />
       {/* ─────────── Hero Intro ─────────── */}
-      <section className="relative text-center min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 lg:px-32 py-12 sm:py-20 md:py-24 lg:py-28 pb-24 sm:pb-20 md:pb-24 lg:pb-28">
+      <section data-ambient="intro" className="relative text-center min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 lg:px-32 py-12 sm:py-20 md:py-24 lg:py-28 pb-24 sm:pb-20 md:pb-24 lg:pb-28">
         {/* Backdrop: runs up behind the nav and fades into the page */}
         <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0">
-          <Image src="/images/denver-mountains.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover opacity-75 sm:opacity-100" />
-          <div className="absolute inset-0 bg-[url(/images/hero-fade.png)] bg-[length:128px_100%]" />
+          <Image src="/images/denver-mountains.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover opacity-75 [mask-image:url(/images/hero-mask.png)] [mask-size:128px_100%] sm:opacity-100" />
         </div>
         {/* Content */}
         <ScrollFadeIn>
@@ -71,7 +78,7 @@ export default function Home() {
 
         {/* ─────────── Featured Projects ─────────── */}
         <ScrollFadeIn>
-          <section className="mb-12 md:mb-16">
+          <section data-ambient="projects" className="mb-12 md:mb-16">
             <h2 className={`${text.sectionTitle} mb-6 md:mb-8 text-center`}>
               Featured Projects
             </h2>
@@ -93,7 +100,7 @@ export default function Home() {
 
         {/* ─────────── Current Work ─────────── */}
         <ScrollFadeIn>
-          <section className="mb-12 md:mb-16">
+          <section data-ambient="currently" className="mb-12 md:mb-16">
             <h2 className={`${text.sectionTitle} mb-6 md:mb-8 text-center`}>
               Currently
             </h2>
