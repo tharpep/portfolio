@@ -12,11 +12,10 @@ export type BackdropPage = "projects" | "learned" | "about" | "resume";
 export const backdrops: Record<BackdropPage, Backdrop> = {
   projects: {
     photo: "bamboo-van.jpg",
-    box: "-top-20 left-0 h-[460px] w-full md:h-[720px] md:w-[78%]",
-    crop: "object-[25%_60%] md:-translate-x-[12%] md:-translate-y-[17%]",
-    sizes: "(min-width: 1386px) 78vw, (min-width: 768px) 1080px, max(100vw, 690px)",
+    box: "-top-20 left-0 right-0 h-[560px] md:-left-[20%] md:h-[max(400px,50vw)]",
+    crop: "object-[22%_100%] md:object-bottom",
+    sizes: "(min-width: 768px) 120vw, max(100vw, 840px)",
     fadeDown: "projects-down.png",
-    fadeAcross: "projects-across.png",
   },
   learned: {
     photo: "denver-dusk.jpg",
@@ -34,10 +33,10 @@ export const backdrops: Record<BackdropPage, Backdrop> = {
     fadeAcross: "about-across.png",
   },
   resume: {
-    photo: "fuji-sunset.jpg",
-    box: "bottom-0 inset-x-0 h-[420px] md:h-[640px]",
-    crop: "object-[30%_70%]",
-    sizes: "(min-width: 960px) 100vw, (min-width: 768px) 960px, max(100vw, 630px)",
+    photo: "brick-walker.jpg",
+    box: "inset-x-0 -bottom-[100px] h-[560px] sm:-bottom-[68px] md:h-[max(640px,44vw)]",
+    crop: "object-[30%_40%]",
+    sizes: "(min-width: 960px) 100vw, (min-width: 768px) 960px, max(100vw, 840px)",
     fadeDown: "resume-down.png",
   },
 };

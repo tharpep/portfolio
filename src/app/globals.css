@@ -24,7 +24,7 @@
 :root:has(main[data-accent="projects"]) { --accent-hue: 132; --accent-chroma: 0.1; }
 :root:has(main[data-accent="learned"]) { --accent-hue: 8; --accent-chroma: 0.1; }
 :root:has(main[data-accent="about"]) { --accent-hue: 74; --accent-chroma: 0.1; }
-:root:has(main[data-accent="resume"]) { --accent-hue: 240; --accent-chroma: 0.085; }
+:root:has(main[data-accent="resume"]) { --accent-hue: 30; --accent-chroma: 0.115; }
 
 /* Enhanced focus states for accessibility */
 :focus-visible {
