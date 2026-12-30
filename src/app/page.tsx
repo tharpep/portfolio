@@ -19,11 +19,10 @@ export default function Home() {
       {/* ─────────── Hero Intro ─────────── */}
       <section className="relative text-center min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 lg:px-32 py-12 sm:py-20 md:py-24 lg:py-28 pb-24 sm:pb-20 md:pb-24 lg:pb-28">
         {/* Backdrop: runs up behind the nav and fades into the page */}
-        <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0 [mask-image:linear-gradient(to_bottom,#000_45%,transparent_92%)]">
-          <Image src="/images/denver-mountains.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover saturate-[.8]" />
-          <div className="absolute inset-0 bg-neutral-900/25 sm:bg-transparent bg-[linear-gradient(to_bottom,rgb(23_23_23/.75),rgb(23_23_23/.64)_8%,rgb(23_23_23/.42)_18%,rgb(23_23_23/.24)_27%,rgb(23_23_23/.17)_36%,rgb(23_23_23/.22)_48%,rgb(23_23_23/.5)_74%,rgb(23_23_23/.8))]" />
+        <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0">
+          <Image src="/images/denver-mountains.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover opacity-75 sm:opacity-100" />
+          <div className="absolute inset-0 bg-[url(/images/hero-fade.png)] bg-[length:200px_100%]" />
         </div>
-        <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0 bg-[url(/images/grain.png)] [mask-image:linear-gradient(to_bottom,#000_90%,transparent)]" />
         {/* Content */}
         <ScrollFadeIn>
           <div className="relative z-10">
