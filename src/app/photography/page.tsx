@@ -61,7 +61,7 @@ export default async function Photography() {
               priority
               quality={90}
               sizes="max(100vw, 150vh)"
-              className="object-cover [mask-image:url(/images/photography/opening-mask.png)] [mask-size:64px_100%]"
+              className="object-cover object-[22%_50%] [mask-image:url(/images/photography/opening-mask.png)] [mask-size:64px_100%]"
             />
           )}
           <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 sm:px-8 md:pb-14">
