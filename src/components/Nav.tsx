@@ -59,7 +59,7 @@ export default function Nav() {
   return (
     <nav
       className={`sticky top-0 z-50 w-full transition-[background-color,backdrop-filter,box-shadow,border-color] duration-200 ease-out will-change-[background-color,backdrop-filter,box-shadow] ${mounted && scrolled
-          ? 'backdrop-blur-md bg-neutral-900/40 shadow-lg shadow-black/20 border-b border-neutral-800/20'
+          ? 'backdrop-blur-md bg-neutral-900/70 shadow-lg shadow-black/20 border-b border-neutral-800/20'
           : ''
         }`}
       role="navigation"

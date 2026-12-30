@@ -78,7 +78,7 @@ export default function RootLayout({
         className="antialiased min-h-screen flex flex-col bg-neutral-900 relative"
         suppressHydrationWarning={true}
       >
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-neutral-900 text-white px-3 py-2 rounded">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] bg-neutral-900 text-white px-3 py-2 rounded">
           Skip to content
         </a>
         <Script

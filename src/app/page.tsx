@@ -21,7 +21,7 @@ export default function Home() {
         {/* Backdrop: runs up behind the nav and fades into the page */}
         <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0 [mask-image:linear-gradient(to_bottom,#000_45%,transparent_92%)]">
           <Image src="/images/denver-mountains.jpg" alt="" fill priority sizes="100vw" className="object-cover saturate-[.8]" />
-          <div className="absolute inset-0 bg-linear-to-b from-neutral-900/75 via-neutral-900/15 via-30% to-neutral-900/80" />
+          <div className="absolute inset-0 bg-linear-to-b from-neutral-900/75 via-neutral-900/35 sm:via-neutral-900/15 via-30% to-neutral-900/80" />
         </div>
         {/* Content */}
         <ScrollFadeIn>
