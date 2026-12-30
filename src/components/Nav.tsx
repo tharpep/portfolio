@@ -73,7 +73,7 @@ export default function Nav() {
           {/* Left: Name */}
           <Link
             href="/"
-            className="text-white font-semibold text-xl tracking-tight hover:text-cyan-300 transition-colors duration-300"
+            className="whitespace-nowrap text-white font-semibold text-xl tracking-tight hover:text-cyan-300 transition-colors duration-300"
             onClick={closeMobileMenu}
           >
             Pryce Tharpe
@@ -81,7 +81,7 @@ export default function Nav() {
 
           {/* Right: Desktop Navigation Links & Contact */}
           <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-5 lg:gap-8">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (

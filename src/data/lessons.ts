@@ -24,7 +24,7 @@ export const lessonGroups: LessonGroup[] = [
       {
         id: "stop-with-code",
         title: "To make an AI stop, use code, not wording",
-        text: ["An AI asked for something it had already been refused 144 times in one turn. With a clearer refusal it still reached 186. Then I had the program end the turn at the second refusal, and it never went past 2."],
+        text: ["An AI was refused something and kept asking for it, 144 times in one turn. With a clearer refusal it still reached 186. Then I had the program end the turn at the second refusal, and it never went past 2."],
       },
       {
         id: "look-it-up-first",
