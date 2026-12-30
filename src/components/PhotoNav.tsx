@@ -17,7 +17,7 @@ export default function PhotoNav({ transparent = false }: { transparent?: boolea
 
   const isTransparent = transparent && !scrolled;
 
-  const linkColor = 'text-neutral-200 hover:text-white';
+  const linkColor = 'text-white hover:text-neutral-300';
 
   return (
     <nav
