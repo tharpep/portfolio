@@ -103,8 +103,9 @@ export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
     }
     transitionActiveRef.current = true;
     const transition = (
-      document as unknown as { startViewTransition: (cb: () => void) => { finished: Promise<void> } }
+      document as unknown as { startViewTransition: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } }
     ).startViewTransition(() => flushSync(fn));
+    transition.ready.catch(() => {});
     transition.finished.catch(() => {}).finally(() => {
       transitionActiveRef.current = false;
       onSettled?.();

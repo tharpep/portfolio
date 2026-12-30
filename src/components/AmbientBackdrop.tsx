@@ -18,14 +18,16 @@ function Glow({ url, first, onCovered }: { url: string; first: boolean; onCovere
       className={`absolute inset-0 bg-neutral-900 transition-opacity ease-in-out ${first ? 'duration-200' : 'duration-[1200ms]'} ${loaded ? 'opacity-100' : 'opacity-0'}`}
       onTransitionEnd={onCovered}
     >
-      <Image
-        src={url}
-        alt=""
-        fill
-        sizes="64px"
-        onLoad={() => setLoaded(true)}
-        className="scale-125 object-cover opacity-45 blur-[80px] brightness-75 saturate-150"
-      />
+      <div className="absolute left-0 top-0 h-1/10 w-1/10 origin-top-left [transform:translate(-125%,-125%)_scale(12.5)]">
+        <Image
+          src={url}
+          alt=""
+          fill
+          sizes="64px"
+          onLoad={() => setLoaded(true)}
+          className="object-cover opacity-45 blur-[8px] brightness-75 saturate-150"
+        />
+      </div>
     </div>
   );
 }

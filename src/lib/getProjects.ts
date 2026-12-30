@@ -133,7 +133,6 @@ const projects: Project[] = [
     ],
     result: "Presented the working beat sequencer at the Spark Challenge. Good hands-on experience with low-level protocols and real-time audio.",
     images: [{ path: "djpete.jpg", caption: "Beat sequencer with NeoTrellis RGB keypad interface" }],
-    githubUrl: "https://github.com/tharpep/ECE362-Project"
   },
   {
     slug: "kelsier",
