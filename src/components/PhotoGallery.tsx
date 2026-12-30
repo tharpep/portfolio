@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useEffect, useRef, KeyboardEvent } from 'react';
+import { useState, useEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { motion, AnimatePresence, type Variants } from 'motion/react';
 import type { CloudinaryPhoto, ExifData } from '@/lib/cloudinary';
@@ -313,7 +313,7 @@ export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
                     transition={{ duration: 0.18, ease: 'easeOut' }}
                     className="flex flex-col items-center"
                   >
-                    <div className="relative" style={{ viewTransitionName: photoTransitionName(photo.id), viewTransitionClass: 'opened-photo' }}>
+                    <div className="relative" style={{ viewTransitionName: photoTransitionName(photo.id), viewTransitionClass: 'opened-photo' } as CSSProperties}>
                       {/* Transparent overlay — prevents right-click save */}
                       <div
                         className="absolute inset-0 z-10"
