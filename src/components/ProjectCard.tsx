@@ -4,12 +4,6 @@ import { formatDateRange } from "@/lib/dates";
 import { text } from "@/lib/typography";
 import ProjectLinks from "./ProjectLinks";
 
-/**
- * The one project card, used on the home page and /projects. Every card has the
- * same slots in the same order at every screen width:
- *   title → dates · status → description (3 lines, reserved) → stack (1 line) → links
- * so the layout doesn't shift with content length.
- */
 export default function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
   const stack = project.technologies.slice(0, 3).join(" · ");
 

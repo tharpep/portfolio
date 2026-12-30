@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/components/PageTransitions";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, getNextProject, getPreviousProject, getAllProjects, projectStatusLabel } from "@/lib/getProjects";
+import { getProjectBySlug, getNextProject, getParentProject, getPreviousProject, getAllProjects, projectStatusLabel } from "@/lib/getProjects";
 import { formatDateRange } from "@/lib/dates";
 import { text } from "@/lib/typography";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
@@ -40,6 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         notFound();
     }
 
+    const parent = getParentProject(slug);
     const nextProject = getNextProject(slug);
     const prevProject = getPreviousProject(slug);
 
@@ -47,19 +48,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     const hasNewFormat = project.challenge && project.solution && project.result;
 
     return (
-        <main className="bg-neutral-900 text-neutral-100 min-h-screen">
+        <main id="main" className="bg-neutral-900 text-neutral-100 min-h-screen">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-8 sm:py-10 md:py-12">
 
                 {/* Back Navigation */}
                 <nav className="mb-8">
                     <Link
-                        href="/projects"
+                        href={parent ? `/projects/${parent.slug}` : "/projects"}
                         className="inline-flex items-center text-cyan-300 hover:text-cyan-200 transition-colors text-sm"
                     >
                         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path d="M19 12H5m7-7l-7 7 7 7" />
                         </svg>
-                        Back to Projects
+                        {parent ? "Back to Sazed" : "Back to Projects"}
                     </Link>
                 </nav>
 

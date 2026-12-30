@@ -461,6 +461,15 @@ export const getProjectBySlug = (slug: string): Project | undefined => {
   return projects.find(p => p.slug === slug);
 };
 
+export const getParentProject = (slug: string): Project | undefined =>
+  visibleProjects.find(p => p.parts?.some(part => part.slug === slug));
+
+for (const p of visibleProjects) {
+  if (![...projectGroups.flatMap(g => g.projects), ...sazedParts].includes(p)) {
+    console.warn(`[projects] "${p.slug}" is in no group, so no page lists it.`);
+  }
+}
+
 const neighbour = (slug: string, step: 1 | -1): Project | undefined => {
   const siblings = [...projectGroups.map(g => g.projects), sazedParts].find(list => list.some(p => p.slug === slug));
   if (!siblings) return undefined;
