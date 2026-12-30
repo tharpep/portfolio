@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/components/PageTransitions";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  preload("/images/hero-fade.png", { as: "image", fetchPriority: "high" });
   const featuredProjects = getFeaturedProjects();
   const projectCount = getListedCount();
 
@@ -21,7 +23,7 @@ export default function Home() {
         {/* Backdrop: runs up behind the nav and fades into the page */}
         <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0">
           <Image src="/images/denver-mountains.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover opacity-75 sm:opacity-100" />
-          <div className="absolute inset-0 bg-[url(/images/hero-fade.png)] bg-[length:200px_100%]" />
+          <div className="absolute inset-0 bg-[url(/images/hero-fade.png)] bg-[length:128px_100%]" />
         </div>
         {/* Content */}
         <ScrollFadeIn>
