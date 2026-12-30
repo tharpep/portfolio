@@ -197,7 +197,7 @@ export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
                     key={photo.id}
                     onClick={(e) => openLightbox(index, e.currentTarget)}
                     style={{ flex: `${isPair ? photo.aspectRatio : 1} 1 0%` }}
-                    className="block min-w-0 cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="block min-w-0 cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:rounded-xl! focus-visible:ring-2 focus-visible:ring-white"
                     aria-label={`View ${photo.title}`}
                   >
                     <div style={{ viewTransitionName: lightboxIndex === index ? undefined : photoTransitionName(photo.id) }}>
@@ -207,7 +207,7 @@ export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
                         width={photo.width}
                         height={photo.height}
                         className="h-auto w-full"
-                        sizes={isPair ? `(min-width: 1280px) 600px, ${isPortrait ? '50vw' : '(min-width: 640px) 50vw, 100vw'}` : '(min-width: 1280px) 1216px, 100vw'}
+                        sizes={isPair ? `(min-width: 1280px) 600px, ${isPortrait ? '50vw' : '(min-width: 640px) 50vw, 100vw'}` : isPortrait ? '(min-width: 704px) 672px, 100vw' : '(min-width: 1280px) 1216px, 100vw'}
                         loading={index < 3 ? 'eager' : 'lazy'}
                         placeholder={photo.blurDataURL ? 'blur' : 'empty'}
                         blurDataURL={photo.blurDataURL}
@@ -231,6 +231,7 @@ export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
           tabIndex={-1}
           onKeyDown={handleKeyDown}
           onClick={closeLightbox}
+          style={{ viewTransitionName: 'photo-lightbox' }}
           className="animate-lightbox-in fixed inset-0 z-50 bg-black/96 flex items-center justify-center"
         >
           {/* Close */}

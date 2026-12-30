@@ -32,7 +32,7 @@ export async function generateMetadata({
   const description = collection.description || `Photography collection: ${collection.title}.`;
 
   const ogImages = cover
-    ? [{ url: cover.url, width: 1600, height: Math.round(1600 / cover.aspectRatio), alt: collection.title }]
+    ? [{ url: cover.url, width: cover.width, height: cover.height, alt: collection.title }]
     : [];
 
   return {
