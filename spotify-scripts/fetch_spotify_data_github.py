@@ -57,7 +57,7 @@ def get_top_artists_year(sp: spotipy.Spotify, limit: int = 5) -> List[Dict[str, 
 
 
 def get_top_tracks_week(sp: spotipy.Spotify, limit: int = 5) -> List[Dict[str, Any]]:
-    """Get top tracks for the week (short_term)."""
+    """Get top tracks for the last 4 weeks (short_term)."""
     try:
         results = sp.current_user_top_tracks(time_range='short_term', limit=limit)
         if not results or 'items' not in results:
@@ -77,7 +77,7 @@ def get_top_tracks_week(sp: spotipy.Spotify, limit: int = 5) -> List[Dict[str, A
 
 
 def get_top_track_day(sp: spotipy.Spotify) -> Dict[str, Any]:
-    """Get the #1 track for the day (short_term, limit=1)."""
+    """Get the #1 track for the last 4 weeks (short_term, limit=1)."""
     try:
         results = sp.current_user_top_tracks(time_range='short_term', limit=1)
         if results and 'items' in results and results['items']:
@@ -113,10 +113,10 @@ def update_spotify_data():
         print("Fetching your top artists (last 6 months)...")
         top_artists_year = get_top_artists_year(sp)
 
-        print("Fetching your top tracks for the week...")
+        print("Fetching your top tracks (last 4 weeks)...")
         top_tracks_week = get_top_tracks_week(sp)
 
-        print("Fetching your #1 track for today...")
+        print("Fetching your #1 track (last 4 weeks)...")
         top_track_day = get_top_track_day(sp)
 
         spotify_data = {

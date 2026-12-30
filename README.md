@@ -73,8 +73,8 @@ src/
 ## Features
 
 ### Spotify Integration
-- Real-time data: Top artists, tracks, and daily favorites
-- Automated updates: GitHub Actions fetch fresh data daily
+- Data: Top artists (last 6 months) and top tracks (last 4 weeks)
+- Automated updates: GitHub Actions fetch fresh data every 2 hours
 - Tech stack: Python + Spotify API + GitHub Actions + TypeScript
 - Location: Featured on About page in "Beyond Code" section
 
@@ -94,7 +94,7 @@ src/
 ## Automation & DevOps
 
 ### GitHub Actions
-- Spotify Data Sync: Daily automated updates of listening data
+- Spotify Data Sync: Automated updates of top artists and tracks every 2 hours
 - Auto-deployment: Vercel integration for seamless deployments
 - Security: Secrets management for API credentials
 

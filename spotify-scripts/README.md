@@ -33,9 +33,9 @@ This folder contains scripts to fetch your personal Spotify listening data and u
 Just run: `python fetch_spotify_data.py`
 
 The script will:
-- ✅ Fetch your top 5 artists for the year
-- ✅ Fetch your top 5 songs for the week  
-- ✅ Fetch your #1 song for the day
+- ✅ Fetch your top 5 artists from the last 6 months
+- ✅ Fetch your top 5 songs from the last 4 weeks
+- ✅ Fetch your #1 song from the last 4 weeks
 - ✅ Update the JSON file for your portfolio
 
 ## Data Structure
