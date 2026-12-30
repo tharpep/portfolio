@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import AmbientBackdrop from "@/components/AmbientBackdrop";
+import { backdrops } from "@/data/backdrops";
 import { Link } from "@/components/PageTransitions";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -48,7 +50,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     const hasNewFormat = project.challenge && project.solution && project.result;
 
     return (
-        <main id="main" data-accent="projects" className="bg-neutral-900 text-neutral-100 min-h-screen">
+        <main id="main" data-accent="projects" className="relative isolate text-neutral-100 min-h-screen">
+          <AmbientBackdrop photos={[{ id: "projects", url: `/images/backdrops/${backdrops.projects.photo}` }]} />
             <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-8 sm:py-10 md:py-12">
 
                 {/* Back Navigation */}
@@ -152,7 +155,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                 />
                             </div>
                             {project.images[0].caption && (
-                                <figcaption className="mt-3 text-sm text-neutral-500 text-center">
+                                <figcaption className="mt-3 text-sm text-neutral-300 text-center">
                                     {project.images[0].caption}
                                 </figcaption>
                             )}
@@ -274,7 +277,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                             />
                                         </div>
                                         {image.caption && (
-                                            <figcaption className="mt-3 text-sm text-neutral-500 text-center">
+                                            <figcaption className="mt-3 text-sm text-neutral-300 text-center">
                                                 {image.caption}
                                             </figcaption>
                                         )}
@@ -298,7 +301,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                         <path d="M19 12H5m7-7l-7 7 7 7" />
                                     </svg>
                                     <div className="min-w-0">
-                                        <div className="text-xs text-neutral-500 font-mono">Previous</div>
+                                        <div className="text-xs text-neutral-300 font-mono">Previous</div>
                                         <div className="text-sm text-neutral-300 group-hover:text-current font-medium truncate">{prevProject.title}</div>
                                     </div>
                                 </Link>
@@ -322,7 +325,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                     className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-accent-300 flex-1 justify-end text-right`}
                                 >
                                     <div className="min-w-0">
-                                        <div className="text-xs text-neutral-500 font-mono">Next</div>
+                                        <div className="text-xs text-neutral-300 font-mono">Next</div>
                                         <div className="text-sm text-neutral-300 group-hover:text-current font-medium truncate">{nextProject.title}</div>
                                     </div>
                                     <svg className="w-5 h-5 text-neutral-400 group-hover:text-current flex-shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

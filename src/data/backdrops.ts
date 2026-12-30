@@ -20,7 +20,7 @@ export const backdrops: Record<BackdropPage, Backdrop> = {
   learned: {
     photo: "red-rocks.jpg",
     box: "-top-20 inset-x-0 h-[520px] md:h-[max(560px,54vw)]",
-    crop: "object-[24%_40%] md:object-[50%_40%]",
+    crop: "brightness-[.65] object-[24%_40%] md:object-[50%_40%]",
     sizes: "(min-width: 840px) 100vw, max(100vw, 840px)",
     fadeDown: "learned-down.png",
   },

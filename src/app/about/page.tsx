@@ -26,7 +26,7 @@ const photos = [
 export default async function About() {
   const spotifyData = await getSpotifyData();
   return (
-    <main id="main" data-accent="about" className="relative isolate bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-8 sm:py-10 md:py-12 min-h-screen">
+    <main id="main" data-accent="about" className="relative isolate text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-8 sm:py-10 md:py-12 min-h-screen">
       <PageBackdrop page="about" />
 
       <ScrollFadeIn>

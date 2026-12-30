@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function Learned() {
   return (
-    <main id="main" data-accent="learned" className="relative isolate bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-12 min-h-screen">
+    <main id="main" data-accent="learned" className="relative isolate text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-12 min-h-screen">
       <PageBackdrop page="learned" />
       <OpenLinkedLesson />
       <section className="text-center mb-12 sm:mb-16">
         <h1 className={`${text.pageTitle} mb-6`}>Things I learned</h1>
-        <p className="text-lg text-neutral-300 leading-relaxed">
+        <p className="text-lg text-neutral-100 leading-relaxed">
           From building with AI. The numbers come from my own small tests.
         </p>
       </section>
@@ -37,7 +37,7 @@ export default function Learned() {
                         <path d="M6 9l6 6 6-6" />
                       </svg>
                     </summary>
-                    <div className="space-y-3 pb-5 pr-9 text-neutral-300 leading-relaxed">
+                    <div className="space-y-3 pb-5 pr-9 text-neutral-200 leading-relaxed">
                       {lesson.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
                   </details>

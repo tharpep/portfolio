@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Resume() {
   return (
-    <main id="main" data-accent="resume" className="relative isolate bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 pt-8 pb-64 sm:pt-10 md:pt-12 md:pb-96 min-h-screen">
+    <main id="main" data-accent="resume" className="relative isolate text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 pt-8 pb-64 sm:pt-10 md:pt-12 md:pb-96 min-h-screen">
       <PageBackdrop page="resume" />
 
       <ScrollFadeIn>

@@ -17,7 +17,7 @@ export const dynamic = 'force-static';
 export default function Projects() {
   
   return (
-    <main id="main" data-accent="projects" className="relative isolate bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-12 min-h-screen overflow-visible">
+    <main id="main" data-accent="projects" className="relative isolate text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-12 min-h-screen overflow-visible">
       <PageBackdrop page="projects" />
       <ScrollFadeIn>
         {/* Hero Section */}
