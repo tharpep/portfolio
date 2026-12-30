@@ -31,7 +31,7 @@ SPOTIFY_REDIRECT_URI = os.getenv('SPOTIFY_REDIRECT_URI', 'http://localhost:8080/
 SPOTIFY_USERNAME = os.getenv('SPOTIFY_USERNAME')
 
 # Scopes needed for personal data
-SCOPE = "user-top-read user-read-recently-played"
+SCOPE = "user-top-read"
 
 def get_spotify_client():
     """Initialize Spotify client with OAuth authentication."""

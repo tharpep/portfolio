@@ -50,7 +50,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add src/data/spotify-data.json src/data/spotify-history.json src/data/spotify-archive.json
+          git add src/data/spotify-data.json
           git commit -m "Update Spotify data [skip ci]"
           git push
       
