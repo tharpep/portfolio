@@ -29,7 +29,7 @@ export default async function Image() {
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(34,211,238,0.08) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(232,155,110,0.08) 0%, transparent 70%)',
             display: 'flex',
           }}
         />
@@ -46,7 +46,7 @@ export default async function Image() {
               fontSize: '18px',
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: 'rgba(34,211,238,0.7)',
+              color: 'rgba(232,155,110,0.7)',
               margin: 0,
             }}
           >
@@ -68,7 +68,7 @@ export default async function Image() {
             style={{
               width: '60px',
               height: '2px',
-              background: '#22d3ee',
+              background: '#e89b6e',
               display: 'flex',
               marginTop: '4px',
             }}
