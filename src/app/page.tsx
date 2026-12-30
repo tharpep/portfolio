@@ -52,7 +52,7 @@ export default function Home() {
                 href="https://github.com/tharpep"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-neutral-600 hover:border-cyan-500/50 text-neutral-300 hover:text-white font-semibold rounded-xl transition-[transform,box-shadow,border-color,color,background] duration-300 ease-out hover:bg-neutral-800/50 hover:shadow-lg hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-neutral-600 hover:border-accent-500/50 text-neutral-300 hover:text-white font-semibold rounded-xl transition-[transform,box-shadow,border-color,color,background] duration-300 ease-out hover:bg-neutral-800/50 hover:shadow-lg hover:-translate-y-0.5"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.157-1.11-1.465-1.11-1.465-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.339-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.987 1.029-2.687-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.748-1.025 2.748-1.025.546 1.378.202 2.397.1 2.65.64.7 1.028 1.594 1.028 2.687 0 3.847-2.338 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.749 0 .267.18.578.688.48C19.138 20.2 22 16.447 22 12.021 22 6.484 17.523 2 12 2z" />
@@ -80,7 +80,7 @@ export default function Home() {
             <div className="text-center mt-10">
               <Link
                 href="/projects"
-                className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors text-lg group"
+                className="text-accent-400 hover:text-accent-300 font-medium transition-colors text-lg group"
               >
                 View all {projectCount} projects
                 <span className="inline-block group-hover:translate-x-1 transition-transform duration-300 ease-out ml-1">→</span>
@@ -100,15 +100,15 @@ export default function Home() {
               <div className="rounded-2xl border border-neutral-700 bg-neutral-800/30 p-4 md:p-6">
                 <ul className="space-y-3 md:space-y-4 text-neutral-300 text-sm md:text-lg">
                   <li className="flex items-start gap-3">
-                    <span className="text-cyan-400 mt-1.5 text-xs">●</span>
+                    <span className="text-accent-400 mt-1.5 text-xs">●</span>
                     <span>AI Acceleration Fellow at Eli Lilly</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-cyan-400 mt-1.5 text-xs">●</span>
+                    <span className="text-accent-400 mt-1.5 text-xs">●</span>
                     <span>B.S. Computer Engineering, Purdue University — May 2026</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-cyan-400 mt-1.5 text-xs">●</span>
+                    <span className="text-accent-400 mt-1.5 text-xs">●</span>
                     <span>Building Sazed, a personal AI agent with MCP integration</span>
                   </li>
                 </ul>
@@ -161,7 +161,7 @@ export default function Home() {
               <div className="mt-6">
                 <Link
                   href="/about"
-                  className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors text-lg group"
+                  className="text-accent-400 hover:text-accent-300 font-medium transition-colors text-lg group"
                 >
                   More About Me
                   <span className="inline-block group-hover:translate-x-1 transition-transform duration-300 ease-out ml-1">→</span>

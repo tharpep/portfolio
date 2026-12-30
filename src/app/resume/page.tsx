@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageBackdrop from "@/components/PageBackdrop";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import { text } from "@/lib/typography";
 
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function Resume() {
   return (
-    <main id="main" className="bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-8 sm:py-10 md:py-12 min-h-screen">
+    <main id="main" data-accent="resume" className="relative isolate bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 pt-8 pb-64 sm:pt-10 md:pt-12 md:pb-96 min-h-screen">
+      <PageBackdrop page="resume" />
 
       <ScrollFadeIn>
         {/* Hero Section */}
@@ -28,7 +30,7 @@ export default function Resume() {
         {/* Professional Experience */}
         <ScrollFadeIn>
           <section>
-            <h2 className={`${text.sectionTitle} mb-6 border-b border-cyan-500/30 pb-2`}>
+            <h2 className={`${text.sectionTitle} mb-6 border-b border-accent-500/30 pb-2`}>
               Professional Experience
             </h2>
 
@@ -39,7 +41,7 @@ export default function Resume() {
                     <h3 className="text-xl font-bold text-white">Eli Lilly</h3>
                     <p className="text-neutral-300 text-sm">Indianapolis, IN</p>
                   </div>
-                  <span className="text-cyan-400 font-mono text-sm mt-1 sm:mt-0">Jun 2026 – Present</span>
+                  <span className="text-accent-400 font-mono text-sm mt-1 sm:mt-0">Jun 2026 – Present</span>
                 </div>
                 <p className="text-neutral-300 italic mb-4">AI Acceleration Fellow</p>
                 <p className="text-neutral-300 mb-6 leading-relaxed">
@@ -53,7 +55,7 @@ export default function Resume() {
                     <h3 className="text-xl font-bold text-white">Mesh Systems</h3>
                     <p className="text-neutral-300 text-sm">Carmel, IN</p>
                   </div>
-                  <span className="text-cyan-400 font-mono text-sm mt-1 sm:mt-0">May 2025 – May 2026</span>
+                  <span className="text-accent-400 font-mono text-sm mt-1 sm:mt-0">May 2025 – May 2026</span>
                 </div>
                 <p className="text-neutral-300 italic mb-4">Software Engineer Intern</p>
                 <p className="text-neutral-300 mb-6 leading-relaxed">
@@ -103,7 +105,7 @@ export default function Resume() {
         {/* Academic & Personal Projects */}
         <ScrollFadeIn>
           <section>
-            <h2 className={`${text.sectionTitle} mb-6 border-b border-cyan-500/30 pb-2`}>
+            <h2 className={`${text.sectionTitle} mb-6 border-b border-accent-500/30 pb-2`}>
               Academic & Personal Projects
             </h2>
 
@@ -198,7 +200,7 @@ export default function Resume() {
         {/* Additional Experience */}
         <ScrollFadeIn>
           <section>
-            <h2 className={`${text.sectionTitle} mb-6 border-b border-cyan-500/30 pb-2`}>
+            <h2 className={`${text.sectionTitle} mb-6 border-b border-accent-500/30 pb-2`}>
               Additional Experience
             </h2>
 
@@ -209,7 +211,7 @@ export default function Resume() {
                     <h3 className="text-lg font-semibold text-white">Purdue Rack and Roll</h3>
                     <p className="text-neutral-300 text-sm">West Lafayette, IN</p>
                   </div>
-                  <span className="text-cyan-400 font-mono text-sm">Aug 2023 – May 2026</span>
+                  <span className="text-accent-400 font-mono text-sm">Aug 2023 – May 2026</span>
                 </div>
                 <p className="text-neutral-300 leading-relaxed">
                   Managed daily operations and customer experience in a high-responsibility, two-person setting.
@@ -222,7 +224,7 @@ export default function Resume() {
                     <h3 className="text-lg font-semibold text-white">Royal Pin Woodland</h3>
                     <p className="text-neutral-300 text-sm">Indianapolis, IN</p>
                   </div>
-                  <span className="text-cyan-400 font-mono text-sm">Aug 2021 – Aug 2024</span>
+                  <span className="text-accent-400 font-mono text-sm">Aug 2021 – Aug 2024</span>
                 </div>
                 <p className="text-neutral-300 leading-relaxed">
                   Trained 5+ new hires, led 2–4-person teams, and supervised a 70-lane center during peak hours.
@@ -236,7 +238,7 @@ export default function Resume() {
         {/* Education */}
         <ScrollFadeIn>
           <section>
-            <h2 className={`${text.sectionTitle} mb-6 border-b border-cyan-500/30 pb-2`}>
+            <h2 className={`${text.sectionTitle} mb-6 border-b border-accent-500/30 pb-2`}>
               Education
             </h2>
 
@@ -246,7 +248,7 @@ export default function Resume() {
                   <h3 className="text-lg font-semibold text-white">Purdue University</h3>
                   <p className="text-neutral-300 text-sm">West Lafayette, IN</p>
                 </div>
-                <span className="text-cyan-400 font-mono text-sm">Aug 2022 – May 2026</span>
+                <span className="text-accent-400 font-mono text-sm">Aug 2022 – May 2026</span>
               </div>
               <p className="text-neutral-300 mb-2">Bachelor of Science in Computer Engineering</p>
             </div>
@@ -257,7 +259,7 @@ export default function Resume() {
         {/* Skills */}
         <ScrollFadeIn>
           <section>
-            <h2 className={`${text.sectionTitle} mb-6 border-b border-cyan-500/30 pb-2`}>
+            <h2 className={`${text.sectionTitle} mb-6 border-b border-accent-500/30 pb-2`}>
               Skills
             </h2>
 
@@ -276,7 +278,7 @@ export default function Resume() {
               href="/Pryce_Tharpe___No_PII.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-700 hover:bg-cyan-600 text-white font-semibold rounded-xl transition-colors duration-300"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-accent-700 hover:bg-accent-600 text-white font-semibold rounded-xl transition-colors duration-300"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />

@@ -73,7 +73,7 @@ export default function Nav() {
           {/* Left: Name */}
           <Link
             href="/"
-            className="whitespace-nowrap text-white font-semibold text-xl tracking-tight hover:text-cyan-300 transition-colors duration-300"
+            className="whitespace-nowrap text-white font-semibold text-xl tracking-tight hover:text-accent-300 transition-colors duration-300"
             onClick={closeMobileMenu}
           >
             Pryce Tharpe
@@ -89,9 +89,9 @@ export default function Nav() {
                     key={link.href}
                     href={link.href}
                     className={`relative text-base font-medium transition-all duration-200 ease-out ${isActive
-                        ? 'text-cyan-300'
+                        ? 'text-accent-300'
                         : 'text-neutral-300 hover:text-white'
-                      } after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-cyan-400 after:transition-transform after:duration-200 after:ease-out ${isActive
+                      } after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-accent-400 after:transition-transform after:duration-200 after:ease-out ${isActive
                         ? 'after:scale-x-100'
                         : 'after:scale-x-0 hover:after:scale-x-100'
                       }`}
@@ -150,9 +150,9 @@ export default function Nav() {
                   href={link.href}
                   onClick={closeMobileMenu}
                   className={`relative px-4 py-3 font-medium transition-all duration-200 ease-out ${isActive
-                      ? 'text-cyan-300'
+                      ? 'text-accent-300'
                       : 'text-neutral-300 hover:text-white'
-                    } after:content-[''] after:absolute after:bottom-2 after:left-4 after:w-8 after:h-0.5 after:bg-cyan-400 after:transition-transform after:duration-200 after:ease-out ${isActive
+                    } after:content-[''] after:absolute after:bottom-2 after:left-4 after:w-8 after:h-0.5 after:bg-accent-400 after:transition-transform after:duration-200 after:ease-out ${isActive
                       ? 'after:scale-x-100'
                       : 'after:scale-x-0'
                     }`}

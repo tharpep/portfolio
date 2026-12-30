@@ -2,7 +2,7 @@ import { layOut, type MapNode, type SystemMap } from "@/lib/systemMap";
 
 const kinds: Record<MapNode["kind"], { label: string; stripe: string; card: string; chip: string }> = {
   client: { label: "Where I use it", stripe: "fill-violet-500", card: "fill-[#150b2b]", chip: "border-l-violet-500 bg-[#150b2b]" },
-  home: { label: "Runs at home", stripe: "fill-cyan-500", card: "fill-[#06161f]", chip: "border-l-cyan-500 bg-[#06161f]" },
+  home: { label: "Runs at home", stripe: "fill-accent-500", card: "fill-accent-900/40", chip: "border-l-accent-500 bg-accent-900/40" },
   outside: { label: "Outside services", stripe: "fill-slate-500", card: "fill-[#141b29]", chip: "border-l-slate-500 bg-[#141b29]" },
 };
 
@@ -19,11 +19,11 @@ export default function SystemDiagram({ map, title }: { map: SystemMap; title: s
       <svg viewBox={`-1 -1 ${width + 2} ${height + 2}`} aria-hidden="true" className="hidden w-full md:block">
         <defs>
           <marker id="map-arrow" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" className="fill-cyan-400" />
+            <path d="M0,0 L8,4 L0,8 Z" className="fill-accent-400" />
           </marker>
         </defs>
         {lines.map((line) => (
-          <path key={line.key} d={line.d} fill="none" strokeWidth="1.5" markerEnd="url(#map-arrow)" className="stroke-cyan-400/60" />
+          <path key={line.key} d={line.d} fill="none" strokeWidth="1.5" markerEnd="url(#map-arrow)" className="stroke-accent-400/60" />
         ))}
         {nodes.map((node) => {
           const box = boxes.get(node.id)!;
@@ -42,7 +42,7 @@ export default function SystemDiagram({ map, title }: { map: SystemMap; title: s
         {sources.map((node) => (
           <li key={node.id} className={`rounded-md border border-l-[3px] border-white/10 px-3 py-2 text-sm ${kinds[node.kind].chip}`}>
             <span className="font-semibold text-white">{node.name}</span>
-            <span className="text-cyan-400" aria-hidden="true"> → </span>
+            <span className="text-accent-400" aria-hidden="true"> → </span>
             <span className="sr-only"> connects to </span>
             <span className="text-neutral-300">{map.links.filter(([from]) => from === node.id).map(([, to]) => name(to)).join(", ")}</span>
           </li>

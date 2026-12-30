@@ -48,14 +48,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     const hasNewFormat = project.challenge && project.solution && project.result;
 
     return (
-        <main id="main" className="bg-neutral-900 text-neutral-100 min-h-screen">
+        <main id="main" data-accent="projects" className="bg-neutral-900 text-neutral-100 min-h-screen">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-8 sm:py-10 md:py-12">
 
                 {/* Back Navigation */}
                 <nav className="mb-8">
                     <Link
                         href={parent ? `/projects/${parent.slug}` : "/projects"}
-                        className="inline-flex items-center text-cyan-300 hover:text-cyan-200 transition-colors text-sm"
+                        className="inline-flex items-center text-accent-300 hover:text-accent-200 transition-colors text-sm"
                     >
                         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path d="M19 12H5m7-7l-7 7 7 7" />
@@ -183,7 +183,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                         <dd className="mt-1 text-sm text-neutral-300 leading-relaxed">
                                             {part.text}
                                             {part.slug && (
-                                                <Link href={`/projects/${part.slug}`} aria-label={`More about the ${part.name}`} className="ml-2 whitespace-nowrap text-cyan-300 hover:text-cyan-200 transition-colors">
+                                                <Link href={`/projects/${part.slug}`} aria-label={`More about the ${part.name}`} className="ml-2 whitespace-nowrap text-accent-300 hover:text-accent-200 transition-colors">
                                                     More →
                                                 </Link>
                                             )}
@@ -211,7 +211,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                 <div className="space-y-2">
                                     {project.solution?.map((point, index) => (
                                         <div key={index} className="flex items-start gap-3">
-                                            <span className="text-cyan-300 mt-1">•</span>
+                                            <span className="text-accent-300 mt-1">•</span>
                                             <p className="text-neutral-300 leading-relaxed">{point}</p>
                                         </div>
                                     ))}
@@ -245,7 +245,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                     <div className="space-y-3">
                                         {project.highlights.map((highlight, index) => (
                                             <div key={index} className="flex items-start gap-3">
-                                                <span className="text-cyan-300 mt-1">•</span>
+                                                <span className="text-accent-300 mt-1">•</span>
                                                 <p className="text-neutral-300 leading-relaxed">{highlight}</p>
                                             </div>
                                         ))}
@@ -292,7 +292,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             {prevProject ? (
                                 <Link
                                     href={`/projects/${prevProject.slug}`}
-                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-cyan-300 flex-1`}
+                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-accent-300 flex-1`}
                                 >
                                     <svg className="w-5 h-5 text-neutral-400 group-hover:text-current flex-shrink-0 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                         <path d="M19 12H5m7-7l-7 7 7 7" />
@@ -308,7 +308,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
                             <Link
                                 href="/projects"
-                                className={`group flex items-center justify-center gap-2 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-cyan-300`}
+                                className={`group flex items-center justify-center gap-2 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-accent-300`}
                             >
                                 <svg className="w-5 h-5 text-neutral-400 group-hover:text-current" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                     <path d="M4 6h16M4 12h16M4 18h16" />
@@ -319,7 +319,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             {nextProject ? (
                                 <Link
                                     href={`/projects/${nextProject.slug}`}
-                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-cyan-300 flex-1 justify-end text-right`}
+                                    className={`group flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-neutral-800/50 transition-all hover:text-accent-300 flex-1 justify-end text-right`}
                                 >
                                     <div className="min-w-0">
                                         <div className="text-xs text-neutral-500 font-mono">Next</div>

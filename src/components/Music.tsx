@@ -17,7 +17,7 @@ export default function Music({ data }: { data: SpotifyDisplayData | null }) {
               <li key={album.title}>
                 <a href={album.url} target="_blank" rel="noopener noreferrer" className="group block">
                   <Image src={album.cover} alt="" width={640} height={640} sizes="(min-width: 896px) 280px, 31vw" className="h-auto w-full rounded" />
-                  <p className="mt-3 text-sm sm:text-base font-medium leading-snug text-white transition-colors group-hover:text-cyan-300">{album.title}</p>
+                  <p className="mt-3 text-sm sm:text-base font-medium leading-snug text-white transition-colors group-hover:text-accent-300">{album.title}</p>
                   <p className="mt-0.5 text-sm text-neutral-300">{album.artist}</p>
                 </a>
               </li>
@@ -39,7 +39,7 @@ export default function Music({ data }: { data: SpotifyDisplayData | null }) {
                   <a href={track.spotifyUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-3">
                     <Image src={track.albumImage} alt="" width={48} height={48} className="size-12 rounded" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium text-white transition-colors group-hover:text-cyan-300">{track.name}</span>
+                      <span className="block truncate font-medium text-white transition-colors group-hover:text-accent-300">{track.name}</span>
                       <span className="block truncate text-sm text-neutral-300">{track.artists}</span>
                     </span>
                   </a>

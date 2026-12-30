@@ -16,7 +16,7 @@ export default function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium">
       {/* pointer-events-none: the hover transform would otherwise lift this above the stretched link */}
-      <span className="pointer-events-none text-cyan-300 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
+      <span className="pointer-events-none text-accent-300 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
         Details →
       </span>
       {external.map((link) => (

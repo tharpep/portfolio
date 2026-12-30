@@ -5,24 +5,37 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-accent-200: oklch(0.89 calc(var(--accent-chroma) * 0.6) var(--accent-hue));
+  --color-accent-300: oklch(0.82 calc(var(--accent-chroma) * 0.85) var(--accent-hue));
+  --color-accent-400: oklch(0.76 var(--accent-chroma) var(--accent-hue));
+  --color-accent-500: oklch(0.68 var(--accent-chroma) var(--accent-hue));
+  --color-accent-600: oklch(0.52 var(--accent-chroma) var(--accent-hue));
+  --color-accent-700: oklch(0.46 calc(var(--accent-chroma) * 0.95) var(--accent-hue));
+  --color-accent-900: oklch(0.32 calc(var(--accent-chroma) * 0.6) var(--accent-hue));
 }
 
 /* ─────────── Professional Polish Styles ─────────── */
 
 :root {
-  --color-cyan: #06b6d4; /* cyan-500 */
+  --accent-hue: 50;
+  --accent-chroma: 0.115;
 }
+
+:root:has(main[data-accent="projects"]) { --accent-hue: 132; --accent-chroma: 0.1; }
+:root:has(main[data-accent="learned"]) { --accent-hue: 8; --accent-chroma: 0.1; }
+:root:has(main[data-accent="about"]) { --accent-hue: 74; --accent-chroma: 0.1; }
+:root:has(main[data-accent="resume"]) { --accent-hue: 240; --accent-chroma: 0.085; }
 
 /* Enhanced focus states for accessibility */
 :focus-visible {
-  outline: 2px solid var(--color-cyan);
+  outline: 2px solid oklch(0.68 var(--accent-chroma) var(--accent-hue));
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* Professional polish for selection */
 ::selection {
-  background: var(--color-cyan);
+  background: oklch(0.68 var(--accent-chroma) var(--accent-hue));
   color: #171717;
 }
 

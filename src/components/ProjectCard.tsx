@@ -8,8 +8,8 @@ export default function ProjectCard({ project, wide = false }: { project: Projec
   const stack = project.technologies.slice(0, 3).join(" · ");
 
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border border-neutral-700 bg-neutral-800/40 p-5 md:p-6 transition-[border-color,box-shadow] duration-300 ease-out hover:border-cyan-500/50 hover:shadow-xl focus-within:border-cyan-500/50">
-      <h3 className={`${text.cardTitle} transition-colors group-hover:text-cyan-300`}>
+    <article className="group relative flex h-full flex-col rounded-xl border border-neutral-700 bg-neutral-800/40 p-5 md:p-6 transition-[border-color,box-shadow] duration-300 ease-out hover:border-accent-500/50 hover:shadow-xl focus-within:border-accent-500/50">
+      <h3 className={`${text.cardTitle} transition-colors group-hover:text-accent-300`}>
         {/* Stretched link: the ::after covers the whole card */}
         <Link
           href={`/projects/${project.slug}`}

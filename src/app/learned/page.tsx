@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import OpenLinkedLesson from "@/components/OpenLinkedLesson";
+import PageBackdrop from "@/components/PageBackdrop";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import { lessonGroups } from "@/data/lessons";
 import { text } from "@/lib/typography";
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 
 export default function Learned() {
   return (
-    <main id="main" className="bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-12 min-h-screen">
+    <main id="main" data-accent="learned" className="relative isolate bg-neutral-900 text-neutral-100 px-4 sm:px-8 md:px-16 lg:px-32 py-12 min-h-screen">
+      <PageBackdrop page="learned" />
       <OpenLinkedLesson />
       <section className="text-center mb-12 sm:mb-16">
         <h1 className={`${text.pageTitle} mb-6`}>Things I learned</h1>
@@ -29,9 +31,9 @@ export default function Learned() {
               <div className="divide-y divide-neutral-800 border-y border-neutral-800">
                 {group.lessons.map((lesson) => (
                   <details key={lesson.id} id={lesson.id} className="group scroll-mt-28">
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-base sm:text-lg font-medium text-white transition-colors hover:text-cyan-300 [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-base sm:text-lg font-medium text-white transition-colors hover:text-accent-300 [&::-webkit-details-marker]:hidden">
                       {lesson.title}
-                      <svg className="mt-1 size-5 shrink-0 text-cyan-400 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="mt-1 size-5 shrink-0 text-accent-400 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 9l6 6 6-6" />
                       </svg>
                     </summary>

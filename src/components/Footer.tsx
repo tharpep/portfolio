@@ -17,7 +17,7 @@ export default function Footer() {
               href="https://github.com/tharpep"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-accent-400 transition-colors"
               aria-label="GitHub"
             >
               GitHub
@@ -26,14 +26,14 @@ export default function Footer() {
               href="https://www.linkedin.com/in/pryce-tharpe"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-accent-400 transition-colors"
               aria-label="LinkedIn"
             >
               LinkedIn
             </a>
             <a
               href="mailto:tharpep_pro@outlook.com"
-              className="hover:text-cyan-400 transition-colors"
+              className="hover:text-accent-400 transition-colors"
               aria-label="Email"
             >
               Email

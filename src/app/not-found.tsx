@@ -10,7 +10,7 @@ export default function NotFound() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="rounded-lg bg-cyan-700 px-6 py-3 font-medium text-white transition-colors hover:bg-cyan-600"
+            className="rounded-lg bg-accent-700 px-6 py-3 font-medium text-white transition-colors hover:bg-accent-600"
           >
             Home
           </Link>
