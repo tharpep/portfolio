@@ -195,6 +195,7 @@ export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
                 return (
                   <button
                     key={photo.id}
+                    data-ambient={photo.id}
                     onClick={(e) => openLightbox(index, e.currentTarget)}
                     style={{ flex: `${isPair ? photo.aspectRatio : 1} 1 0%` }}
                     className="block min-w-0 cursor-zoom-in overflow-hidden rounded-xl focus:outline-none focus-visible:rounded-xl! focus-visible:ring-2 focus-visible:ring-white"

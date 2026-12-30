@@ -14,6 +14,7 @@ export default function PlaceCard({ collection, cover, wide = false }: PlaceCard
   return (
     <Link
       href={`/photography/${collection.slug}`}
+      data-ambient={cover?.photo.id}
       className={`group relative block overflow-hidden rounded-2xl bg-neutral-800 focus-visible:rounded-2xl! focus-visible:outline-white! ${
         wide ? 'aspect-[4/5] sm:col-span-2 sm:aspect-[16/9]' : 'aspect-[4/5]'
       }`}

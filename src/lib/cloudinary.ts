@@ -237,10 +237,6 @@ export async function getDiscoveredCollectionSlugs(): Promise<string[]> {
   return collections.map((c) => c.slug);
 }
 
-export async function getFeaturedPhotos(): Promise<CloudinaryPhoto[]> {
-  return getCollectionPhotos('featured');
-}
-
 export function pickCover(photos: CloudinaryPhoto[], coverId?: string): CloudinaryPhoto | undefined {
   return photos.find((p) => p.id === coverId) ?? photos.find((p) => p.aspectRatio > 1.3) ?? photos[0];
 }

@@ -1,5 +1,5 @@
 import { generateCollectionMetadata } from './ai-metadata';
-import { getDiscoveredCollections } from './cloudinary';
+import { getCollectionPhotos, getDiscoveredCollections, type CloudinaryPhoto } from './cloudinary';
 
 export interface Collection {
   slug: string;
@@ -27,6 +27,8 @@ export const collectionOverrides: Record<string, Partial<Collection>> = {
   toronto: { cover: 'IMG_2110_o1sfbh' },
   wildlife: { cover: 'IMG_2103_nn6ygf' },
 };
+
+const openingPhoto = { slug: 'japan', id: 'DSC07532_dlcjhn' };
 
 function extractYear(slug: string): string {
   const match = slug.match(/\d{4}/);
@@ -73,4 +75,10 @@ export async function getCollection(slug: string): Promise<Collection | null> {
     ...ai,
     ...override,
   } as Collection;
+}
+
+export async function getOpeningPhoto(): Promise<CloudinaryPhoto | undefined> {
+  const folder = (await getDiscoveredCollections()).find((d) => d.slug === openingPhoto.slug)?.folder;
+  const chosen = folder && (await getCollectionPhotos(folder)).find((photo) => photo.id === openingPhoto.id);
+  return chosen || (await getCollectionPhotos('featured')).find((photo) => photo.aspectRatio > 1.3);
 }

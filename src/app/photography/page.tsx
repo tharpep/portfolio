@@ -3,56 +3,66 @@ import Image from 'next/image';
 import PhotoNav from '@/components/PhotoNav';
 import PhotoFooter from '@/components/photography/PhotoFooter';
 import PlaceCard from '@/components/photography/PlaceCard';
-import { getAllCollections } from '@/lib/collections';
-import { getFeaturedPhotos, getCollectionCover, getCollectionCoverUrl } from '@/lib/cloudinary';
+import AmbientBackdrop from '@/components/photography/AmbientBackdrop';
+import { getAllCollections, getOpeningPhoto } from '@/lib/collections';
+import { getCollectionCover } from '@/lib/cloudinary';
 import type { Metadata } from 'next';
 
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cover = await getCollectionCoverUrl('featured');
+  const cover = await getOpeningPhoto();
 
   const ogImages = cover
-    ? [{ url: cover.url, width: 1600, height: Math.round(1600 / cover.aspectRatio), alt: 'Photography by Pryce Tharpe' }]
+    ? [{ url: cover.url, width: cover.width, height: cover.height, alt: 'Photography by Pryce Tharpe' }]
     : [];
 
   return {
     title: 'Photography – Pryce Tharpe',
-    description: 'Travel and street photography by Pryce Tharpe — collections from New York, Europe, and beyond.',
+    description: 'Travel and street photography by Pryce Tharpe — collections from Japan, New York, Denver and more.',
     alternates: { canonical: '/photography' },
     openGraph: {
       type: 'website',
       title: 'Photography – Pryce Tharpe',
-      description: 'Travel and street photography by Pryce Tharpe — collections from New York, Europe, and beyond.',
+      description: 'Travel and street photography by Pryce Tharpe — collections from Japan, New York, Denver and more.',
       url: '/photography',
       images: ogImages,
     },
     twitter: {
       card: 'summary_large_image',
       title: 'Photography – Pryce Tharpe',
-      description: 'Travel and street photography by Pryce Tharpe — collections from New York, Europe, and beyond.',
+      description: 'Travel and street photography by Pryce Tharpe — collections from Japan, New York, Denver and more.',
       images: ogImages.map((img) => img.url),
     },
   };
 }
 
 export default async function Photography() {
-  const [collections, featured] = await Promise.all([getAllCollections(), getFeaturedPhotos()]);
+  const collections = await getAllCollections();
   const places = await Promise.all(
     collections.map(async (collection) => ({ collection, cover: await getCollectionCover(collection.folder, collection.cover) }))
   );
-  const opening = featured.find((photo) => photo.aspectRatio > 1.3) ?? places.find((place) => place.cover)?.cover?.photo;
+  const opening = (await getOpeningPhoto()) ?? places.find((place) => place.cover)?.cover?.photo;
+  const ambient = [opening, ...places.map((place) => place.cover?.photo)]
+    .filter((photo) => photo !== undefined)
+    .map(({ id, url }) => ({ id, url }));
 
   return (
     <>
       <PhotoNav transparent={!!opening} />
-      <main style={{ viewTransitionName: 'photo-main' }} className="min-h-screen bg-neutral-900 text-white">
-        <section className={`relative flex items-end overflow-hidden ${opening ? 'h-[100svh] min-h-[560px]' : 'pt-32'}`}>
+      <main style={{ viewTransitionName: 'photo-main' }} className="relative isolate min-h-screen bg-neutral-900 text-white">
+        <AmbientBackdrop photos={ambient} />
+        <section data-ambient={opening?.id} className={`relative flex items-end overflow-hidden ${opening ? 'h-[100svh] min-h-[560px]' : 'pt-32'}`}>
           {opening && (
-            <>
-              <Image src={opening.url} alt="" fill priority quality={90} sizes="max(100vw, 150vh)" className="object-cover" />
-              <div className="absolute inset-0 bg-[url(/images/photography/opening-fade.png)] bg-[length:64px_100%]" />
-            </>
+            <Image
+              src={opening.url}
+              alt=""
+              fill
+              priority
+              quality={90}
+              sizes="max(100vw, 150vh)"
+              className="object-cover [mask-image:url(/images/photography/opening-mask.png)] [mask-size:64px_100%]"
+            />
           )}
           <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 sm:px-8 md:pb-14">
             <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold leading-none tracking-tight md:text-8xl">

@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import PhotoNav from '@/components/PhotoNav';
 import PhotoGallery from '@/components/PhotoGallery';
+import AmbientBackdrop from '@/components/photography/AmbientBackdrop';
 import PhotoFooter from '@/components/photography/PhotoFooter';
 import PlaceCard from '@/components/photography/PlaceCard';
 import { getAllCollections, getCollection, type Collection } from '@/lib/collections';
@@ -82,6 +83,10 @@ export default async function CollectionPage({
     }
   }
 
+  const ambient = [cover, ...photos, next?.cover.photo]
+    .filter((photo) => photo !== undefined)
+    .map(({ id, url }) => ({ id, url }));
+
   return (
     <>
       <Script
@@ -99,12 +104,20 @@ export default async function CollectionPage({
         }}
       />
       <PhotoNav transparent={!!cover} />
-      <main style={{ viewTransitionName: 'photo-main' }} className="min-h-screen bg-neutral-900 text-white">
-        <section className={`relative flex items-end overflow-hidden ${cover ? 'h-[82svh] min-h-[480px]' : 'pt-32'}`}>
+      <main style={{ viewTransitionName: 'photo-main' }} className="relative isolate min-h-screen bg-neutral-900 text-white">
+        <AmbientBackdrop photos={ambient} />
+        <section data-ambient={cover?.id} className={`relative flex items-end overflow-hidden ${cover ? 'h-[82svh] min-h-[480px]' : 'pt-32'}`}>
           {cover && (
             <div className="absolute inset-0" style={{ viewTransitionName: heroTransitionName(cover.id) }}>
-              <Image src={cover.url} alt="" fill priority quality={90} sizes="max(100vw, 123vh)" className="object-cover" />
-              <div className="absolute inset-0 bg-[url(/images/photography/opening-fade.png)] bg-[length:64px_100%]" />
+              <Image
+                src={cover.url}
+                alt=""
+                fill
+                priority
+                quality={90}
+                sizes="max(100vw, 123vh)"
+                className="object-cover [mask-image:url(/images/photography/opening-mask.png)] [mask-size:64px_100%]"
+              />
             </div>
           )}
           <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 sm:px-8 md:pb-12">
