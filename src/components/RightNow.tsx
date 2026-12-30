@@ -17,7 +17,7 @@ export default async function RightNow() {
   const label = "text-sm text-accent-300";
 
   return (
-    <dl className="mt-8 grid gap-6 sm:auto-cols-fr sm:grid-flow-col">
+    <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.3fr_1fr]">
       {song && (
         <div className={column}>
           <dt className={label}>Listening</dt>
@@ -30,7 +30,7 @@ export default async function RightNow() {
       <div className={column}>
         <dt className={label}>Watching</dt>
         {watching.map((show) => (
-          <dd key={show.title} className="mt-1">
+          <dd key={show.title} className="mt-1 [&+dd]:mt-3">
             <Entry {...show} />
           </dd>
         ))}
@@ -42,7 +42,9 @@ export default async function RightNow() {
             <Entry {...book} />
           </dd>
         ))}
-        <dt className={`${label} mt-4`}>Next up</dt>
+      </div>
+      <div className={column}>
+        <dt className={label}>Next up</dt>
         <dd className="mt-1">
           <Entry {...readingNext} />
         </dd>
