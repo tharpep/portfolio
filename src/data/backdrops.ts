@@ -27,9 +27,9 @@ export const backdrops: Record<BackdropPage, Backdrop> = {
   },
   about: {
     photo: "red-panda.jpg",
-    box: "-top-20 right-0 h-[330px] w-full md:h-[430px] md:w-[76%] lg:h-[760px]",
+    box: "-top-20 right-0 h-[330px] w-full md:h-[430px] md:w-[76%] min-[87.5rem]:h-[760px]",
     crop: "object-[100%_40%] translate-x-[28%] md:translate-x-[22%]",
-    sizes: "(min-width: 1500px) 76vw, (min-width: 1024px) 1140px, (min-width: 768px) max(76vw, 645px), max(100vw, 495px)",
+    sizes: "(min-width: 1500px) 76vw, (min-width: 1400px) 1140px, (min-width: 768px) max(76vw, 645px), max(100vw, 495px)",
     fadeDown: "about-down.png",
     fadeAcross: "about-across.png",
   },
