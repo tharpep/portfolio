@@ -33,7 +33,7 @@ No test suite is configured.
 
 **Projects** — All project data lives as a static array in `src/lib/getProjects.ts`. To add/edit a project, edit that file. Set `hidden: true` to exclude a project from all listings without deleting it. The home page's Featured Projects come from `getFeaturedProjects()` (slugs listed in display order in that file) and the "View all N projects" count is computed, so don't hardcode project content in `src/app/page.tsx`. Dates are structured (`dates: { start: "2025-08", end: "2025-12" | "present" }`, or `"2024"` for year-only) and formatted by `formatDateRange()` in `src/lib/dates.ts` to match the resume ("Aug – Dec 2025", "Jan 2025 – Present"). Keep descriptions to about 140 characters: cards show three lines, and longer ones trigger a `[projects]` warning in dev and build logs.
 
-**Lessons** — The "Things I learned" page and the three on the home page come from `src/data/lessons.ts`. A lesson's `id` is its link (`/learned#id`), so don't rename one that is live.
+**Lessons** — The "Things I learned" page comes from `src/data/lessons.ts`. A lesson's `id` is its link (`/learned#id`), so don't rename one that is live.
 
 **System diagrams** — A project's diagram and its "The parts" list both come from one map file, such as `src/data/sazed-map.ts`, set as the project's `systemMap`. To change a diagram, edit only that file: `nodes` (give a node a `place` to draw it, a `text` to list it) and `links`. `src/lib/systemMap.ts` works out the lines and fails the build when cards overlap, text doesn't fit or a line runs through a card. `<SystemDiagram>` draws it, as a list of links on phones.
 

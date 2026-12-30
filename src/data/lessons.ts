@@ -114,14 +114,3 @@ export const lessonGroups: LessonGroup[] = [
     ],
   },
 ];
-
-const homeLessonIds = ["stop-with-code", "check-the-test", "experiment"];
-
-export const getHomeLessons = () => {
-  const all = lessonGroups.flatMap((group) => group.lessons);
-  return homeLessonIds.map((id) => {
-    const lesson = all.find((item) => item.id === id);
-    if (!lesson) throw new Error(`[lessons] no lesson "${id}" for the home page`);
-    return lesson;
-  });
-};
