@@ -13,11 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const ambient = [
-  { id: "intro", url: "/images/denver-mountains.jpg" },
-  { id: "projects", url: "/images/backdrops/bamboo-van.jpg" },
-  { id: "currently", url: "/images/backdrops/new-york-above.jpg" },
-];
+const ambient = [{ id: "intro", url: "/images/denver-mountains.jpg" }];
 
 export default function Home() {
   preload("/images/hero-mask.png", { as: "image", fetchPriority: "high" });
@@ -28,7 +24,7 @@ export default function Home() {
     <main id="main" className="text-neutral-100 relative z-10">
       <AmbientBackdrop photos={ambient} />
       {/* ─────────── Hero Intro ─────────── */}
-      <section data-ambient="intro" className="relative text-center min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 lg:px-32 py-12 sm:py-20 md:py-24 lg:py-28 pb-24 sm:pb-20 md:pb-24 lg:pb-28">
+      <section className="relative text-center min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 lg:px-32 py-12 sm:py-20 md:py-24 lg:py-28 pb-24 sm:pb-20 md:pb-24 lg:pb-28">
         {/* Backdrop: runs up behind the nav and fades into the page */}
         <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0">
           <Image src="/images/denver-mountains.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover opacity-75 [mask-image:url(/images/hero-mask.png)] [mask-size:128px_100%] sm:opacity-100" />
@@ -78,7 +74,7 @@ export default function Home() {
 
         {/* ─────────── Featured Projects ─────────── */}
         <ScrollFadeIn>
-          <section data-ambient="projects" className="mb-12 md:mb-16">
+          <section className="mb-12 md:mb-16">
             <h2 className={`${text.sectionTitle} mb-6 md:mb-8 text-center`}>
               Featured Projects
             </h2>
@@ -88,7 +84,7 @@ export default function Home() {
             <div className="text-center mt-10">
               <Link
                 href="/projects"
-                className="text-accent-400 hover:text-accent-300 font-medium transition-colors text-lg group"
+                className="text-accent-200 hover:text-white font-medium transition-colors text-lg group"
               >
                 View all {projectCount} projects
                 <span className="inline-block group-hover:translate-x-1 transition-transform duration-300 ease-out ml-1">→</span>
@@ -100,7 +96,7 @@ export default function Home() {
 
         {/* ─────────── Current Work ─────────── */}
         <ScrollFadeIn>
-          <section data-ambient="currently" className="mb-12 md:mb-16">
+          <section className="mb-12 md:mb-16">
             <h2 className={`${text.sectionTitle} mb-6 md:mb-8 text-center`}>
               Currently
             </h2>
@@ -108,15 +104,15 @@ export default function Home() {
               <div className="rounded-2xl border border-neutral-700 bg-neutral-800/30 p-4 md:p-6">
                 <ul className="space-y-3 md:space-y-4 text-neutral-300 text-sm md:text-lg">
                   <li className="flex items-start gap-3">
-                    <span className="text-accent-400 mt-1.5 text-xs">●</span>
+                    <span className="text-accent-200 mt-1.5 text-xs">●</span>
                     <span>AI Acceleration Fellow at Eli Lilly</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-accent-400 mt-1.5 text-xs">●</span>
+                    <span className="text-accent-200 mt-1.5 text-xs">●</span>
                     <span>B.S. Computer Engineering, Purdue University — May 2026</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="text-accent-400 mt-1.5 text-xs">●</span>
+                    <span className="text-accent-200 mt-1.5 text-xs">●</span>
                     <span>Building Sazed, a personal AI agent with MCP integration</span>
                   </li>
                 </ul>
@@ -170,7 +166,7 @@ export default function Home() {
               <div className="mt-6">
                 <Link
                   href="/about"
-                  className="text-accent-400 hover:text-accent-300 font-medium transition-colors text-lg group"
+                  className="text-accent-200 hover:text-white font-medium transition-colors text-lg group"
                 >
                   More About Me
                   <span className="inline-block group-hover:translate-x-1 transition-transform duration-300 ease-out ml-1">→</span>

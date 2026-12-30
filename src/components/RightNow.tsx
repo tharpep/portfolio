@@ -14,7 +14,7 @@ function Entry({ title, by }: NowEntry) {
 export default async function RightNow() {
   const song = (await getSpotifyData())?.topTracksWeek[0];
   const column = "border-t border-neutral-700 pt-4";
-  const label = "text-sm text-accent-300";
+  const label = "text-sm text-accent-200";
 
   return (
     <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.3fr_1fr]">
