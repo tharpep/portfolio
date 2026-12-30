@@ -7,7 +7,7 @@ export interface Backdrop {
   fadeAcross?: string;
 }
 
-export type BackdropPage = "projects" | "learned" | "about" | "resume";
+export type BackdropPage = "projects" | "about" | "resume";
 
 export const backdrops: Record<BackdropPage, Backdrop> = {
   projects: {
@@ -16,13 +16,6 @@ export const backdrops: Record<BackdropPage, Backdrop> = {
     crop: "object-[22%_100%] md:object-bottom",
     sizes: "(min-width: 768px) 120vw, max(100vw, 840px)",
     fadeDown: "projects-down.png",
-  },
-  learned: {
-    photo: "red-rocks.jpg",
-    box: "-top-20 inset-x-0 h-[520px] md:h-[max(560px,54vw)]",
-    crop: "brightness-[.65] object-[24%_40%] md:object-[50%_40%]",
-    sizes: "(min-width: 840px) 100vw, max(100vw, 840px)",
-    fadeDown: "learned-down.png",
   },
   about: {
     photo: "red-panda.jpg",

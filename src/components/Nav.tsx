@@ -7,7 +7,6 @@ import ContactDropdownHeader from "./ContactDropdownHeader";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
-  { href: "/learned", label: "Learned" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
 ];
