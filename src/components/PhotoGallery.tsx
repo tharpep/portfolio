@@ -313,7 +313,7 @@ export default function PhotoGallery({ photos: unordered }: PhotoGalleryProps) {
                     transition={{ duration: 0.18, ease: 'easeOut' }}
                     className="flex flex-col items-center"
                   >
-                    <div className="relative" style={{ viewTransitionName: photoTransitionName(photo.id) }}>
+                    <div className="relative" style={{ viewTransitionName: photoTransitionName(photo.id), viewTransitionClass: 'opened-photo' }}>
                       {/* Transparent overlay — prevents right-click save */}
                       <div
                         className="absolute inset-0 z-10"

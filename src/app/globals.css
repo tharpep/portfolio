@@ -99,6 +99,10 @@
 }
 
 /* Nav stays anchored — no crossfade on the nav element itself */
+::view-transition-group(*.opened-photo) {
+  z-index: 1;
+}
+
 ::view-transition-old(photo-nav),
 ::view-transition-new(photo-nav) {
   animation: none;
