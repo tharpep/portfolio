@@ -11,17 +11,17 @@ export default async function RightNow() {
   ];
 
   return (
-    <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+    <dl className="mt-8 grid gap-6 sm:auto-cols-fr sm:grid-flow-col">
       {items.map(({ label, title, by, image }) => (
-        <div key={label} className="flex items-center gap-4 border-t border-neutral-700 pt-4">
-          <div className="min-w-0 flex-1">
-            <dt className="text-sm text-accent-300">{label}</dt>
-            <dd className="mt-1">
+        <div key={label} className="border-t border-neutral-700 pt-4">
+          <dt className="text-sm text-accent-300">{label}</dt>
+          <dd className="mt-1 flex items-start justify-between gap-4">
+            <div className="min-w-0">
               <span className="block font-medium leading-snug text-white">{title}</span>
               <span className="block text-sm text-neutral-300">{by}</span>
-            </dd>
-          </div>
-          {image && <Image src={image} alt="" width={64} height={64} className="size-14 rounded" />}
+            </div>
+            {image && <Image src={image} alt="" width={64} height={64} className="size-14 rounded" />}
+          </dd>
         </div>
       ))}
     </dl>
