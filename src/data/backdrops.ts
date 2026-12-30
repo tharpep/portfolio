@@ -34,7 +34,7 @@ export const backdrops: Record<BackdropPage, Backdrop> = {
   },
   resume: {
     photo: "brick-walker.jpg",
-    box: "inset-x-0 -bottom-[100px] h-[560px] sm:-bottom-[68px] md:h-[max(640px,44vw)]",
+    box: "inset-x-0 -bottom-26 h-[560px] sm:-bottom-17 md:h-[max(640px,44vw)]",
     crop: "object-[30%_40%]",
     sizes: "(min-width: 960px) 100vw, (min-width: 768px) 960px, max(100vw, 840px)",
     fadeDown: "resume-down.png",
