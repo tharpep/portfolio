@@ -49,14 +49,14 @@ src/
 ├─ app/                  # Next.js routes
 │   ├─ layout.tsx        # Root layout (fonts + Nav + Analytics)
 │   ├─ page.tsx          # Landing page (Featured Projects + Experience)
-│   ├─ about/            # About page with AI philosophy & Spotify widget
+│   ├─ about/            # About page with photos, albums and top songs
 │   ├─ projects/         # Engineering project pages
 │   ├─ resume/           # Resume page
 │   └─ api/              # API routes (Azure photos, future endpoints)
 │
 ├─ components/           # Re-usable UI components
 │   ├─ Nav.tsx           # Navigation component
-│   ├─ SpotifyWidget.tsx # Live Spotify data display
+│   ├─ Music.tsx         # Albums and top songs on About
 │   └─ ContactDropdown*.tsx # Contact form components
 │
 ├─ lib/                  # Utilities and data management
@@ -65,7 +65,7 @@ src/
 │   └─ spotify-types.ts  # TypeScript interfaces
 │
 └─ data/                 # Static data files
-    └─ spotify-data.json # Live Spotify listening data
+    └─ spotify-data.json # Top songs and artists from Spotify
 ```
 
 ---
@@ -73,10 +73,10 @@ src/
 ## Features
 
 ### Spotify Integration
-- Real-time data: Top artists, tracks, and daily favorites
+- Data: top songs over four weeks
 - Automated updates: GitHub Actions fetch fresh data daily
 - Tech stack: Python + Spotify API + GitHub Actions + TypeScript
-- Location: Featured on About page in "Beyond Code" section
+- Location: "On repeat" on the About page
 
 ---
 
