@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'motion/react';
 
 export interface AmbientPhoto {
   id: string;
@@ -13,15 +12,11 @@ const SETTLE_MS = 150;
 
 function Glow({ url, onCovered }: { url: string; onCovered: () => void }) {
   const [loaded, setLoaded] = useState(false);
-  const reducedMotion = useReducedMotion();
 
   return (
-    <motion.div
-      className="absolute inset-0 bg-neutral-900"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: loaded ? 1 : 0 }}
-      transition={{ duration: reducedMotion ? 0 : 1.2, ease: 'easeInOut' }}
-      onAnimationComplete={() => loaded && onCovered()}
+    <div
+      className={`absolute inset-0 bg-neutral-900 transition-opacity duration-[1200ms] ease-in-out motion-reduce:transition-none ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      onTransitionEnd={onCovered}
     >
       <Image
         src={url}
@@ -31,7 +26,7 @@ function Glow({ url, onCovered }: { url: string; onCovered: () => void }) {
         onLoad={() => setLoaded(true)}
         className="scale-125 object-cover opacity-45 blur-[80px] brightness-75 saturate-150"
       />
-    </motion.div>
+    </div>
   );
 }
 
