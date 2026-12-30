@@ -8,7 +8,7 @@ export default function OpenLinkedLesson() {
       const target = document.getElementById(window.location.hash.slice(1));
       if (target instanceof HTMLDetailsElement) {
         target.open = true;
-        target.scrollIntoView({ block: "center" });
+        window.history.replaceState(window.history.state, "", window.location.pathname);
       }
     };
     open();

@@ -28,7 +28,7 @@ export default function Learned() {
               <h2 className={`${text.subTitle} mb-4`}>{group.name}</h2>
               <div className="divide-y divide-neutral-800 border-y border-neutral-800">
                 {group.lessons.map((lesson) => (
-                  <details key={lesson.id} id={lesson.id} className="group">
+                  <details key={lesson.id} id={lesson.id} className="group scroll-mt-28">
                     <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-base sm:text-lg font-medium text-white transition-colors hover:text-cyan-300 [&::-webkit-details-marker]:hidden">
                       {lesson.title}
                       <svg className="mt-1 size-5 shrink-0 text-cyan-400 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
