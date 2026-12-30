@@ -20,14 +20,15 @@ export default function Home() {
       <section className="relative text-center min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 lg:px-32 py-12 sm:py-20 md:py-24 lg:py-28 pb-24 sm:pb-20 md:pb-24 lg:pb-28">
         {/* Backdrop: runs up behind the nav and fades into the page */}
         <div aria-hidden="true" className="absolute inset-x-0 -top-20 bottom-0 [mask-image:linear-gradient(to_bottom,#000_45%,transparent_92%)]">
-          <Image src="/images/denver-mountains.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
+          <Image src="/images/denver-mountains.jpg" alt="" fill priority sizes="100vw" className="object-cover saturate-[.8]" />
           <div className="absolute inset-0 bg-linear-to-b from-neutral-900/75 via-neutral-900/15 via-30% to-neutral-900/80" />
         </div>
         {/* Content */}
         <ScrollFadeIn>
           <div className="relative z-10">
             {/* Portrait: its bottom quarter fades into the page and sits under the heading */}
-            <div className="mx-auto size-60 md:size-[300px] overflow-hidden rounded-full border border-neutral-700 [mask-image:linear-gradient(to_bottom,#000_58%,transparent_92%)]">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 mx-auto size-60 md:size-[300px] rounded-full bg-neutral-900 [mask-image:linear-gradient(to_bottom,transparent_30%,#000_50%,#000_70%,transparent_98%)]" />
+            <div className="relative mx-auto size-60 md:size-[300px] overflow-hidden rounded-full border border-neutral-700 [mask-image:linear-gradient(to_bottom,#000_58%,transparent_92%)]">
               <Image
                 src="/images/pryce-tharpe.jpg"
                 alt="Portrait of Pryce Tharpe"
