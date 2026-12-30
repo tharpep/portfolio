@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Link } from "@/components/PageTransitions";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import ProjectGrid from "@/components/ProjectGrid";
+import RightNow from "@/components/RightNow";
 import { getFeaturedProjects, getListedCount } from "@/lib/getProjects";
 import { text } from "@/lib/typography";
 
@@ -113,6 +114,7 @@ export default function Home() {
                   </li>
                 </ul>
               </div>
+              <RightNow />
             </div>
           </section>
         </ScrollFadeIn>
