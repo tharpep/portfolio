@@ -6,10 +6,10 @@ export const albums = [
     url: "https://open.spotify.com/album/4HTy9WFTYooRjE9giTmzAF",
   },
   {
-    title: "Man on the Moon: The End of Day",
+    title: "Man on the Moon: The End of Day (Deluxe)",
     artist: "Kid Cudi",
-    cover: "https://i.scdn.co/image/ab67616d0000b27305502c2ddb10aacda76ce030",
-    url: "https://open.spotify.com/album/2ydhEMN7Cwl2Zjta7yqIgE",
+    cover: "https://i.scdn.co/image/ab67616d0000b273a487deeecb334b6619489d74",
+    url: "https://open.spotify.com/album/2S8AWAM0nxyFy66YnUfIs3",
   },
   {
     title: "Lonerism",
