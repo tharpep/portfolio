@@ -285,7 +285,7 @@ const projects: Project[] = [
     challenge: "Needed a portfolio site to showcase my work. Used it as a chance to learn Next.js 15 and set up some automation.",
     solution: [
       "Built with Next.js 15 App Router and React 19 Server Components",
-      "Wrote Python scripts, run by GitHub Actions, that fetch my top songs from Spotify",
+      "Wrote Python scripts, run by GitHub Actions, that fetched my top songs from Spotify",
       "Configured auto-deployment on Vercel with preview URLs per PR"
     ],
     result: "Live at pryce-tharpe.dev.",
