@@ -189,7 +189,7 @@ export default function Resume() {
                   <span className="text-neutral-300 font-mono text-sm">May 2025 – Present</span>
                 </div>
                 <ul className="list-disc list-inside space-y-2 text-neutral-300 ml-2">
-                  <li>Built with Next.js 15, React 19 Server Components, and TypeScript with live Spotify integration via Python scripts and GitHub Actions.</li>
+                  <li>Built with Next.js 15, React 19 Server Components, and TypeScript. Photo collections load from Cloudinary, GitHub Actions checks each pull request, and Vercel deploys the site.</li>
                 </ul>
               </div>
             </div>
@@ -283,7 +283,7 @@ export default function Resume() {
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
               </svg>
-              Download PDF Resume
+              <span>Download PDF Resume <span className="whitespace-nowrap">(not updated)</span></span>
             </a>
           </div>
         </ScrollFadeIn>
