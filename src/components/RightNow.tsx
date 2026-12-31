@@ -1,6 +1,4 @@
-import Image from "next/image";
 import { reading, readingNext, watching, type NowEntry } from "@/data/now";
-import { getSpotifyData } from "@/lib/spotify-data";
 
 function Entry({ title, by }: NowEntry) {
   return (
@@ -11,22 +9,12 @@ function Entry({ title, by }: NowEntry) {
   );
 }
 
-export default async function RightNow() {
-  const song = (await getSpotifyData())?.topTracksWeek[0];
+export default function RightNow() {
   const column = "border-t border-neutral-700 pt-4";
   const label = "text-sm text-accent-200";
 
   return (
-    <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.3fr_1fr]">
-      {song && (
-        <div className={column}>
-          <dt className={label}>Listening</dt>
-          <dd className="mt-1 flex items-start justify-between gap-4">
-            <Entry title={song.name} by={song.artists} />
-            {song.albumImage && <Image src={song.albumImage} alt="" width={64} height={64} className="size-14 rounded" />}
-          </dd>
-        </div>
-      )}
+    <dl className="mt-8 grid gap-6 sm:grid-cols-[1fr_1.3fr_1fr]">
       <div className={column}>
         <dt className={label}>Watching</dt>
         {watching.map((show) => (
