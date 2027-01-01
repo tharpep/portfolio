@@ -16,7 +16,7 @@ export const claudeMap = defineMap({
       text: "Short ones that save a worklog, park an idea or record what a test showed." },
     { id: "session", name: "A Claude Code session", sub: "Plans the work, hands out jobs and checks what comes back", kind: "client", place: { row: 2, col: 0, span: 4 } },
     { id: "agents", name: "Profile agents", sub: "One kind of job each", kind: "home", place: { row: 3, col: 0 },
-      text: "Builders, reviewers, a debugger and others, each with its own model and tools. Most reviewers can only read." },
+      text: "Builders, reviewers, a debugger and others, each with its own model and tools. Some reviewers can only read." },
     { id: "memory", name: "Memory", sub: "Short facts", kind: "home", place: { row: 3, col: 1 },
       text: "Short facts that come back when they're relevant." },
     { id: "vault", name: "Vault", sub: "Longer notes", kind: "outside", place: { row: 3, col: 2 },

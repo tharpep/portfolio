@@ -234,7 +234,7 @@ const projects: Project[] = [
       "Put a sidebar in every window that lists every agent, and a board that shows them all as tiles",
       "Added one key that jumps to the next agent waiting on me",
       "Made panes easy to arrange, with named layouts to pick from",
-      "Shows what each branch still needs (commit, push, PR) from plain git",
+      "Shows what each branch still needs (commit, push, PR) from git and GitHub",
       "Wrote it in Go and Bash, with tests that run on Linux and macOS on every push"
     ],
     result: "Version 0.12 is out. Next is making it easy for other people to install.",
