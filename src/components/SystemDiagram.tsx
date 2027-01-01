@@ -10,6 +10,9 @@ export default function SystemDiagram({ map, title }: { map: SystemMap; title: s
   const { width, height, boxes, lines } = layOut(map);
   const nodes = map.nodes.filter((node) => boxes.has(node.id));
   const name = (id: string) => nodes.find((node) => node.id === id)?.name;
+  const legend = (["client", "home", "outside"] as const)
+    .filter((kind) => nodes.some((node) => node.kind === kind))
+    .map((kind) => ({ kind, label: map.labels?.[kind] ?? kinds[kind].label }));
   const sources = nodes
     .filter((node) => map.links.some(([from]) => from === node.id))
     .sort((a, b) => a.place!.row - b.place!.row || a.place!.col - b.place!.col);
@@ -50,10 +53,10 @@ export default function SystemDiagram({ map, title }: { map: SystemMap; title: s
       </ul>
 
       <figcaption className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-neutral-300">
-        {Object.values(kinds).map((kind) => (
-          <span key={kind.label} className="inline-flex items-center gap-2">
-            <svg viewBox="0 0 8 8" className="size-2" aria-hidden="true"><circle cx="4" cy="4" r="4" className={kind.stripe} /></svg>
-            {kind.label}
+        {legend.map(({ kind, label }) => (
+          <span key={kind} className="inline-flex items-center gap-2">
+            <svg viewBox="0 0 8 8" className="size-2" aria-hidden="true"><circle cx="4" cy="4" r="4" className={kinds[kind].stripe} /></svg>
+            {label}
           </span>
         ))}
       </figcaption>

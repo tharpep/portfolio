@@ -11,6 +11,7 @@ export interface MapNode<Id extends string = string> {
 export interface SystemMap<Id extends string = string> {
   nodes: MapNode<Id>[];
   links: [from: NoInfer<Id>, to: NoInfer<Id>][];
+  labels?: Partial<Record<MapNode["kind"], string>>;
 }
 
 export const defineMap = <const Id extends string>(map: SystemMap<Id>): SystemMap => map as unknown as SystemMap;
