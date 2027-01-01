@@ -1,0 +1,36 @@
+import { defineMap } from "@/lib/systemMap";
+
+export const kelsierMap = defineMap({
+  labels: { client: "Me and my agents", home: "Kelsier", outside: "What it's built on" },
+  nodes: [
+    { id: "me", name: "Me", sub: "In a terminal", kind: "client", place: { row: 0, col: 1.5 } },
+    { id: "sidebar", name: "Sidebar", sub: "Every agent, by repo", kind: "home", place: { row: 1, col: 0 },
+      text: "One line per agent, grouped by repo. The dot says whether it's working, waiting or done." },
+    { id: "board", name: "Board", sub: "Every agent as a tile", kind: "home", place: { row: 1, col: 1 },
+      text: "Shows each agent's task, last message, cost and changes at once." },
+    { id: "jump", name: "Jump key", sub: "To who's waiting", kind: "home", place: { row: 1, col: 2 },
+      text: "One key goes to the next agent that needs me." },
+    { id: "layouts", name: "Layouts", sub: "Arrange the panes", kind: "home", place: { row: 1, col: 3 },
+      text: "Panes snap into place with the mouse, and each layout has a name." },
+    { id: "record", name: "The record", sub: "Each agent's state, branch, cost and pull request", kind: "home", place: { row: 2, col: 0, span: 3 },
+      text: "Small files that Claude Code's hooks write as things happen. Nothing runs in the background." },
+    { id: "git", name: "Git and GitHub", sub: "Branches, pull requests", kind: "outside", place: { row: 3, col: 0 } },
+    { id: "agents", name: "Coding agents", sub: "Claude Code, unchanged", kind: "client", place: { row: 3, col: 1.5 },
+      text: "They run exactly as they would in a plain terminal. Kelsier never touches their prompts." },
+    { id: "tmux", name: "tmux", sub: "Runs the terminals", kind: "outside", place: { row: 3, col: 3 },
+      text: "Keeps the windows and panes alive, even when I disconnect." },
+  ],
+  links: [
+    ["me", "sidebar"],
+    ["me", "board"],
+    ["me", "jump"],
+    ["me", "layouts"],
+    ["record", "sidebar"],
+    ["record", "board"],
+    ["record", "jump"],
+    ["git", "record"],
+    ["agents", "record"],
+    ["layouts", "tmux"],
+    ["tmux", "agents"],
+  ],
+});

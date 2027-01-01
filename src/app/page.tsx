@@ -113,7 +113,7 @@ export default function Home() {
                   </li>
                   <li className="flex items-start gap-3">
                     <span className="text-accent-200 mt-1.5 text-xs">●</span>
-                    <span>Building Sazed, a personal AI agent with MCP integration</span>
+                    <span>Building Sazed, my home lab and the AI agents that run on it</span>
                   </li>
                 </ul>
               </div>

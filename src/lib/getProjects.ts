@@ -1,4 +1,11 @@
+import { boardMap } from "@/data/board-map";
+import { claudeMap } from "@/data/claude-map";
+import { harnessMap } from "@/data/harness-map";
+import { kelsierMap } from "@/data/kelsier-map";
+import { knowledgeMap } from "@/data/knowledge-map";
 import { sazedMap } from "@/data/sazed-map";
+import { vaultMap } from "@/data/vault-map";
+import { workerMap } from "@/data/worker-map";
 import { isYearMonth, type DateRange } from "./dates";
 import type { SystemMap } from "./systemMap";
 
@@ -35,9 +42,87 @@ export interface ProjectGroup {
 
 const projects: Project[] = [
   {
+    slug: "vault",
+    title: "Vault",
+    description: "My notes at home, shared with my agents. They can read all of it, and only write where I let them.",
+    technologies: ["Markdown", "Git", "Obsidian", "MCP", "Python"],
+    dates: { start: "2026-11", end: "present" },
+    status: "in-progress",
+    highlights: [],
+    challenge: "My notes and what my AI agents learned were in different places. I wanted one memory that we all use, without losing track of who wrote what.",
+    solution: [
+      "Made one way in, so my console, Sazed and Claude Code all work on the same copy",
+      "Gave agents their own folder to write in. They can tag and link my notes but can't change the words",
+      "Saved every change as a Git commit, so nothing an agent does is permanent",
+      "Had Sazed file new notes by topic and show its reason",
+      "Let notes come back on a date I pick, for things I want to see again"
+    ],
+    result: "In daily use, by me and by my Claude Code sessions.",
+    systemMap: vaultMap,
+    images: [{ path: "sazed-notes.jpg", caption: "The notes page, with sample data" }],
+  },
+  {
+    slug: "agents-and-worker",
+    title: "Agents and Worker",
+    description: "Runs research and code jobs on my server. Code waits for my approval and comes back as a pull request.",
+    technologies: ["Python", "Claude Code", "Gemini", "Linux", "bubblewrap", "GitHub Apps"],
+    dates: { start: "2026-10", end: "present" },
+    status: "in-progress",
+    highlights: [],
+    challenge: "I wanted agents to keep working when I'm away from my desk, without handing them my accounts or my server.",
+    solution: [
+      "Split deciding from doing: Sazed holds the queue, limits and approvals, and the worker only runs the job it's given",
+      "Ran each agent as its own user that can't read the worker's keys",
+      "Ran the repo's tests in a sandbox with no internet, because they run code an agent just wrote",
+      "Counted a test failure only if the agent's change caused it, then gave it one round to fix it",
+      "Kept every push out of the worker. Sazed opens the pull request after the checks"
+    ],
+    result: "It runs research, reviews and code changes, and the code comes back as pull requests to review.",
+    githubUrl: "https://github.com/tharpep/sazed-worker",
+    systemMap: workerMap,
+  },
+  {
+    slug: "sazed-board",
+    title: "The Board",
+    description: "Where my projects, plans and tasks live. Agents keep it up to date as they work, and I decide what goes ahead.",
+    technologies: ["FastAPI", "PostgreSQL", "React", "TypeScript", "MCP"],
+    dates: { start: "2026-10", end: "present" },
+    status: "in-progress",
+    highlights: [],
+    challenge: "With several agents working across my projects, I lost track of what was planned, what was running and what was waiting on me.",
+    solution: [
+      "Had each agent take a card before it starts and report when it stops, so the board fills itself in",
+      "Drew every project as a map of its parts, with the open work on the part it changes",
+      "Put what needs me first: plans to approve, questions to answer and pull requests to review",
+      "Left the decisions to me. An agent can suggest work, but it can't approve its own"
+    ],
+    result: "It's how I run all of my projects now, including this site.",
+    systemMap: boardMap,
+    images: [{ path: "sazed-board.jpg", caption: "A project's map on the board, with sample data" }],
+  },
+  {
+    slug: "claude-setup",
+    title: "Claude Code Setup",
+    description: "The rules, skills, hooks and agents I've built around Claude Code. It's how I'm learning AI engineering.",
+    technologies: ["Claude Code", "Python", "Bash", "MCP", "Evals", "Gemini"],
+    dates: { start: "2026-08", end: "present" },
+    status: "in-progress",
+    highlights: [],
+    challenge: "Claude Code is good on its own, but every session started from zero. I wanted it to work the way I do, and I wanted to learn what makes an agent reliable.",
+    solution: [
+      "Sorted what it knows by when it's needed: rules every time, skills for a kind of job, memory when it's relevant, and the vault when it looks",
+      "Turned the rules that matter most into hooks, because a model can forget an instruction but can't skip a script",
+      "Gave each kind of job its own agent, so the one that reviews the work isn't the one that wrote it",
+      "Brought in Gemini for a second opinion on bigger decisions",
+      "Wrote evals, which are tests for the instructions themselves"
+    ],
+    result: "I use it every day, and I keep changing it as I learn what works.",
+    systemMap: claudeMap,
+  },
+  {
     slug: "personal-api-gateway",
-    title: "Personal API Gateway",
-    description: "Centralized API gateway providing unified access to Google services, AI providers, and internal microservices.",
+    title: "API Gateway",
+    description: "One way in to Google, GitHub, AI models and my own services, so the keys live in one place.",
     technologies: ["FastAPI", "Python", "Google OAuth", "Docker", "Anthropic API", "OpenRouter"],
     dates: { start: "2025-01", end: "present" },
     status: "completed",
@@ -137,7 +222,7 @@ const projects: Project[] = [
   {
     slug: "kelsier",
     title: "Kelsier",
-    description: "Terminal workspace for running several coding agents at once, tracking each one's task, branch, and whether it's waiting on me.",
+    description: "Terminal workspace for running several coding agents at once and seeing which one is waiting on me.",
     technologies: ["Bash", "Go", "tmux", "Claude Code hooks", "fzf", "jq", "GitHub Actions"],
     dates: { start: "2026-08", end: "present" },
     status: "in-progress",
@@ -146,12 +231,15 @@ const projects: Project[] = [
     solution: [
       "Kept the agent untouched: tmux runs Claude Code in its own terminal, and kel only does the bookkeeping",
       "Used Claude Code's hooks and status line to report each agent's state, context use and cost, with no polling or background process",
-      "Built a status-bar fleet view, a dashboard and a searchable board, plus one key that jumps to whichever agent is waiting on me",
+      "Put a sidebar in every window that lists every agent, and a board that shows them all as tiles",
+      "Added one key that jumps to the next agent waiting on me",
+      "Made panes easy to arrange, with layouts I can save by name",
       "Shows what each branch still needs (commit, push, PR) from plain git",
-      "Bash script with a faster Go path; CI runs the test suite on Linux and macOS on every push"
+      "Wrote it in Go and Bash, with tests that run on Linux and macOS on every push"
     ],
-    result: "Still in progress at v0.9. The status bar, the jump key, the dashboard and the board all work.",
-    images: [{ path: "kelsier-board.jpg", caption: "The board, with sample data" }],
+    result: "Version 0.12 is out. Next is making it easy for other people to install.",
+    images: [{ path: "kelsier-tiles.jpg", caption: "The board, with sample data" }],
+    systemMap: kelsierMap,
     githubUrl: "https://github.com/tharpep/kelsier"
   },
   {
@@ -169,6 +257,8 @@ const projects: Project[] = [
       "Built Agent Box alongside it: a sandbox where an agent's commands can only write to their own folder, can't read my files, and have no internet unless I allow a site"
     ],
     result: "An early prototype that runs on my PC. A laptop and a handheld are next.",
+    systemMap: harnessMap,
+    images: [{ path: "local-harness.jpg", caption: "A 9B model on my PC answering a question about sample notes" }],
   },
   {
     slug: "carousel-studio",
@@ -235,8 +325,8 @@ const projects: Project[] = [
   },
   {
     slug: "knowledge-base",
-    title: "Personal Knowledge Base",
-    description: "Self-hosted knowledge base with hybrid retrieval, Google Drive sync, and Voyage AI embeddings for personal document search.",
+    title: "Knowledge Base",
+    description: "Searches my own documents, by meaning and by exact words. It stays in sync with Google Drive.",
     technologies: ["FastAPI", "Python", "PostgreSQL", "pgvector", "Voyage AI", "Google Drive API", "Docker", "Poetry"],
     dates: { start: "2025-08", end: "present" },
     status: "in-progress",
@@ -250,17 +340,18 @@ const projects: Project[] = [
       "First deployed to GCP Cloud Run, now running on my server at home"
     ],
     result: "Deployed and in active use. Powers document retrieval for the Sazed agent.",
+    systemMap: knowledgeMap,
     githubUrl: "https://github.com/tharpep/knowledge-base",
   },
   {
     slug: "sazed",
-    title: "Sazed – Personal AI Agent",
-    description: "End-to-end personal AI agent with agentic tool use, persistent memory, streaming chat, and Claude Desktop integration via MCP.",
+    title: "Sazed",
+    description: "My home lab, and the AI that runs on it. The server is the body and Sazed is the mind: it chats, remembers and runs other agents.",
     technologies: ["Python", "FastAPI", "Anthropic SDK", "React 19", "TypeScript", "Tauri", "Vite", "Zustand", "FastMCP", "PostgreSQL", "Docker", "Poetry"],
     dates: { start: "2025-01", end: "present" },
     status: "in-progress",
     highlights: [],
-    challenge: "I wanted an AI agent that knew my personal context and could act on it, with memory that persisted across sessions, accessible from multiple clients.",
+    challenge: "I wanted an AI that knew my context, could act on it and remembered it later, from any of my devices. It started as a chat agent and grew into the whole system at home.",
     solution: [
       "Built a FastAPI agent service using the Anthropic SDK with a multi-turn agentic loop",
       "Implemented 20+ tools covering Google Calendar, Tasks, Gmail, Drive, knowledge base search, and Pushover notifications — all routed through the Personal API Gateway",
@@ -268,7 +359,7 @@ const projects: Project[] = [
       "Built a cross-platform desktop and web frontend with React 19, Vite, and Tauri featuring real-time SSE streaming and tool call visualization",
       "Created a FastMCP bridge exposing Sazed to Claude Desktop via stdio MCP transport as a single ask_sazed tool"
     ],
-    result: "Fully operational personal AI agent in daily use. It runs on a server at home, with a web console and a desktop app.",
+    result: "In daily use. It runs on a server at home, with a web console and a desktop app.",
     githubUrl: "https://github.com/tharpep/sazed",
     systemMap: sazedMap,
     images: [{ path: "sazed-home.jpg", caption: "The home screen, with sample data" }],
@@ -337,13 +428,13 @@ const projects: Project[] = [
     dates: { start: "2025-08", end: "2025-12" },
     status: "completed",
     highlights: [],
-    challenge: "For ECE 46100 (Software Engineering), my team built a model registry. I led the AWS infrastructure and implemented the trustworthiness metrics.",
+    challenge: "For ECE 46100 (Software Engineering), my team built a model registry in sprints, set up like a real software job. I led the AWS infrastructure and implemented the trustworthiness metrics.",
     solution: [
       "Designed and deployed AWS ECS/Fargate infrastructure for containerized hosting",
       "Implemented three evaluation metrics: Reproducibility, Reviewedness, and Treescore",
       "Built React frontend with Next.js and FastAPI backend"
     ],
-    result: "Shipped a working registry with AWS deployment. Good experience with team-based development and weekly milestones.",
+    result: "Shipped a working registry on AWS, with a milestone every week.",
     images: [{ path: "trustedmodelregistry_healthboard.png", caption: "System health monitoring dashboard" }],
     githubUrl: "https://github.com/Anjali-Vanamala/ECE461_Part2"
   },
@@ -413,7 +504,7 @@ const projectGroups: ProjectGroup[] = [
   {
     id: "building",
     name: "What I'm Building",
-    projects: bySlugs(["sazed", "kelsier", "local-harness", "carousel-studio"])
+    projects: bySlugs(["sazed", "claude-setup", "kelsier", "local-harness", "carousel-studio"])
   },
   {
     id: "purdue",
@@ -427,7 +518,8 @@ const projectGroups: ProjectGroup[] = [
   }
 ];
 
-const sazedParts = bySlugs(["personal-api-gateway", "personal-automations", "knowledge-base"]);
+const sazedParts = bySlugs(["vault", "agents-and-worker", "sazed-board", "knowledge-base", "personal-api-gateway"]);
+const sazedPages = [...sazedParts, ...bySlugs(["personal-automations"])];
 
 export const getProjectGroups = (): ProjectGroup[] => projectGroups;
 
@@ -445,16 +537,18 @@ export const getProjectBySlug = (slug: string): Project | undefined => {
 };
 
 export const getParentProject = (slug: string): Project | undefined =>
-  visibleProjects.find(p => p.systemMap?.nodes.some(node => node.slug === slug));
+  sazedPages.some(p => p.slug === slug) ? getProjectBySlug("sazed") : undefined;
+
+export const getParts = (slug: string): Project[] => (slug === "sazed" ? sazedParts : []);
 
 for (const p of visibleProjects) {
-  if (![...projectGroups.flatMap(g => g.projects), ...sazedParts].includes(p)) {
+  if (![...projectGroups.flatMap(g => g.projects), ...sazedPages].includes(p)) {
     console.warn(`[projects] "${p.slug}" is in no group, so no page lists it.`);
   }
 }
 
 const neighbour = (slug: string, step: 1 | -1): Project | undefined => {
-  const siblings = [...projectGroups.map(g => g.projects), sazedParts].find(list => list.some(p => p.slug === slug));
+  const siblings = [...projectGroups.map(g => g.projects), sazedPages].find(list => list.some(p => p.slug === slug));
   if (!siblings) return undefined;
   const index = siblings.findIndex(p => p.slug === slug);
   return siblings[(index + step + siblings.length) % siblings.length];
