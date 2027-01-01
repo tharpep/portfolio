@@ -72,7 +72,7 @@ const projects: Project[] = [
     challenge: "I wanted agents to keep working when I'm away from my desk, without handing them my accounts or my server.",
     solution: [
       "Split deciding from doing: Sazed holds the queue, limits and approvals, and the worker only runs the job it's given",
-      "Ran each agent as its own user that can't read the worker's keys",
+      "Ran the agents as a separate user that can't read the worker's keys",
       "Ran the repo's tests in a sandbox with no internet, because they run code an agent just wrote",
       "Counted a test failure only if the agent's change caused it, then gave it one round to fix it",
       "Kept every push out of the worker. Sazed opens the pull request after the checks"
@@ -111,7 +111,7 @@ const projects: Project[] = [
     challenge: "Claude Code is good on its own, but every session started from zero. I wanted it to work the way I do, and I wanted to learn what makes an agent reliable.",
     solution: [
       "Sorted what it knows by when it's needed: rules every time, skills for a kind of job, memory when it's relevant, and the vault when it looks",
-      "Turned the rules that matter most into hooks, because a model can forget an instruction but can't skip a script",
+      "Turned the rules that matter most into hooks, because a model sometimes misses a written one",
       "Gave each kind of job its own agent, so the one that reviews the work isn't the one that wrote it",
       "Brought in Gemini for a second opinion on bigger decisions",
       "Wrote evals, which are tests for the instructions themselves"
@@ -230,10 +230,10 @@ const projects: Project[] = [
     challenge: "Running several coding agents at once is easy to start and hard to keep track of: which terminal holds which task, which branch it's on, and which one is waiting on me.",
     solution: [
       "Kept the agent untouched: tmux runs Claude Code in its own terminal, and kel only does the bookkeeping",
-      "Used Claude Code's hooks and status line to report each agent's state, context use and cost, with no polling or background process",
+      "Used Claude Code's hooks and status line to report each agent's state, context use and cost",
       "Put a sidebar in every window that lists every agent, and a board that shows them all as tiles",
       "Added one key that jumps to the next agent waiting on me",
-      "Made panes easy to arrange, with layouts I can save by name",
+      "Made panes easy to arrange, with named layouts to pick from",
       "Shows what each branch still needs (commit, push, PR) from plain git",
       "Wrote it in Go and Bash, with tests that run on Linux and macOS on every push"
     ],
@@ -326,16 +326,16 @@ const projects: Project[] = [
   {
     slug: "knowledge-base",
     title: "Knowledge Base",
-    description: "Searches my own documents, by meaning and by exact words. It stays in sync with Google Drive.",
-    technologies: ["FastAPI", "Python", "PostgreSQL", "pgvector", "Voyage AI", "Google Drive API", "Docker", "Poetry"],
+    description: "Searches my own documents, by meaning and by exact words. Sazed uses it to answer questions about them.",
+    technologies: ["FastAPI", "Python", "PostgreSQL", "pgvector", "Voyage AI", "Docker", "Poetry"],
     dates: { start: "2025-08", end: "present" },
     status: "in-progress",
     highlights: [],
-    challenge: "I wanted a private, searchable knowledge base backed by my own documents — Google Docs, PDFs, spreadsheets — with retrieval quality beyond basic keyword or single-vector search.",
+    challenge: "I wanted a private, searchable knowledge base backed by my own documents, with better results than a plain keyword search.",
     solution: [
       "Built hybrid retrieval pipeline combining dense vector search (pgvector) with PostgreSQL full-text search, fused via Reciprocal Rank Fusion (RRF)",
       "Applied Voyage AI reranking as a final stage to maximize result relevance",
-      "Implemented incremental Google Drive sync with folder change detection and category-based document filtering",
+      "Took documents in as uploads, pasted text and web links, sorted by category",
       "Exposed an OpenAI-compatible chat completions endpoint with RAG injection",
       "First deployed to GCP Cloud Run, now running on my server at home"
     ],

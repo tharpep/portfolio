@@ -13,7 +13,7 @@ export const kelsierMap = defineMap({
     { id: "layouts", name: "Layouts", sub: "Arrange the panes", kind: "home", place: { row: 1, col: 3 },
       text: "Panes snap into place with the mouse, and each layout has a name." },
     { id: "record", name: "The record", sub: "Each agent's state, branch, cost and pull request", kind: "home", place: { row: 2, col: 0, span: 3 },
-      text: "Small files that Claude Code's hooks write as things happen. Nothing runs in the background." },
+      text: "Small files that Claude Code's hooks write as things happen." },
     { id: "git", name: "Git and GitHub", sub: "Branches, pull requests", kind: "outside", place: { row: 3, col: 0 } },
     { id: "agents", name: "Coding agents", sub: "Claude Code, unchanged", kind: "client", place: { row: 3, col: 1.5 },
       text: "They run exactly as they would in a plain terminal. Kelsier never touches their prompts." },

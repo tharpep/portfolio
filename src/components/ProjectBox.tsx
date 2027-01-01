@@ -35,7 +35,7 @@ export default function ProjectBox({ project, parts }: { project: Project; parts
         ))}
       </ul>
 
-      <div className="mt-5">
+      <div className="mt-5 group-has-[li:hover]:[&_span]:translate-x-0">
         <ProjectLinks project={project} />
       </div>
     </article>
